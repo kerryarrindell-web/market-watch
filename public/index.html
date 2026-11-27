@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0f">
+<meta name="color-scheme" content="dark light">
+<title>Market watch</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Markets">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <button class="chip" id="theme" type="button" aria-label="Switch light or dark mode">Light / dark</button>
+    <button class="chip" id="refresh" type="button">Refresh</button>
+  </div>
+
+  <section class="hero" aria-labelledby="title">
+    <b class="eyebrow" id="today">&nbsp;</b>
+    <h1 id="title">Market watch</h1>
+    <div id="avg" class="big">–</div>
+    <div class="m on-hero">Average of today's moves across the 5 markets. This is a simple average, not weighted.</div>
+    <p id="count" class="count"></p>
+    <div class="m on-hero" id="updated" aria-live="polite">Loading prices…</div>
+  </section>
+
+  <div id="warnings" class="warnings" hidden></div>
+
+  <section aria-labelledby="h-pf" id="portfolio">
+    <div class="pf-head"><h2 id="h-pf">My portfolio</h2><button class="chip" id="pf-edit" type="button" hidden>Update</button></div>
+    <div id="pf-body"></div>
+    <div id="pf-editor" hidden></div>
+  </section>
+
+  <h2>Markets</h2>
+
+  <div class="grid" id="tiles" aria-label="Markets"></div>
+
+  <section aria-labelledby="h-tot">
+    <h2 id="h-tot">Today, week and month</h2>
+    <div class="m">All five measured between the same dates, so daily-priced funds and ETFs line up. Simple average, not weighted.</div>
+    <div class="three" id="totals"></div>
+  </section>
+
+  <section aria-labelledby="h-chart">
+    <h2 id="h-chart">How they've moved</h2>
+    <div class="seg" role="group" aria-label="Chart type">
+      <button class="chip" type="button" data-view="bars" aria-pressed="true">Ranked</button>
+      <button class="chip" type="button" data-view="lines" aria-pressed="false">Over time</button>
+    </div>
+    <div class="seg" role="group" aria-label="Period">
+      <button class="chip" type="button" data-range="1W" aria-pressed="false">Week</button>
+      <button class="chip" type="button" data-range="1M" aria-pressed="true">1 month</button>
+      <button class="chip" type="button" data-range="3M" aria-pressed="false">3 months</button>
+    </div>
+    <p class="summary" id="chart-summary" aria-live="polite"></p>
+    <div id="legend" class="legend"></div>
+    <div class="m readout" id="readout" aria-live="polite"></div>
+    <div id="chart" class="chart"></div>
+    <div class="m" id="chart-note"></div>
+  </section>
+
+  <section aria-labelledby="h-week">
+    <h2 id="h-week">This week</h2>
+    <div class="card" id="weekly"></div>
+  </section>
+
+  <section aria-labelledby="h-drv">
+    <h2 id="h-drv">What's driving the market</h2>
+    <div class="card" id="drivers"></div>
+  </section>
+
+  <section aria-labelledby="h-fc">
+    <h2 id="h-fc">Bank forecasts</h2>
+    <div class="card" id="forecasts"></div>
+  </section>
+
+  <section class="card notes" id="notes"></section>
+
+  <footer class="m" id="footer"></footer>
+</main>
+<script src="app.js" defer></script>
+<script src="portfolio.js" defer></script>
+</body>
+</html>

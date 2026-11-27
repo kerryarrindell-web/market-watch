@@ -1,0 +1,59 @@
+name: Market watch
+
+# Fetches prices, commits public/data/prices.json, and publishes public/ to GitHub Pages.
+# Settings -> Pages -> Source must be set to "GitHub Actions".
+on:
+  schedule:
+    - cron: "*/30 7-17 * * 1-5"   # every 30 min, London market hours (UTC; covers GMT and BST)
+    - cron: "15 9 * * 6"          # Saturday: picks up Friday's fund prices
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: market-watch
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r feed/requirements.txt pytest
+      - run: python -m pytest -q tests
+      - name: Fetch prices
+        if: github.event_name != 'push'
+        continue-on-error: true      # still publish the last saved prices if Yahoo is down
+        run: python feed/fetch.py
+      - name: Commit new prices
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "market-watch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/prices.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Update market prices"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

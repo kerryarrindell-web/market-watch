@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "week_ending": "2026-11-27",
+  "updated": "2026-11-27",
+  "why": [
+    {
+      "text": "Worries about how much companies are spending on AI hit technology shares hard in November, led by Nvidia and other chipmakers.",
+      "sources": [
+        {"label": "AP via AJC", "url": "https://www.ajc.com/news/2026/11/wall-street-shakes-again-as-nvidia-and-other-jittery-ai-stocks-swing-lower/"}
+      ]
+    },
+    {
+      "text": "New US tariffs announced on 25 November dented sentiment.",
+      "sources": [
+        {"label": "Globe and Mail", "url": "https://theglobeandmail.com/investing/markets/stocks/MU/pressreleases/9029553/stock-market-news-for-nov-27-2026"}
+      ]
+    }
+  ],
+  "coming_up": [
+    {"date": "2026-12-09", "text": "US Federal Reserve interest-rate decision (meeting 8–9 Dec)", "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"},
+    {"date": "2026-12-17", "text": "Bank of England interest-rate decision", "url": "https://www.bankofengland.co.uk/news/2025/september/monetary-policy-committee-dates-for-2026"}
+  ],
+  "drivers": [
+    {
+      "title": "AI spending worries",
+      "text": "Doubts about returns on huge AI investment have driven sharp swings in big US tech shares, which make up a large part of the S&P 500 and the All-World funds.",
+      "sources": [
+        {"label": "AP via AJC", "url": "https://www.ajc.com/news/2026/11/more-drops-for-nvidia-and-other-ai-stocks-drag-the-us-market-lower/"}
+      ]
+    },
+    {
+      "title": "Inflation and interest rates",
+      "text": "A hotter-than-expected US inflation report pushed bond yields up, making rate cuts look less likely.",
+      "sources": [
+        {"label": "AP via AJC", "url": "https://www.ajc.com/news/2026/11/wall-street-shakes-again-as-nvidia-and-other-jittery-ai-stocks-swing-lower/"}
+      ]
+    },
+    {
+      "title": "Tariffs",
+      "text": "New US tariffs announced on 25 November added to the uncertainty.",
+      "sources": [
+        {"label": "Globe and Mail", "url": "https://theglobeandmail.com/investing/markets/stocks/MU/pressreleases/9029553/stock-market-news-for-nov-27-2026"}
+      ]
+    },
+    {
+      "title": "Gold",
+      "text": "Gold has been volatile alongside oil prices and Middle East risk.",
+      "sources": [
+        {"label": "Saxo", "url": "https://home.saxo/en-gb/content/articles/macro/market-quick-take---nasdaq-briefly-hits-bear-market-territory-before-paring-losses---26-november-2026-26112026"}
+      ]
+    }
+  ],
+  "forecasts": {
+    "note": "These are banks' opinions, and they are often wrong. They are not advice and not forecasts of these funds' prices.",
+    "items": [
+      {"asset": "sp500", "bank": "Morgan Stanley", "value": 8700, "horizon": "End of 2027", "published": "Nov 2026", "url": "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027"},
+      {"asset": "sp500", "bank": "Goldman Sachs", "value": 8700, "horizon": "End of 2027", "published": "Nov 2026", "url": "https://www.goldmansachs.com/insights/articles/s-and-p-500-forecast-to-climb-as-earnings-growth-powers-stocks-higher"},
+      {"asset": "gold", "bank": "Morgan Stanley", "value": 5250, "horizon": "Q4 2027", "published": "Nov 2026", "url": "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027"}
+    ]
+  }
+}

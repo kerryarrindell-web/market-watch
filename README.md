@@ -1,0 +1,72 @@
+# Market watch
+
+A phone-first page that tracks five markets. It shows no holdings, balances or buy/sell signals.
+
+| Market | Yahoo code | ISIN | Notes |
+|---|---|---|---|
+| Vanguard FTSE All-World (VWRP) | `VWRP.L` | IE00BK5BQT80 | LSE, GBP |
+| Vanguard S&P 500 (VUAG) | `VUAG.L` | IE00BFMXXD54 | LSE, GBP, accumulating |
+| iShares Physical Gold (SGLN) | `SGLN.L` | IE00B4ND3602 | LSE, quoted in pence, converted to £ |
+| HSBC FTSE All-World Index C Acc | `0P00013P6I.L` | GB00BMJJJF91 | Daily-priced fund, checked against FT |
+| BlackRock MyMap 8 Select ESG S Acc (Monzo Adventurous) | `0P0001ONUK.L` | GB00BN090N06 | Daily-priced fund, checked against FT |
+
+## Stage 1: data feed (done)
+
+`feed/fetch.py` writes `public/data/prices.json`. It is free and needs no API key:
+
+- **Yahoo Finance**, read with the open-source `yfinance` library, supplies every price and 6 months of daily history. The data is for personal, non-commercial use.
+- **Financial Times** fund pages give an independent check on the two funds. FT shows 2 decimal places, so the check allows a difference of ±£0.006.
+- **No missing price is ever estimated or filled in.** If a download fails, the last saved real prices are kept with their real dates and an old-price warning is raised. If nothing has been saved, the market shows "no data".
+
+The JSON contains:
+
+- `header`: the simple (unweighted) average of each market's latest move, plus up and down counts
+- `totals`: today, week and month changes, all measured between the same dates for all five
+- `charts.1M` / `charts.3M`: each market's % change from a shared start date (0%)
+- `warnings`: old prices, weekly falls of 5% or more, sources disagreeing, no data
+- `notes`: where the markets overlap (VWRP/HSBC, and VUAG with both)
+
+Run these from this folder:
+
+```bash
+pip install -r feed/requirements.txt
+python3 feed/fetch.py
+python3 -m pytest -q tests
+```
+
+## Stage 2: screens (done)
+
+`public/index.html`, `styles.css` and `app.js` take their look from the `investments.html` prototype (near-black and champagne gold, serif figures, green/red, light/dark switch). Every figure comes from `data/prices.json`.
+
+- **Header:** the date, the unweighted average of today's moves, up and down counts, and when prices were last checked, with a Refresh button. The page also reloads the feed every 5 minutes while open.
+- **Tiles:** each opens in place to show a 1M or 3M price chart you can slide across, the week and month change, the range, the ISIN and the FT check.
+- **Comparison chart:** opens as a ranked bar chart with a one-line summary. Each bar is the change over a week, 1 month or 3 months, measured between the same dates for all five. "Over time" switches to lines rebased to 0% over 1M or 3M; tap a name to highlight its line. HSBC is dashed in VWRP's colour because they track the same index. A gap of more than 5 days is drawn as a break.
+- **Warnings:** prices with no new update, weekly falls of 5% or more, Yahoo and FT disagreeing, and a feed that has stopped updating.
+- **Reduced motion:** animations and the count-up are switched off when the phone asks for reduced motion.
+
+`public/data/commentary.json` holds the text you edit by hand: the weekly "why", what's coming up, the market drivers and the bank forecasts. Every entry carries its date and source links, and forecasts are labelled as opinions.
+
+Preview it locally with `python3 -m http.server -d public 8000`.
+
+## My portfolio (personal, saved only on the phone)
+
+`public/portfolio.js` adds a "My portfolio" section showing the total value, the gain on money put in, today's change, and a card for each account (Monzo and Trading 212). A card opens to show its holdings, target split, plan and next payment date.
+
+- **Value** is units × the feed's latest real price. You enter the units and the amount you put in.
+- **Your figures are kept off the site.** They're saved in the browser's localStorage on your phone and are never in this repo or sent anywhere. A setup code (the same data as base64 text) loads them in one paste, and **Update** edits them.
+- **Scheduled buys are estimated, as you asked.** Each buy due since the last update is split by target weight and added at the feed's real price for that day, or the latest real price if that day's isn't out yet. These buys are labelled "estimated" until you enter real units with **Update**, which replaces them.
+
+## Stage 3: install and offline use (done)
+
+- **Install:** `manifest.webmanifest`, the icons and Apple's home-screen tags. In Safari, tap Share, then "Add to Home Screen". It opens full-screen like an app.
+- **Offline:** `sw.js` always fetches fresh prices when online and saves a copy. Offline, it shows the last saved prices, labelled "Offline: showing the last saved prices". The prices themselves are never changed.
+
+## Hosting
+
+This folder is meant to be the root of its own public repo, because GitHub Pages is free only for public repos. `.github/workflows/market-watch.yml`:
+
+1. Runs every 30 minutes during London market hours, plus Saturday morning for Friday's fund prices, and on every push to `main`.
+2. Runs the tests, fetches prices and commits `public/data/prices.json`. If Yahoo is down, the last saved prices are still published.
+3. Publishes `public/` to GitHub Pages.
+
+The one-time setup is Settings → Pages → Source: **GitHub Actions**.
