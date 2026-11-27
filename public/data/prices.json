@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-27T17:57:13+00:00",
+ "generated_at": "2026-11-27T18:29:01+00:00",
  "sources": [
   {
    "name": "Yahoo Finance (via yfinance)",
@@ -1926,14 +1926,14 @@
    "label": "S&P 500 index",
    "symbol": "^GSPC",
    "unit": "points",
-   "value": 7284.430176,
+   "value": 7297.490234,
    "date": "2026-11-27"
   },
   "gold": {
    "label": "Gold futures (COMEX)",
    "symbol": "GC=F",
    "unit": "US$ per ounce",
-   "value": 3656.800049,
+   "value": 3673.0,
    "date": "2026-11-27"
   }
  },
@@ -1949,7 +1949,7 @@
    "currency": "GBP",
    "source_currency": "GBP",
    "market_time": null,
-   "fetched_at": "2026-11-27T17:57:13+00:00",
+   "fetched_at": "2026-11-27T18:29:01+00:00",
    "status": "ok",
    "price": 138.199997,
    "price_date": "2026-11-27",
@@ -2508,7 +2508,7 @@
    "currency": "GBP",
    "source_currency": "GBP",
    "market_time": null,
-   "fetched_at": "2026-11-27T17:57:13+00:00",
+   "fetched_at": "2026-11-27T18:29:01+00:00",
    "status": "ok",
    "price": 107.639999,
    "price_date": "2026-11-27",
@@ -3067,7 +3067,7 @@
    "currency": "GBP",
    "source_currency": "GBp",
    "market_time": null,
-   "fetched_at": "2026-11-27T17:57:13+00:00",
+   "fetched_at": "2026-11-27T18:29:01+00:00",
    "status": "ok",
    "price": 53.68,
    "price_date": "2026-11-27",
@@ -3626,7 +3626,7 @@
    "currency": "GBP",
    "source_currency": "GBP",
    "market_time": null,
-   "fetched_at": "2026-11-27T17:57:13+00:00",
+   "fetched_at": "2026-11-27T18:29:01+00:00",
    "cross_check": {
     "source": "Financial Times",
     "status": "agrees",
@@ -4189,7 +4189,7 @@
    "currency": "GBP",
    "source_currency": "GBP",
    "market_time": null,
-   "fetched_at": "2026-11-27T17:57:13+00:00",
+   "fetched_at": "2026-11-27T18:29:01+00:00",
    "cross_check": {
     "source": "Financial Times",
     "status": "agrees",
