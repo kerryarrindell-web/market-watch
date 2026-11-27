@@ -13,11 +13,11 @@
    enters real units, which replaces them. */
 
 const PF_KEY = "mw-portfolio";
-const pfState = { open: null, editing: false, msg: "" };
+const pfState = { open: null, editing: false, msg: "", range: "1M", rolled: false };
 
 const gbp = (v) => (v == null || !isFinite(v) ? '<span class="nd">no data</span>' : "£" + num(v, 2));
 const gbpSigned = (v) => (v == null || !isFinite(v) ? '<span class="nd">no data</span>'
-  : `<span class="${cls(v)}">${v > 0 ? "+" : v < 0 ? "−" : ""}£${num(Math.abs(v), 2)}</span>`);
+  : `<span class="${cls(v)}">${v > 0 ? "▲ +" : v < 0 ? "▼ −" : ""}£${num(Math.abs(v), 2)}</span>`);
 const units = (v) => (v == null ? "–" : v.toLocaleString("en-GB", { maximumFractionDigits: 4 }));
 
 function loadPortfolio() {
@@ -115,6 +115,58 @@ function valueAccount(acc, markets, asOf, today) {
 }
 const pctOf = (gain, base) => (gain != null && base ? (gain / base) * 100 : null);
 
+/* ---------- value over time ----------
+   Your units are only known on the day you last updated (as_of). Earlier dates
+   are worked back from your plans: each scheduled buy between that date and
+   as_of is taken off, at the real price on its day. Later dates add the
+   estimated buys. Only dates where every fund you hold has a real price are
+   plotted. */
+function portfolioHistory(p, markets, months) {
+  const held = [...new Set(p.accounts.flatMap((a) => a.holdings.map((h) => h.market)))];
+  if (!held.every((id) => markets[id]?.history?.length)) return null;
+  const sets = held.map((id) => new Set(markets[id].history.map((x) => x[0])));
+  const common = [...sets[0]].filter((d) => sets.every((st) => st.has(d))).sort();
+  if (common.length < 2) return null;
+  const last = common.at(-1), [y, m, d] = last.split("-").map(Number);
+  const start = new Date(Date.UTC(y, m - 1 - months, Math.min(d, 28))).toISOString().slice(0, 10);
+  const dates = common.filter((x) => x >= start);
+  const price = Object.fromEntries(held.map((id) => [id, new Map(markets[id].history)]));
+  const events = [];   // {date, sign, account, holding index, units, amount}
+  for (const a of p.accounts) {
+    const weights = a.holdings.map((h) => (h.target != null ? h.target / 100 : 1 / a.holdings.length));
+    for (const pl of a.plans) {
+      const past = dueSince(pl, addDays(start, -1), p.as_of);
+      const future = dueSince(pl, p.as_of, last);
+      for (const [list, after] of [[past, false], [future, true]]) {
+        for (const day of list) {
+          a.holdings.forEach((h, i) => {
+            const bp = buyPrice(markets[h.market], day);
+            if (bp) events.push({ date: day, after, h, units: (pl.amount * weights[i]) / bp.price, amount: pl.amount * weights[i] });
+          });
+        }
+      }
+    }
+  }
+  const value = [], putIn = [];
+  for (const day of dates) {
+    let v = 0, inv = 0, ok = true;
+    for (const a of p.accounts) {
+      for (const h of a.holdings) {
+        let u = h.units, cash = h.invested ?? 0;
+        for (const e of events) {
+          if (e.h !== h) continue;
+          if (!e.after && e.date > day) { u -= e.units; cash -= e.amount; }   // bought after this day
+          if (e.after && e.date <= day) { u += e.units; cash += e.amount; }   // estimated buy already made
+        }
+        if (u == null || u < -1e-9 || cash < 0) ok = false;
+        v += Math.max(u, 0) * price[h.market].get(day); inv += cash;
+      }
+    }
+    if (ok) { value.push([day, v]); putIn.push([day, inv]); }
+  }
+  return value.length > 1 ? { value, putIn, start: dates[0], last, worked: events.some((e) => !e.after) } : null;
+}
+
 /* ---------- render ---------- */
 function renderPortfolio(d) {
   const host = $("pf-body"), p = loadPortfolio();
@@ -150,6 +202,13 @@ function renderPortfolio(d) {
     <div class="pf-line">${gbpSigned(gain)} <span class="m">(${pctOf(gain, invested) == null ? "no data" : signed(pctOf(gain, invested))}) on ${gbp(invested)} put in</span></div>
     <div class="pf-line"><span class="m">Today</span> ${gbpSigned(todayAll)} <span class="m">from each fund's latest price move</span></div>
     ${allBuys.length ? `<p class="est">Includes ${allBuys.length} estimated scheduled ${allBuys.length === 1 ? "buy" : "buys"} (£${num(estTotal, 2)}) since ${esc(fmtDay(p.as_of))}, at the feed's price for each day. Tap Update and enter units from your apps to make it exact.</p>` : ""}
+    <div class="seg" role="group" aria-label="Portfolio chart period">
+      ${["1M", "3M"].map((r) => `<button class="chip" type="button" data-pfr="${r}" aria-pressed="${r === pfState.range}">${r === "1M" ? "1 month" : "3 months"}</button>`).join("")}
+    </div>
+    <div class="legend"><span style="color:var(--ac)"><i></i>Value</span><span style="color:var(--mu)"><i class="dash"></i>Put in</span></div>
+    <div class="m readout" id="pf-read" aria-live="polite">Slide across the chart to read each day.</div>
+    <div class="tchart" id="pf-chart"></div>
+    <p class="m" id="pf-chart-note"></p>
     <p class="m">${esc(planLead)} to put in about £${num(perMonth, 0)} a month (${monthly.filter((x) => x.plan).map((x) => `${esc(x.a.name)} ${esc(planText(x.plan))}`).join("; ")}).</p>
   </div><div class="grid pf-grid">`;
 
@@ -164,9 +223,54 @@ function renderPortfolio(d) {
   });
   s += `</div><p class="m">Values are your units × the latest prices above. Saved only on this phone. Last updated from your apps on ${esc(fmtDay(p.as_of, { day: "numeric", month: "short", year: "numeric" }))}.${pfState.msg ? " " + esc(pfState.msg) : ""}</p>`;
   host.innerHTML = s;
+  drawPortfolioChart(p, markets);
+  host.querySelectorAll("[data-pfr]").forEach((b) => b.addEventListener("click", () => {
+    pfState.range = b.dataset.pfr;
+    host.querySelectorAll("[data-pfr]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.pfr === pfState.range)));
+    drawPortfolioChart(p, markets);
+  }));
+  // Rolling total: count up once when the app opens.
+  const big = host.querySelector(".pf-big");
+  if (!pfState.rolled && total != null && big) {
+    pfState.rolled = true;
+    if (!reduced()) {
+      const t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / 1100), v = total * (1 - (1 - k) ** 3);
+        big.textContent = "£" + num(v, 2);
+        if (k < 1) requestAnimationFrame(step);
+      };
+      big.textContent = "£" + num(0, 2);
+      // start when the opening animation has cleared, so it is seen
+      setTimeout(() => requestAnimationFrame(step), document.body.classList.contains("splashing") ? 1500 : 0);
+    }
+  }
   host.querySelectorAll("[data-acc]").forEach((b) => b.addEventListener("click", () => {
     pfState.open = pfState.open === b.dataset.acc ? null : b.dataset.acc; renderPortfolio(state.data);
   }));
+}
+
+function drawPortfolioChart(p, markets) {
+  const hist = portfolioHistory(p, markets, pfState.range === "3M" ? 3 : 1);
+  const box = $("pf-chart"), note = $("pf-chart-note");
+  if (!box) return;
+  if (!hist) { box.innerHTML = '<p class="nd">No data for this period.</p>'; note.textContent = ""; return; }
+  const inv = new Map(hist.putIn);
+  drawChart(box, {
+    lines: [
+      { id: "putin", pts: hist.putIn, colour: "var(--mu)", dash: true },
+      { id: "value", pts: hist.value, colour: "var(--ac)", dash: false, bold: true },
+    ],
+    height: 180, isPct: false,
+    fmtY: (v, step) => "£" + num(v, step < 10 ? 1 : 0),
+    onRead: (day) => {
+      const v = hist.value.find((x) => x[0] === day)?.[1], c = inv.get(day);
+      $("pf-read").innerHTML = `<b>${esc(fmtDay(day, { weekday: "short", day: "numeric", month: "short" }))}</b>: ` +
+        (v == null ? '<span class="nd">no data</span>' : `${gbp(v)} · put in ${gbp(c)} · ${gbpSigned(v - c)}`);
+    },
+  });
+  note.textContent = `To ${fmtDay(hist.last)}, the latest day all your funds have a price.` +
+    (hist.worked ? ` Before ${fmtDay(p.as_of)}, worked back from your plans at each day's real price, so it's approximate.` : "");
 }
 
 function accountDetail(a, v, p, today) {

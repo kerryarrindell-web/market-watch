@@ -130,6 +130,7 @@ table.fc td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .notes { margin-top: 24px; }
 footer { margin-top: 24px; }
 
+#portfolio .u, #portfolio .d { white-space: nowrap; }
 .est { color: var(--warn); font-size: 13px; display: block; }
 .pf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .pf-total { margin-top: 10px; }

@@ -2,7 +2,7 @@
    Online: always fetch fresh (network first), and save a copy.
    Offline or very slow: serve the last saved copy, marked so the page can say
    it is showing saved prices. Prices are never altered or estimated here. */
-const CACHE = "market-watch-v3";
+const CACHE = "market-watch-v4";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "portfolio.js", "manifest.webmanifest",
   "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png",
   "data/prices.json", "data/commentary.json"];

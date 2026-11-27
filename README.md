@@ -52,6 +52,8 @@ Preview it locally with `python3 -m http.server -d public 8000`.
 
 `public/portfolio.js` adds a "My portfolio" section showing the total value, the gain on money put in, today's change, and a card for each account (Monzo and Trading 212). A card opens to show its holdings, target split, plan and next payment date.
 
+- **Total** rolls up when the app opens, and gains and today's change carry ▲/▼ arrows.
+- **Graph:** value against money put in over 1 or 3 months, plotted only on days all your funds have a real price. Before your last update it's worked back from your plans at each day's real price, and labelled as approximate.
 - **Value** is units × the feed's latest real price. You enter the units and the amount you put in.
 - **Your figures are kept off the site.** They're saved in the browser's localStorage on your phone and are never in this repo or sent anywhere. A setup code (the same data as base64 text) loads them in one paste, and **Update** edits them.
 - **Scheduled buys are estimated, as you asked.** Each buy due since the last update is split by target weight and added at the feed's real price for that day, or the latest real price if that day's isn't out yet. These buys are labelled "estimated" until you enter real units with **Update**, which replaces them.
