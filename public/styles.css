@@ -145,6 +145,28 @@ legend { padding: 0 6px; font-weight: 600; }
 .fld input, .fld textarea { font: inherit; font-size: 16px; color: var(--tx); background: var(--page); border: 1px solid var(--bd); border-radius: 10px; padding: 8px 10px; width: 100%; min-width: 0; }
 .fld textarea { font-family: ui-monospace, Menlo, monospace; font-size: 13px; word-break: break-all; }
 details { margin-top: 10px; } summary { cursor: pointer; color: var(--ac); }
+/* Opening animation: the icon's gold line draws itself, then the title fades in. */
+#splash {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  background: radial-gradient(120% 80% at 80% 90%, #2a2216 0%, #0a0b0f 60%); color: #f6f1e6;
+  transition: opacity .45s ease, visibility .45s;
+}
+body.splashing main, body.splashing main * { animation-play-state: paused !important; }
+#splash.done { opacity: 0; visibility: hidden; }
+.splash-inner { display: grid; justify-items: center; gap: 10px; }
+.splash-mark { width: 120px; height: 120px; overflow: visible; }
+.splash-base { stroke: #c9a96a; stroke-width: 1.5; opacity: 0; animation: splash-fade .4s .1s ease-out forwards; }
+.splash-line { fill: none; stroke: #d4b574; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .8s .15s cubic-bezier(.6,0,.3,1) forwards; }
+.splash-dot { fill: #d4b574; transform-box: fill-box; transform-origin: center; transform: scale(0);
+  animation: splash-pop .35s .9s cubic-bezier(.3,1.6,.5,1) forwards; }
+.splash-title { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 30px;
+  opacity: 0; transform: translateY(8px); animation: splash-up .5s .95s ease-out forwards; }
+.splash-date { color: #d4b574; letter-spacing: .14em; text-transform: uppercase; font-size: 11px;
+  opacity: 0; animation: splash-up .5s 1.1s ease-out forwards; }
+@keyframes splash-fade { to { opacity: .7; } }
+@keyframes splash-pop { to { transform: scale(1); } }
+@keyframes splash-up { to { opacity: 1; transform: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .hero, .tile, section { animation: rise .5s both; }
@@ -153,6 +175,7 @@ details { margin-top: 10px; } summary { cursor: pointer; color: var(--ac); }
 
 @media (max-width: 360px) { .big { font-size: 52px; } .three .fig { font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) {
+  #splash { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .line { stroke-dasharray: none; }
 }

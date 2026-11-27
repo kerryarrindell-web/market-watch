@@ -72,6 +72,7 @@ async function load(manual = false) {
     state.lastLoad = Date.now();
     btn.disabled = false; btn.textContent = "Refresh";
     render();
+    splash.done();
   }
 }
 
@@ -435,6 +436,26 @@ function render() {
   renderNotes(d);
   state.firstPaint = false;
 }
+
+/* ---------- opening animation ---------- */
+const splash = (() => {
+  const el = $("splash");
+  if (!el) return { done() {} };
+  let seen = false;
+  try { seen = sessionStorage.getItem("mw-splash") === "1"; sessionStorage.setItem("mw-splash", "1"); } catch (e) { /* storage blocked */ }
+  if (reduced() || seen) { el.remove(); return { done() {} }; }
+  document.body.classList.add("splashing");
+  $("splash-date").textContent = fmtDay(londonToday(), { weekday: "long", day: "numeric", month: "long" });
+  const t0 = performance.now(); let closed = false;
+  const close = () => {
+    if (closed) return; closed = true;
+    el.classList.add("done");
+    document.body.classList.remove("splashing");
+    setTimeout(() => el.remove(), 500);
+  };
+  setTimeout(close, 4000);                               // never hold the app back for long
+  return { done() { setTimeout(close, Math.max(0, 1600 - (performance.now() - t0))); } };
+})();
 
 /* ---------- wiring ---------- */
 const isDark = () => document.documentElement.dataset.theme !== "light";
