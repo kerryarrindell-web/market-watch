@@ -1,26 +1,12 @@
 {
  "schema": 2,
- "updated": "2026-11-28T15:14:16+00:00",
- "last_attempt": "2026-11-28T15:14:16+00:00",
+ "updated": "2026-11-28T15:15:52+00:00",
+ "last_attempt": "2026-11-28T15:15:52+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
-    {
-     "title": "Christmas market 'absolutely vital' for businesses",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/videos/cx1l0evzj54qo?at_medium=RSS&at_campaign=rss",
-     "published": "2026-11-28T12:09+00:00",
-     "topic": "Stock markets"
-    },
-    {
-     "title": "Amazon’s sale deals deceive customers, thinktank alleges",
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/global/2026/nov/27/amazon-sale-deals-deceive-customers-black-friday-cyber-monday",
-     "published": "2026-11-27T14:00+00:00",
-     "topic": "AI and big tech"
-    },
     {
      "title": "Liesman: Nvidia whiplash tests Kevin Warsh’s push to read market signals",
      "source": "CNBC",
@@ -36,17 +22,31 @@
      "topic": "Stock markets"
     },
     {
-     "title": "‘It’s not helping’: calls for guardrails and regulations as AI use rises at US retailers",
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/us-news/2026/nov/27/ai-retailer-consumer-guardrails",
-     "published": "2026-11-27T10:00+00:00",
-     "topic": "AI and big tech"
-    },
-    {
      "title": "Asia made a big AI bet on Nvidia. What happens now?",
      "source": "BBC News",
      "url": "https://www.bbc.co.uk/news/articles/cqevr4lnd1nxo?at_medium=RSS&at_campaign=rss",
      "published": "2026-11-26T23:08+00:00",
+     "topic": "AI and big tech"
+    },
+    {
+     "title": "Faisal Islam: Why Trump's new tariffs are less of a threat",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6r7g4e3yep1o?at_medium=RSS&at_campaign=rss",
+     "published": "2026-11-26T19:55+00:00",
+     "topic": "Trade and tariffs"
+    },
+    {
+     "title": "Semiconductor chips are the new oil. Here's why",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html",
+     "published": "2026-11-26T17:52+00:00",
+     "topic": "AI and big tech"
+    },
+    {
+     "title": "Buyer beware? Nvidia's volatile swings expose risks of single-stock ETFs",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/11/26/nvidias-volatile-swings-expose-risks-of-single-stock-etfs.html",
+     "published": "2026-11-26T16:00+00:00",
      "topic": "AI and big tech"
     }
    ],
@@ -55,20 +55,13 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-11-28T15:14:16+00:00"
+   "updated": "2026-11-28T15:15:52+00:00"
   },
   "drivers": {
    "topics": [
     {
      "topic": "AI and big tech",
      "items": [
-      {
-       "title": "Amazon’s sale deals deceive customers, thinktank alleges",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/global/2026/nov/27/amazon-sale-deals-deceive-customers-black-friday-cyber-monday",
-       "published": "2026-11-27T14:00+00:00",
-       "topic": "AI and big tech"
-      },
       {
        "title": "Liesman: Nvidia whiplash tests Kevin Warsh’s push to read market signals",
        "source": "CNBC",
@@ -77,10 +70,17 @@
        "topic": "AI and big tech"
       },
       {
-       "title": "‘It’s not helping’: calls for guardrails and regulations as AI use rises at US retailers",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/us-news/2026/nov/27/ai-retailer-consumer-guardrails",
-       "published": "2026-11-27T10:00+00:00",
+       "title": "Asia made a big AI bet on Nvidia. What happens now?",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cqevr4lnd1nxo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-11-26T23:08+00:00",
+       "topic": "AI and big tech"
+      },
+      {
+       "title": "Semiconductor chips are the new oil. Here's why",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html",
+       "published": "2026-11-26T17:52+00:00",
        "topic": "AI and big tech"
       }
      ]
@@ -108,18 +108,6 @@
        "url": "https://www.cnbc.com/2026/11/23/john-williams-fed-inflation-rate-hikes.html",
        "published": "2026-11-24T13:33+00:00",
        "topic": "Interest rates and inflation"
-      }
-     ]
-    },
-    {
-     "topic": "Gold and oil",
-     "items": [
-      {
-       "title": "‘Once installed, there’s no getting rid of it’: what Falklands oil plans mean for its seals, whales and penguins",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/global-development/2026/nov/23/falkland-islands-argentina-sea-lion-oil-environment-sovereignty-wildlife-pollution",
-       "published": "2026-11-23T06:00+00:00",
-       "topic": "Gold and oil"
       }
      ]
     },
@@ -153,24 +141,10 @@
      "topic": "Stock markets",
      "items": [
       {
-       "title": "Christmas market 'absolutely vital' for businesses",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/videos/cx1l0evzj54qo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-11-28T12:09+00:00",
-       "topic": "Stock markets"
-      },
-      {
        "title": "The S&P 500 is in a correction. Bear markets and recessions don't always follow",
        "source": "CNBC",
        "url": "https://www.cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html",
        "published": "2026-11-27T13:21+00:00",
-       "topic": "Stock markets"
-      },
-      {
-       "title": "Prediction markets push OpenAI IPO expectations later into 2027",
-       "source": "CNBC",
-       "url": "https://www.cnbc.com/2026/11/25/openai-ipo-odds-2027-prediction-markets.html",
-       "published": "2026-11-25T17:08+00:00",
        "topic": "Stock markets"
       }
      ]
@@ -181,7 +155,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-11-28T15:14:16+00:00"
+   "updated": "2026-11-28T15:15:52+00:00"
   },
   "coming_up": {
    "items": [
@@ -202,7 +176,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-11-28T15:14:16+00:00"
+   "updated": "2026-11-28T15:15:52+00:00"
   }
  },
  "forecasts": {
