@@ -56,3 +56,13 @@ def test_failed_sources_keep_previous_sections_and_forecasts(monkeypatch):
     assert out["status"] == "failed" and out["updated"] == prev["updated"]
     assert out["sections"]["news"]["items"] == [{"title": "x"}] and out["sections"]["news"]["kept_from_previous"]
     assert out["forecasts"] == prev["forecasts"]               # never edited by the job
+
+
+def test_topic_matching_ignores_off_topic_stories():
+    t = briefing.topic_of
+    assert t("Christmas market 'absolutely vital' for businesses") is None
+    assert t("Amazon's sale deals deceive customers, thinktank alleges") is None
+    assert t("'It's not helping': calls for guardrails as AI use rises at US retailers") is None
+    assert t("Asia made a big AI bet on Nvidia. What happens now?") == "AI and big tech"
+    assert t("The S&P 500 is in a correction. Bear markets and recessions don't always follow") == "Stock markets"
+    assert t("Bank of England holds interest rates") == "Interest rates and inflation"

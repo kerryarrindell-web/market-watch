@@ -38,12 +38,17 @@ FEEDS = [
 FED_URL = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
 BOE_URL = "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
 
-TOPICS = [  # (topic, word patterns); a headline goes under the first topic it matches
-    ("AI and big tech", r"\bAI\b|artificial intelligence|Nvidia|Apple|Microsoft|Alphabet|Google|Amazon|\bMeta\b|chipmaker|semiconductor|tech stocks?"),
-    ("Interest rates and inflation", r"interest rates?|inflation|Federal Reserve|\bthe Fed\b|\bFed\b|Bank of England|rate cuts?|rate rise|bond yields?|gilts?|Treasur(y|ies)"),
-    ("Gold and oil", r"\bgold\b|\boil\b|Brent|crude|commodit"),
-    ("Trade and tariffs", r"tariffs?|trade war|trade deal"),
-    ("Stock markets", r"stock market|stocks|shares|FTSE|S&P 500|Wall Street|\bDow\b|Nasdaq|markets?\b"),
+FINANCE = (r"shares?|stocks?|investors?|earnings|valuations?|bubble|spending|chips?|markets?|sell-?off|rally|"
+           r"slump|surge|plunge|tumble|slide|\bbet\b|profits?|revenue|record high|correction")
+TOPICS = [  # (topic, pattern, also required); a headline goes under the first topic it matches
+    ("AI and big tech", r"\bAI\b|artificial intelligence|Nvidia|Apple|Microsoft|Alphabet|Google|Amazon|\bMeta\b|"
+     r"chipmakers?|semiconductors?|tech stocks?", FINANCE),
+    ("Interest rates and inflation", r"interest rates?|inflation|Federal Reserve|\bthe Fed\b|\bFed\b|Bank of England|"
+     r"rate cuts?|rate rise|bond yields?|gilts?|Treasur(y|ies)", None),
+    ("Gold and oil", r"\bgold\b|\boil price|\boil\b.*\b(price|barrel|Opec)|Brent|crude", None),
+    ("Trade and tariffs", r"tariffs?|trade war|trade deal", None),
+    ("Stock markets", r"stock markets?|\bstocks\b|\bshares\b|FTSE|S&P 500|Wall Street|\bDow\b|Nasdaq|"
+     r"bear market|bull market|global markets", None),
 ]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
@@ -78,8 +83,8 @@ def parse_rss(xml_bytes: bytes, source: str) -> list[dict]:
 
 
 def topic_of(title: str) -> str | None:
-    for topic, pattern in TOPICS:
-        if re.search(pattern, title, re.I):
+    for topic, pattern, required in TOPICS:
+        if re.search(pattern, title, re.I) and (not required or re.search(required, title, re.I)):
             return topic
     return None
 
@@ -98,7 +103,7 @@ def build_news(items: list[dict], now: dt.datetime) -> tuple[list[dict], list[di
         recent.append(dict(it, topic=t))
     news = recent[:6]
     drivers = []
-    for topic, _ in TOPICS:
+    for topic, _, _ in TOPICS:
         group = [x for x in recent if x["topic"] == topic][:3]
         if group:
             drivers.append({"topic": topic, "items": group})
