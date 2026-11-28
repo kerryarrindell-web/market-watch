@@ -8,7 +8,7 @@ const COMMENTARY_URL = "data/commentary.json";
 const HOLDINGS_URL = "data/holdings.json";
 const AUTO_REFRESH_MS = 5 * 60 * 1000;
 const STALE_AFTER = { etf: 1, fund: 2 };       // weekdays with no new price (matches the feed)
-const FEED_OLD_AFTER_MS = 26 * 3600 * 1000;    // warn if the feed itself has stopped
+const STATUS_URL = "data/status.json";
 const DASHED = new Set(["hsbc"]);              // HSBC tracks the same index as VWRP: same colour, dashed
 
 const $ = (id) => document.getElementById(id);
@@ -61,8 +61,9 @@ async function load(manual = false) {
   const btn = $("refresh");
   btn.disabled = true; btn.textContent = "Refreshing…";
   try {
-    const [feed, comm, hold] = await Promise.all([getJSON(FEED_URL), getJSON(COMMENTARY_URL).catch(() => null),
-      getJSON(HOLDINGS_URL).catch(() => null)]);
+    const [feed, comm, hold, stat] = await Promise.all([getJSON(FEED_URL), getJSON(COMMENTARY_URL).catch(() => null),
+      getJSON(HOLDINGS_URL).catch(() => null), getJSON(STATUS_URL).catch(() => null)]);
+    if (stat) state.updates = stat.json;
     state.data = feed.json;
     if (comm) state.commentary = comm.json;
     if (hold) state.holdings = hold.json;
@@ -174,10 +175,28 @@ function renderHeader(d) {
     : state.status || "Loading prices…";
 }
 
+/* A data file is stale when a whole weekday has passed since it was last
+   updated (it updates every weekday evening, so one missed evening shows). */
+const londonDayOf = (iso) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date(iso));
+const isStale = (iso) => !iso || weekdaysMissed(londonDayOf(iso), londonToday()) > 0;
+
+function updateWarnings(d, c) {
+  const out = [], u = state.updates || {};
+  const failed = (name) => u[name] && u[name].ok === false;
+  if (d && failed("prices"))
+    out.push(`The price update failed at ${fmtDateTime(u.prices.last_attempt)}. Showing prices from ${fmtDateTime(d.generated_at)}.`);
+  else if (d && isStale(d.generated_at))
+    out.push(`Prices haven't updated since ${fmtDateTime(d.generated_at)}.`);
+  const briefingAt = c?.updated;
+  if (c && (failed("briefing") || c.status === "failed"))
+    out.push(`The briefing update failed at ${fmtDateTime(u.briefing?.last_attempt || c.last_attempt)}. Showing the version from ${briefingAt ? fmtDateTime(briefingAt) : "earlier"}.`);
+  else if (c && isStale(briefingAt))
+    out.push(`The briefing hasn't updated since ${briefingAt ? fmtDateTime(briefingAt) : "it was first written"}.`);
+  return out;
+}
+
 function warningsFor(d) {
-  const out = [], today = londonToday();
-  if (Date.now() - new Date(d.generated_at).getTime() > FEED_OLD_AFTER_MS)
-    out.push(`The feed hasn't updated since ${fmtDateTime(d.generated_at)}.`);
+  const out = updateWarnings(d, state.commentary), today = londonToday();
   for (const m of d.markets) {
     if (m.status !== "ok") { out.push(`${m.short}: no data.`); continue; }
     const missed = weekdaysMissed(m.price_date, today);
@@ -377,6 +396,11 @@ function renderChart(d) {
   });
 }
 
+const when = (iso) => fmtDay(londonDayOf(iso), { weekday: "short", day: "numeric", month: "short" });
+const headline = (x) => `<li><a href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>
+  <span class="m">${esc(x.source)}, ${esc(when(x.published))}</span></li>`;
+const sectionNote = (s) => s ? `<p class="m">Updated ${esc(fmtDateTime(s.updated))}${s.kept_from_previous ? " (the latest update couldn't refresh this, so it's the previous version)" : ""}.</p>` : "";
+
 function renderWeekly(d, c) {
   const host = $("weekly"), t = d?.totals?.week;
   const names = Object.fromEntries((d?.markets || []).map((m) => [m.id, m.short]));
@@ -384,17 +408,35 @@ function renderWeekly(d, c) {
     ? `<p><b>What moved</b> <span class="m">(${esc(fmtDay(t.from_date))} → ${esc(fmtDay(t.to_date))}, matching dates)</span><br>` +
       Object.entries(t.pct).sort((a, b) => b[1] - a[1]).map(([id, v]) => `${esc(names[id])} ${tag(v)}`).join(" · ") + "</p>"
     : '<p><b>What moved:</b> <span class="nd">no data</span></p>';
-  const why = c?.why?.length
-    ? `<p><b>Why</b></p><ul>${c.why.map((w) => `<li>${esc(w.text)} ${w.sources.map(link).join(", ")}</li>`).join("")}</ul>` : "";
-  const coming = c?.coming_up?.length
-    ? `<p><b>Coming up</b></p><ul>${c.coming_up.map((e) => `<li>${esc(fmtDay(e.date, { weekday: "short", day: "numeric", month: "short" }))}: <a href="${safeUrl(e.url)}" target="_blank" rel="noopener">${esc(e.text)}</a></li>`).join("")}</ul>` : "";
-  host.innerHTML = moved + why + coming + (c ? `<p class="m">Commentary written ${esc(fmtDay(c.updated, { day: "numeric", month: "long", year: "numeric" }))}.</p>` : "");
+  if (c?.schema !== 2) {                      // older hand-written file, until the first automatic update
+    const why = c?.why?.length ? `<p><b>Why</b></p><ul>${c.why.map((w) => `<li>${esc(w.text)} ${w.sources.map(link).join(", ")}</li>`).join("")}</ul>` : "";
+    const coming = c?.coming_up?.length ? `<p><b>Coming up</b></p><ul>${c.coming_up.map((e) => `<li>${esc(fmtDay(e.date, { weekday: "short", day: "numeric", month: "short" }))}: <a href="${safeUrl(e.url)}" target="_blank" rel="noopener">${esc(e.text)}</a></li>`).join("")}</ul>` : "";
+    host.innerHTML = moved + why + coming + (c ? `<p class="m">Written by hand on ${esc(fmtDay(c.updated, { day: "numeric", month: "long", year: "numeric" }))}.</p>` : "");
+    return;
+  }
+  const news = c.sections?.news, cal = c.sections?.coming_up;
+  const newsHtml = news?.items?.length
+    ? `<p><b>In the news</b> <span class="m">(headlines as published)</span></p><ul class="news">${news.items.map(headline).join("")}</ul>${sectionNote(news)}`
+    : `<p><b>In the news:</b> <span class="nd">no relevant headlines found</span></p>${sectionNote(news)}`;
+  const calHtml = cal ? `<p><b>Coming up</b></p>${cal.items.length
+    ? `<ul>${cal.items.map((e) => `<li>${esc(fmtDay(e.date, { weekday: "short", day: "numeric", month: "short" }))}: <a href="${safeUrl(e.url)}" target="_blank" rel="noopener">${esc(e.text)}</a> <span class="m">(${esc(e.source)} calendar)</span></li>`).join("")}</ul>`
+    : '<p class="m">No Federal Reserve or Bank of England decisions in the next 45 days.</p>'}${sectionNote(cal)}` : "";
+  host.innerHTML = moved + newsHtml + calHtml;
 }
 
 function renderDrivers(c) {
-  $("drivers").innerHTML = c?.drivers?.length
-    ? `<span class="label">News summary · ${esc(fmtDay(c.updated))}</span><ul>${c.drivers.map((x) => `<li><b>${esc(x.title)}:</b> ${esc(x.text)} ${x.sources.map(link).join(", ")}</li>`).join("")}</ul>`
-    : '<p class="nd">No commentary yet.</p>';
+  if (c?.schema !== 2) {
+    $("drivers").innerHTML = c?.drivers?.length
+      ? `<span class="label">News summary · ${esc(fmtDay(c.updated))}</span><ul>${c.drivers.map((x) => `<li><b>${esc(x.title)}:</b> ${esc(x.text)} ${x.sources.map(link).join(", ")}</li>`).join("")}</ul>`
+      : '<p class="nd">No commentary yet.</p>';
+    return;
+  }
+  const dr = c.sections?.drivers;
+  $("drivers").innerHTML = dr?.topics?.length
+    ? `<span class="label">Headlines by topic · last 7 days</span>${dr.topics.map((tp) =>
+        `<p><b>${esc(tp.topic)}</b></p><ul class="news">${tp.items.map(headline).join("")}</ul>`).join("")}
+       <p class="m">Headlines are quoted from ${esc((dr.sources || []).join(", "))}, with their dates and links. Nothing is rewritten.</p>${sectionNote(dr)}`
+    : `<p class="nd">No relevant headlines found.</p>${sectionNote(dr)}`;
 }
 
 function renderForecasts(d, c) {

@@ -1,11 +1,19 @@
 name: Market watch
 
-# Fetches prices, commits public/data/prices.json, and publishes public/ to GitHub Pages.
+# Updates the app's data files and publishes public/ to GitHub Pages.
+#   prices.json     - feed/fetch.py     - market hours, weekday evenings, Saturday morning
+#   commentary.json - feed/briefing.py  - weekday evenings
+#   holdings.json   - feed/holdings.py  - daily, early morning
+#   status.json     - feed/status.py    - after every update: what worked, what failed
+# If an update fails, the previous file is kept and published, the app shows a
+# warning, and this run is marked failed so GitHub emails the repo owner.
+# No personal holdings are used or stored here.
 # Settings -> Pages -> Source must be set to "GitHub Actions".
 on:
   schedule:
-    - cron: "*/30 7-17 * * 1-5"   # every 30 min, London market hours (UTC; covers GMT and BST)
-    - cron: "15 9 * * 6"          # Saturday: picks up Friday's fund prices
+    - cron: "*/30 7-17 * * 1-5"   # every 30 min, London market hours (times are UTC)
+    - cron: "40 21 * * 1-5"       # weekday evening: 9:40pm GMT / 10:40pm BST, after fund prices
+    - cron: "15 9 * * 6"          # Saturday morning: catches Friday's late fund prices
     - cron: "40 5 * * *"          # daily: official fund holdings (they change monthly)
   push:
     branches: [main]
@@ -23,7 +31,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    outputs:
+      failed: ${{ steps.prices.outcome == 'failure' || steps.briefing.outcome == 'failure' || steps.holdings.outcome == 'failure' }}
+    env:
+      EVENING: ${{ github.event.schedule == '40 21 * * 1-5' || github.event_name == 'workflow_dispatch' }}
+      HOLDINGS: ${{ github.event.schedule == '40 5 * * *' || github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,21 +45,36 @@ jobs:
       - run: pip install -r feed/requirements.txt pytest
       - run: python -m pytest -q tests
       - name: Fetch prices
+        id: prices
         if: github.event_name != 'push'
-        continue-on-error: true      # still publish the last saved prices if Yahoo is down
+        continue-on-error: true      # the previous prices are kept and still published
         run: python feed/fetch.py
-      - name: Fetch official fund holdings
-        if: github.event.schedule == '40 5 * * *' || github.event_name == 'workflow_dispatch'
+      - name: Build the market briefing
+        id: briefing
+        if: env.EVENING == 'true'
+        continue-on-error: true      # each section keeps its previous version on failure
+        run: python feed/briefing.py
+      - name: Fetch fund holdings
+        id: holdings
+        if: env.HOLDINGS == 'true'
         continue-on-error: true
         run: python feed/holdings.py
-      - name: Commit new prices
+      - name: Record update status
+        if: github.event_name != 'push'
+        run: >
+          python feed/status.py
+          prices=${{ steps.prices.outcome }}
+          briefing=${{ steps.briefing.outcome }}
+          holdings=${{ steps.holdings.outcome }}
+      - name: Commit updated data
         if: github.event_name != 'push'
         run: |
           git config user.name "market-watch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/prices.json public/data/holdings.json
+          git add public/data/prices.json public/data/holdings.json public/data/commentary.json public/data/status.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
-          git commit -m "Update market prices"
+          git commit -m "Update market data"
+          git pull --rebase --quiet origin main
           git push
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -62,3 +90,13 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  report:
+    # Runs after publishing, so the previous data is live; failing here makes GitHub email the owner.
+    needs: [build, deploy]
+    if: needs.build.outputs.failed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::A data update failed. The app is showing the previous version and a warning."
+          exit 1

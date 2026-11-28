@@ -58,6 +58,29 @@ Preview it locally with `python3 -m http.server -d public 8000`.
 - **Your figures are kept off the site.** They're saved in the browser's localStorage on your phone and are never in this repo or sent anywhere. A setup code (the same data as base64 text) loads them in one paste, and **Update** edits them.
 - **Scheduled buys are estimated, as you asked.** Each buy due since the last update is split by target weight and added at the feed's real price for that day, or the latest real price if that day's isn't out yet. These buys are labelled "estimated" until you enter real units with **Update**, which replaces them.
 
+## Automatic updates
+
+| File | Script | When (GitHub Actions, `.github/workflows/market-watch.yml`) |
+|---|---|---|
+| `prices.json` | `feed/fetch.py` | Every 30 min in London market hours, every weekday evening (21:40 UTC, which is 9:40pm GMT or 10:40pm BST), and Saturday 09:15 UTC |
+| `commentary.json` | `feed/briefing.py` | Every weekday evening (21:40 UTC) |
+| `holdings.json` | `feed/holdings.py` | Daily, 05:40 UTC |
+| `status.json` | `feed/status.py` | After each update: when it was tried, whether it worked, and when it last succeeded |
+
+**The briefing** is built only from real, dated, linked sources:
+- **News and market drivers:** headlines from the BBC, Guardian and CNBC RSS feeds, quoted as published, from the last 7 days, grouped by topic.
+- **Coming up:** the Federal Reserve's and Bank of England's own calendars.
+- **Bank forecasts:** kept exactly as stored, dated, linked and labelled as opinions. The job never edits them.
+
+Nothing is written or invented by the job.
+
+**If something fails:**
+- The previous file, or the previous section of the briefing, is kept and published, so the app never shows blanks.
+- The app shows each section's "Updated" time, and warns when an update failed or a whole weekday has passed without one.
+- The run is marked failed, so GitHub emails the owner.
+
+No personal holdings are used by any job.
+
 ## Where my money is (look-through)
 
 `feed/holdings.py` writes `public/data/holdings.json` once a day, using only each provider's official, dated data:
