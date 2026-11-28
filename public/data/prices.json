@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-28T15:15:49+00:00",
+ "generated_at": "2026-11-28T17:33:11+00:00",
  "sources": [
   {
    "name": "Yahoo Finance (via yfinance)",
@@ -1925,7 +1925,7 @@
    "currency": "GBP",
    "source_currency": "GBP",
    "market_time": null,
-   "fetched_at": "2026-11-28T15:15:49+00:00",
+   "fetched_at": "2026-11-28T17:33:11+00:00",
    "status": "ok",
    "price": 138.199997,
    "price_date": "2026-11-27",
@@ -2484,7 +2484,7 @@
    "currency": "GBP",
    "source_currency": "GBP",
    "market_time": null,
-   "fetched_at": "2026-11-28T15:15:49+00:00",
+   "fetched_at": "2026-11-28T17:33:11+00:00",
    "status": "ok",
    "price": 107.639999,
    "price_date": "2026-11-27",
@@ -3043,7 +3043,7 @@
    "currency": "GBP",
    "source_currency": "GBp",
    "market_time": null,
-   "fetched_at": "2026-11-28T15:15:49+00:00",
+   "fetched_at": "2026-11-28T17:33:11+00:00",
    "status": "ok",
    "price": 53.68,
    "price_date": "2026-11-27",
@@ -3602,7 +3602,7 @@
    "currency": "GBP",
    "source_currency": "GBP",
    "market_time": null,
-   "fetched_at": "2026-11-28T15:15:49+00:00",
+   "fetched_at": "2026-11-28T17:33:11+00:00",
    "cross_check": {
     "source": "Financial Times",
     "status": "agrees",
@@ -4169,7 +4169,7 @@
    "currency": "GBP",
    "source_currency": "GBP",
    "market_time": null,
-   "fetched_at": "2026-11-28T15:15:49+00:00",
+   "fetched_at": "2026-11-28T17:33:11+00:00",
    "cross_check": {
     "source": "Financial Times",
     "status": "agrees",
