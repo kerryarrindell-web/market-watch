@@ -1,61 +1,237 @@
 {
-  "schema": 1,
-  "week_ending": "2026-11-27",
-  "updated": "2026-11-27",
-  "why": [
+ "schema": 2,
+ "updated": "2026-11-28T15:14:16+00:00",
+ "last_attempt": "2026-11-28T15:14:16+00:00",
+ "status": "ok",
+ "errors": [],
+ "sections": {
+  "news": {
+   "items": [
     {
-      "text": "Worries about how much companies are spending on AI hit technology shares hard in November, led by Nvidia and other chipmakers.",
-      "sources": [
-        {"label": "AP via AJC", "url": "https://www.ajc.com/news/2026/11/wall-street-shakes-again-as-nvidia-and-other-jittery-ai-stocks-swing-lower/"}
-      ]
+     "title": "Christmas market 'absolutely vital' for businesses",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/videos/cx1l0evzj54qo?at_medium=RSS&at_campaign=rss",
+     "published": "2026-11-28T12:09+00:00",
+     "topic": "Stock markets"
     },
     {
-      "text": "New US tariffs announced on 25 November dented sentiment.",
-      "sources": [
-        {"label": "Globe and Mail", "url": "https://theglobeandmail.com/investing/markets/stocks/MU/pressreleases/9029553/stock-market-news-for-nov-27-2026"}
-      ]
+     "title": "Amazon’s sale deals deceive customers, thinktank alleges",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/global/2026/nov/27/amazon-sale-deals-deceive-customers-black-friday-cyber-monday",
+     "published": "2026-11-27T14:00+00:00",
+     "topic": "AI and big tech"
+    },
+    {
+     "title": "Liesman: Nvidia whiplash tests Kevin Warsh’s push to read market signals",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/11/25/nvidia-kevin-warsh-fed-market-signals.html",
+     "published": "2026-11-27T13:29+00:00",
+     "topic": "AI and big tech"
+    },
+    {
+     "title": "The S&P 500 is in a correction. Bear markets and recessions don't always follow",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html",
+     "published": "2026-11-27T13:21+00:00",
+     "topic": "Stock markets"
+    },
+    {
+     "title": "‘It’s not helping’: calls for guardrails and regulations as AI use rises at US retailers",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/us-news/2026/nov/27/ai-retailer-consumer-guardrails",
+     "published": "2026-11-27T10:00+00:00",
+     "topic": "AI and big tech"
+    },
+    {
+     "title": "Asia made a big AI bet on Nvidia. What happens now?",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqevr4lnd1nxo?at_medium=RSS&at_campaign=rss",
+     "published": "2026-11-26T23:08+00:00",
+     "topic": "AI and big tech"
     }
-  ],
-  "coming_up": [
-    {"date": "2026-12-09", "text": "US Federal Reserve interest-rate decision (meeting 8–9 Dec)", "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"},
-    {"date": "2026-12-17", "text": "Bank of England interest-rate decision", "url": "https://www.bankofengland.co.uk/news/2025/september/monetary-policy-committee-dates-for-2026"}
-  ],
-  "drivers": [
+   ],
+   "sources": [
+    "BBC News",
+    "The Guardian",
+    "CNBC"
+   ],
+   "updated": "2026-11-28T15:14:16+00:00"
+  },
+  "drivers": {
+   "topics": [
     {
-      "title": "AI spending worries",
-      "text": "Doubts about returns on huge AI investment have driven sharp swings in big US tech shares, which make up a large part of the S&P 500 and the All-World funds.",
-      "sources": [
-        {"label": "AP via AJC", "url": "https://www.ajc.com/news/2026/11/more-drops-for-nvidia-and-other-ai-stocks-drag-the-us-market-lower/"}
-      ]
+     "topic": "AI and big tech",
+     "items": [
+      {
+       "title": "Amazon’s sale deals deceive customers, thinktank alleges",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/global/2026/nov/27/amazon-sale-deals-deceive-customers-black-friday-cyber-monday",
+       "published": "2026-11-27T14:00+00:00",
+       "topic": "AI and big tech"
+      },
+      {
+       "title": "Liesman: Nvidia whiplash tests Kevin Warsh’s push to read market signals",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/11/25/nvidia-kevin-warsh-fed-market-signals.html",
+       "published": "2026-11-27T13:29+00:00",
+       "topic": "AI and big tech"
+      },
+      {
+       "title": "‘It’s not helping’: calls for guardrails and regulations as AI use rises at US retailers",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/us-news/2026/nov/27/ai-retailer-consumer-guardrails",
+       "published": "2026-11-27T10:00+00:00",
+       "topic": "AI and big tech"
+      }
+     ]
     },
     {
-      "title": "Inflation and interest rates",
-      "text": "A hotter-than-expected US inflation report pushed bond yields up, making rate cuts look less likely.",
-      "sources": [
-        {"label": "AP via AJC", "url": "https://www.ajc.com/news/2026/11/wall-street-shakes-again-as-nvidia-and-other-jittery-ai-stocks-swing-lower/"}
-      ]
+     "topic": "Interest rates and inflation",
+     "items": [
+      {
+       "title": "UK food inflation could hit 5% next year, Bank of England says",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/business/2026/nov/25/uk-food-inflation-sharp-rise-next-year-mounting-cost-pressures-bank-of-england",
+       "published": "2026-11-25T19:25+00:00",
+       "topic": "Interest rates and inflation"
+      },
+      {
+       "title": "US inflation hits highest since May after prices climb 3.8% over the last year",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/business/2026/nov/25/consumer-prices-september-october-energy-inflation",
+       "published": "2026-11-25T15:46+00:00",
+       "topic": "Interest rates and inflation"
+      },
+      {
+       "title": "Fed's John Williams indicates higher interest rates likely 'over time' to address inflation",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/11/23/john-williams-fed-inflation-rate-hikes.html",
+       "published": "2026-11-24T13:33+00:00",
+       "topic": "Interest rates and inflation"
+      }
+     ]
     },
     {
-      "title": "Tariffs",
-      "text": "New US tariffs announced on 25 November added to the uncertainty.",
-      "sources": [
-        {"label": "Globe and Mail", "url": "https://theglobeandmail.com/investing/markets/stocks/MU/pressreleases/9029553/stock-market-news-for-nov-27-2026"}
-      ]
+     "topic": "Gold and oil",
+     "items": [
+      {
+       "title": "‘Once installed, there’s no getting rid of it’: what Falklands oil plans mean for its seals, whales and penguins",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/global-development/2026/nov/23/falkland-islands-argentina-sea-lion-oil-environment-sovereignty-wildlife-pollution",
+       "published": "2026-11-23T06:00+00:00",
+       "topic": "Gold and oil"
+      }
+     ]
     },
     {
-      "title": "Gold",
-      "text": "Gold has been volatile alongside oil prices and Middle East risk.",
-      "sources": [
-        {"label": "Saxo", "url": "https://home.saxo/en-gb/content/articles/macro/market-quick-take---nasdaq-briefly-hits-bear-market-territory-before-paring-losses---26-november-2026-26112026"}
-      ]
+     "topic": "Trade and tariffs",
+     "items": [
+      {
+       "title": "Faisal Islam: Why Trump's new tariffs are less of a threat",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/c6r7g4e3yep1o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-11-26T19:55+00:00",
+       "topic": "Trade and tariffs"
+      },
+      {
+       "title": "China reserves right to take ‘necessary measures’ after Trump’s new tariff proposals",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/us-news/2026/nov/26/brazil-china-react-to-new-trump-tariffs-threat",
+       "published": "2026-11-26T12:00+00:00",
+       "topic": "Trade and tariffs"
+      },
+      {
+       "title": "US announces new tariffs on host of countries including China",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/c893r9ke5p97o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-11-26T04:10+00:00",
+       "topic": "Trade and tariffs"
+      }
+     ]
+    },
+    {
+     "topic": "Stock markets",
+     "items": [
+      {
+       "title": "Christmas market 'absolutely vital' for businesses",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/videos/cx1l0evzj54qo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-11-28T12:09+00:00",
+       "topic": "Stock markets"
+      },
+      {
+       "title": "The S&P 500 is in a correction. Bear markets and recessions don't always follow",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html",
+       "published": "2026-11-27T13:21+00:00",
+       "topic": "Stock markets"
+      },
+      {
+       "title": "Prediction markets push OpenAI IPO expectations later into 2027",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/11/25/openai-ipo-odds-2027-prediction-markets.html",
+       "published": "2026-11-25T17:08+00:00",
+       "topic": "Stock markets"
+      }
+     ]
     }
-  ],
-  "forecasts": {
-    "note": "These are banks' opinions, and they are often wrong. They are not advice and not forecasts of these funds' prices.",
-    "items": [
-      {"asset": "sp500", "bank": "Morgan Stanley", "value": 8700, "horizon": "End of 2027", "published": "Nov 2026", "url": "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027"},
-      {"asset": "sp500", "bank": "Goldman Sachs", "value": 8700, "horizon": "End of 2027", "published": "Nov 2026", "url": "https://www.goldmansachs.com/insights/articles/s-and-p-500-forecast-to-climb-as-earnings-growth-powers-stocks-higher"},
-      {"asset": "gold", "bank": "Morgan Stanley", "value": 5250, "horizon": "Q4 2027", "published": "Nov 2026", "url": "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027"}
-    ]
+   ],
+   "sources": [
+    "BBC News",
+    "The Guardian",
+    "CNBC"
+   ],
+   "updated": "2026-11-28T15:14:16+00:00"
+  },
+  "coming_up": {
+   "items": [
+    {
+     "date": "2026-12-09",
+     "text": "US Federal Reserve interest-rate decision",
+     "source": "Federal Reserve",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    {
+     "date": "2026-12-17",
+     "text": "Bank of England interest-rate decision",
+     "source": "Bank of England",
+     "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+    }
+   ],
+   "sources": [
+    "Federal Reserve",
+    "Bank of England"
+   ],
+   "updated": "2026-11-28T15:14:16+00:00"
   }
+ },
+ "forecasts": {
+  "note": "These are banks' opinions, and they are often wrong. They are not advice and not forecasts of these funds' prices.",
+  "items": [
+   {
+    "asset": "sp500",
+    "bank": "Morgan Stanley",
+    "value": 8700,
+    "horizon": "End of 2027",
+    "published": "Nov 2026",
+    "url": "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027"
+   },
+   {
+    "asset": "sp500",
+    "bank": "Goldman Sachs",
+    "value": 8700,
+    "horizon": "End of 2027",
+    "published": "Nov 2026",
+    "url": "https://www.goldmansachs.com/insights/articles/s-and-p-500-forecast-to-climb-as-earnings-growth-powers-stocks-higher"
+   },
+   {
+    "asset": "gold",
+    "bank": "Morgan Stanley",
+    "value": 5250,
+    "horizon": "Q4 2027",
+    "published": "Nov 2026",
+    "url": "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027"
+   }
+  ]
+ }
 }
