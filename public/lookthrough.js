@@ -72,13 +72,20 @@ function renderLookThrough(fundValues, total) {
   // Sources, dates and coverage.
   const dated = lt.notes.map(({ id, f }) => {
     if (f.by_definition) return `${esc(fundName(id))}: gold only (physical gold ETC)`;
-    const d = f.holdings_as_of || f.regions_as_of;
-    return `${esc(fundName(id))}: ${esc(f.provider)}, as at ${esc(fmtDay(d, { day: "numeric", month: "short", year: "numeric" }))}${f.carried_over ? " (last saved copy)" : ""}`;
+    const long = (x) => fmtDay(x, { day: "numeric", month: "short", year: "numeric" });
+    const kept = f.carried_over ? " (last saved copy)" : "";
+    if (f.official === false) {
+      const range = f.holdings_as_of && f.holdings_as_of_latest && f.holdings_as_of !== f.holdings_as_of_latest
+        ? `${fmtDay(f.holdings_as_of)}–${long(f.holdings_as_of_latest)}` : long(f.holdings_as_of);
+      return `${esc(fundName(id))}: ${esc(f.provider)}, not BlackRock's own file; regions as at ${esc(long(f.regions_as_of))}, inner funds' holdings as at ${esc(range)}${kept}`;
+    }
+    return `${esc(fundName(id))}: ${esc(f.provider)} (official), as at ${esc(long(f.holdings_as_of || f.regions_as_of))}${kept}`;
   });
   const old = lt.notes.filter(({ f }) => !f.by_definition && ageDays(f.holdings_as_of || f.regions_as_of) > LT_OLD_DAYS);
   const coveredPct = (lt.covered / total) * 100;
   const partial = lt.missing.length > 0 || lt.notes.some(({ f }) => !f.by_definition && f.holdings_scope !== "full");
-  $("lt-sub").innerHTML = `Official holdings files · ${partial ? "partial" : "full"} coverage`;
+  const unofficial = lt.notes.some(({ f }) => f.official === false);
+  $("lt-sub").innerHTML = `${unofficial ? "Official files where available, FT (Morningstar) for MyMap 8" : "Official holdings files"} · ${partial ? "partial" : "full"} coverage`;
   const warnings = [
     ...old.map(({ id, f }) => `⚠ ${esc(fundName(id))}'s holdings are from ${esc(fmtDay(f.holdings_as_of || f.regions_as_of, { day: "numeric", month: "short", year: "numeric" }))}, over 3 months old.`),
     ...lt.missing.map((x) => `${esc(fundName(x.id))} (${gbp(x.value)}): no data. ${esc(x.reason)}`),
@@ -100,12 +107,12 @@ function renderLookThrough(fundValues, total) {
 
   // Top holdings across all funds.
   const scopes = lt.notes.filter(({ f }) => !f.by_definition).map(({ id, f }) =>
-    `${esc(fundName(id))}: ${esc(f.holdings_scope)} of ${f.total_holdings ? num(f.total_holdings, 0) : "?"} holdings (${num(f.holdings_covered_pct, 1)}% of the fund)`);
+    `${esc(fundName(id))}: ${esc(f.holdings_scope)}${f.total_holdings ? ` of ${num(f.total_holdings, 0)} holdings` : ""} (${num(f.holdings_covered_pct, 1)}% of the fund)`);
   $("lt-top-sub").textContent = partial ? "Partial coverage · minimum found" : "Full coverage";
   const holdFunds = lt.notes.filter(({ f }) => !f.by_definition);
   $("lt-top").innerHTML = lt.top.length ? `<ol class="lt-top">${lt.top.map((h, i) => {
     const via = [
-      ...holdFunds.map(({ id, f }) => (h.by[id] != null ? `${esc(fundName(id))} ${gbp(h.by[id])}` : `${esc(fundName(id))} not in its ${esc(f.holdings_scope)}`)),
+      ...holdFunds.map(({ id, f }) => (h.by[id] != null ? `${esc(fundName(id))} ${gbp(h.by[id])}` : `${esc(fundName(id))} not in ${f.official === false ? "its inner funds' top 10s" : "its " + esc(f.holdings_scope)}`)),
       ...lt.missing.map((x) => `${esc(fundName(x.id))} no data`),
     ];
     return `<li><div class="lt-line"><span>${i + 1}. ${esc(h.name)}</span><span class="num">${gbp(h.gbp)} · ${num((h.gbp / total) * 100, 1)}%</span></div>

@@ -39,8 +39,36 @@ def test_failed_fetch_keeps_last_saved_copy(monkeypatch):
     def boom(url):
         raise OSError("down")
     monkeypatch.setattr(holdings, "page_text", boom)
+    monkeypatch.setattr(holdings, "ft_page", boom)
+    monkeypatch.setattr(holdings, "ft_search", boom)
     prev = {"funds": {"vwrp": {"status": "ok", "holdings_as_of": "2026-07-31", "regions": {"us": 60}}}}
     out = holdings.build(prev)
     assert out["funds"]["vwrp"]["carried_over"] and out["funds"]["vwrp"]["holdings_as_of"] == "2026-07-31"
-    assert out["funds"]["mymap8"]["status"] == "no_data"
+    assert out["funds"]["mymap8"]["status"] == "no_data" and "FT data also failed" in out["funds"]["mymap8"]["reason"]
     assert out["funds"]["sgln"]["regions"] == {"gold": 100.0}
+
+
+FT_RAW = ('<a href="/data/funds/tearsheet/summary?s=GB00BN090F22:GBP">x</a>')
+FT_TEXT = (
+    "Top 10 holdings Top 10 holdings as a per cent of portfolio -- 99.71% 0.00% 99.71% Category average "
+    "% Net assets % Short % Long Company 1 year change Portfolio weight Long allocation "
+    "iShares MSCI USA Screened ETF USD Acc -- 17.94% "
+    "iShares US Equity ESG Index Fund (UK) X Acc GB00BN090F22:GBP +9.12% 17.81% "
+    "Apple Inc. AAPL:NSQ +29.18% 9.06% Alphabet Inc Class C -14.90% 2.20% "
+    "Per cent of portfolio in top 10 holdings: 99.71% As of Sep 30 2026"
+)
+
+
+def test_ft_top10_rows_links_and_date():
+    rows, cov = holdings.ft_top10(FT_RAW, FT_TEXT)
+    assert [r["name"] for r in rows] == ["iShares MSCI USA Screened ETF USD Acc",
+                                          "iShares US Equity ESG Index Fund (UK) X Acc", "Apple Inc.", "Alphabet Inc Class C"]
+    assert rows[0]["symbol"] is None and rows[1]["symbol"] == "GB00BN090F22:GBP" and rows[1]["kind"] == "funds"
+    assert rows[3]["pct"] == 2.20 and cov == 99.71
+    assert holdings.ft_date(FT_TEXT) == "2026-09-30"
+
+
+def test_clean_name_combines_classes_and_tidies_caps():
+    c = holdings.clean_name
+    assert c("Alphabet Inc Class C") == c("Alphabet Inc.") == "Alphabet"
+    assert c("TOYOTA MOTOR CORPORATION") == "Toyota Motor" and c("ASML Holding N.V.") == "ASML"

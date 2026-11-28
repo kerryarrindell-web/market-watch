@@ -6,9 +6,11 @@ Sources (each fund's own provider only; nothing is estimated):
     allocation and the top 10 holdings, each with an "As at" date.
   * SGLN: a physical gold ETC; it holds gold bullion only, so its exposure is
     "Gold" by definition. No holdings file is needed or used.
-  * MyMap 8: BlackRock's official holdings file. BlackRock's site refuses
-    automated downloads (HTTP 403 from cloud servers), so this is recorded as
-    "no data" with the reason. It is not worked around.
+  * MyMap 8: BlackRock's own file can't be downloaded (its site refuses
+    automated downloads, HTTP 403), and that block is not worked around.
+    Instead, with the user's agreement, MyMap 8 uses the Financial Times'
+    dated fund data (Morningstar): its region breakdown and its top 10 inner
+    funds, then each inner fund's own dated top 10. Labelled as FT/Morningstar.
 
 If a fetch fails, the last saved data for that fund is kept with its original
 dates, so the page can warn when it is old. Weights are fund-level percentages;
@@ -23,6 +25,7 @@ import json
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -37,14 +40,19 @@ GROUPS = {  # country -> region group shown in the app
     "United Kingdom": "uk", "Japan": "japan",
 }
 
-SUFFIXES = re.compile(r",?\s+(Inc|Corp|Corporation|Co|Ltd|Limited|plc|PLC|SA|AG|NV|SE|Class [A-Z]|Cl [A-Z])\.?$")
+SUFFIXES = re.compile(r",?\s*\b(Inc|Incorporated|Corp|Corporation|Co|Company|Ltd|Limited|plc|S\.?A|AG|N\.?V|SE|"
+                      r"Class [A-Z]|Cl [A-Z]|and)\.?,?$", re.I)
 SHORT = {"NVIDIA": "Nvidia", "Taiwan Semiconductor Manufacturing": "TSMC", "Meta Platforms": "Meta",
+         "JPMorgan Chase": "JPMorgan", "JPMorgan Chase &": "JPMorgan", "Micron Technology": "Micron",
+         "Advanced Micro Devices": "AMD", "ASML Holding": "ASML", "Eli Lilly": "Eli Lilly", "Samsung Electronics": "Samsung",
          "Amazon.com": "Amazon"}
 
 
 def clean_name(name: str) -> str:
     """'Alphabet Inc' and 'Alphabet Inc Class C' -> 'Alphabet' (share classes combine)."""
     n = re.sub(r"\s+", " ", name).strip()
+    if n.isupper() and len(n) > 5:                       # "TOYOTA MOTOR CORPORATION" -> "Toyota Motor Corporation"
+        n = " ".join(w if len(w) <= 3 and w not in ("INC", "LTD", "CO.") else w.capitalize() for w in n.split())
     prev = None
     while prev != n:
         prev, n = n, SUFFIXES.sub("", n).strip()
@@ -133,6 +141,112 @@ def fetch_blackrock_mymap8() -> dict:
             "reason": "BlackRock's page loaded, but its holdings file has not been checked yet."}
 
 
+FT = "https://markets.ft.com/data"
+FT_MYMAP8 = f"{FT}/funds/tearsheet/holdings?s=GB00BN090N06:GBP"
+FT_REGION_GROUPS = {"United States": "us", "United Kingdom": "uk", "Japan": "japan",
+                    "Latin America": "other", "Developed Asia": "other", "Emerging Asia": "other",
+                    "Eurozone": "other", "Europe - ex Euro": "other", "Canada": "other",
+                    "Australasia": "other", "Africa": "other", "Middle East": "other",
+                    "Europe - Emerging": "other", "Africa/Middle East": "other"}
+
+
+def ft_date(text: str) -> str | None:
+    m = re.search(r"As of ([A-Z][a-z]{2}) (\d{1,2}) (\d{4})", text)
+    return dt.datetime.strptime(" ".join(m.groups()), "%b %d %Y").date().isoformat() if m else None
+
+
+def ft_page(url: str) -> tuple[str, str]:
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        raw = r.read().decode("utf-8", "replace")
+    return raw, re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
+
+
+def ft_top10(raw: str, text: str) -> tuple[list[dict], float | None]:
+    """Top 10 holdings table: name, FT link (if any) and weight."""
+    i = text.find("Top 10 holdings Top 10 holdings as a per cent of portfolio")
+    j = text.find("Per cent of portfolio in top 10 holdings", i)
+    if i < 0 or j < 0:
+        raise ValueError("FT top 10 table not found")
+    seg = text[text.find("Long allocation", i) + len("Long allocation"): j]
+    rows = re.findall(r"(.+?) (?:([A-Z0-9.]+:[A-Z]+(?::[A-Z]{3})?)|--)? ?(?:[+-][\d.,]+%|--) ([\d.]+)%", seg)
+    covered = re.search(r"Per cent of portfolio in top 10 holdings: ([\d.]+)%", text)
+    links = dict(re.findall(r'href="/data/(funds|etfs)/tearsheet/summary\?s=([^"]+)"', raw)[::-1] and [])
+    kinds = {sym: kind for kind, sym in re.findall(r'href="/data/(funds|etfs)/tearsheet/summary\?s=([^"]+)"', raw)}
+    out = [{"name": n.strip(), "symbol": sym or None, "kind": kinds.get(sym), "pct": float(p)} for n, sym, p in rows]
+    if not out:
+        raise ValueError("no FT top 10 rows parsed")
+    return out, float(covered.group(1)) if covered else None
+
+
+def ft_search(name: str) -> str | None:
+    """FT symbol for an inner ETF FT lists without a link (prefers the Acc share class)."""
+    q = re.sub(r"\b(ETF|UCITS|USD|GBP|Acc|Dist)\b", "", name).replace("Scrn", "Screened").replace("Enh", "Enhanced")
+    url = f"{FT}/searchapi/searchsecurities?query=" + urllib.parse.quote(re.sub(r"\s+", " ", q).strip())
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        found = json.load(r).get("data", {}).get("security", [])
+    acc = [x for x in found if "Acc" in (x.get("name") or "")]
+    return (acc or found or [{}])[0].get("symbol")
+
+
+def fetch_mymap8_ft() -> dict:
+    raw, text = ft_page(FT_MYMAP8)
+    r0 = text.find("Region % Net assets") if "Region % Net assets" in text else text.find("Americas ", text.find("Regions weighting") - 900)
+    seg = text[text.rfind("Sector % Net assets Category average", 0, text.find("Regions weighting")):text.find("Regions weighting")]
+    regions_raw = {k: float(v) for k, v in re.findall(r"([A-Z][A-Za-z /-]+?) ([\d.]+)% [\d.]+%", seg)}
+    regions: dict[str, float] = {}
+    for k, v in regions_raw.items():
+        g = FT_REGION_GROUPS.get(k.strip())
+        if g:
+            regions[g] = round(regions.get(g, 0) + v, 4)
+    if "us" not in regions:
+        raise ValueError("FT region table not parsed")
+    itemised = round(sum(regions.values()), 4)
+    if itemised < 100:
+        regions["not_itemised"] = round(100 - itemised, 4)
+    regions_as_of = ft_date(text[text.find("Regions weighting") - 40:])
+    inner, inner_cov = ft_top10(raw, text)
+
+    combined: dict[str, dict] = {}
+    covered = 0.0
+    dates = []
+    for f in inner:
+        sym = f["symbol"]
+        kind = f["kind"]
+        try:
+            if not sym:
+                sym, kind = ft_search(f["name"]), "etfs"
+            if not sym:
+                raise ValueError("not found on FT")
+            fraw, ftext = ft_page(f"{FT}/{kind or 'etfs'}/tearsheet/holdings?s={sym}")
+            top, cov = ft_top10(fraw, ftext)
+            f.update(status="ok", ft_symbol=sym, holdings_as_of=ft_date(ftext), covered_pct=cov,
+                     holdings=[{"name": h["name"], "pct": h["pct"]} for h in top])
+            dates.append(f["holdings_as_of"])
+            covered += f["pct"] * (cov or sum(h["pct"] for h in top)) / 100
+            for h in top:
+                key = clean_name(h["name"])
+                c = combined.setdefault(key, {"name": key, "pct": 0.0, "lines": []})
+                c["pct"] = round(c["pct"] + f["pct"] * h["pct"] / 100, 5)
+                c["lines"].append(f"{h['name']} via {f['name']}")
+        except Exception as e:
+            f.update(status="no_data", reason=f"{type(e).__name__}: {e}")
+    dates = [d for d in dates if d]
+    return {
+        "status": "ok", "provider": "FT (Morningstar data)", "official": False,
+        "source_url": FT_MYMAP8,
+        "regions": regions, "regions_as_of": regions_as_of,
+        "inner_funds": inner, "inner_covered_pct": inner_cov,
+        "holdings": sorted(combined.values(), key=lambda x: -x["pct"]),
+        "holdings_scope": "top 10 of each inner fund",
+        "holdings_covered_pct": round(covered, 4),
+        "holdings_as_of": min(dates) if dates else None,
+        "holdings_as_of_latest": max(dates) if dates else None,
+        "blackrock": None,
+    }
+
+
 def build(previous: dict) -> dict:
     funds = {}
     try:
@@ -147,7 +261,12 @@ def build(previous: dict) -> dict:
         "regions": {"gold": 100.0}, "holdings": [], "holdings_scope": "gold only",
     }
     prev = previous.get("funds", {}).get("mymap8")
-    mm = fetch_blackrock_mymap8()
+    blackrock = fetch_blackrock_mymap8()           # recorded so the page can say why FT is used
+    try:
+        mm = fetch_mymap8_ft()
+        mm["blackrock"] = blackrock.get("reason")
+    except Exception as e:
+        mm = dict(blackrock, reason=f"{blackrock.get('reason', '')} FT data also failed ({type(e).__name__}: {e}).".strip())
     funds["mymap8"] = dict(prev, carried_over=True) if mm["status"] != "ok" and prev and prev.get("status") == "ok" else mm
     return {"schema": 1, "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "funds": funds}
 

@@ -64,7 +64,7 @@ Preview it locally with `python3 -m http.server -d public 8000`.
 
 - **VWRP:** Vanguard UK's product page gives the country allocation and the top 10 holdings, each "As at" a date. Countries Vanguard doesn't list are shown as "Not itemised by the fund", not guessed.
 - **SGLN:** a physical gold ETC, so its exposure is gold by definition.
-- **MyMap 8:** BlackRock's (and iShares') websites refuse automated downloads with HTTP 403, from this server and from GitHub's. It is shown as **no data**, with that reason, and the block is not worked around.
+- **MyMap 8:** BlackRock's and iShares' websites refuse automated downloads with HTTP 403, from this server and from GitHub's, and that block is not worked around. With the owner's agreement, MyMap 8 uses the **Financial Times' dated fund data (Morningstar)** instead, labelled as such: MyMap 8's region breakdown and its top 10 inner funds, then each inner fund's own dated top 10. Inner ETFs that FT lists without a link are found with FT's search, preferring the Acc share class. If FT fails too, MyMap 8 shows "no data".
 
 `public/lookthrough.js` turns those weights into pounds using the fund values in My portfolio, so personal figures stay on the phone. It shows a region ring with a tappable legend, then the top 10 holdings across all funds, with £, % of the whole portfolio and the split by fund. Share classes are combined (for example Alphabet A and C). The section shows each source's date and how much of your money it covers, labels partial results, and warns when data is over 3 months old. If a download fails, the last saved copy is kept with its original date.
 
