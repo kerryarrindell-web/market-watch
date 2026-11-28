@@ -5,6 +5,7 @@
 
 const FEED_URL = "data/prices.json";
 const COMMENTARY_URL = "data/commentary.json";
+const HOLDINGS_URL = "data/holdings.json";
 const AUTO_REFRESH_MS = 5 * 60 * 1000;
 const STALE_AFTER = { etf: 1, fund: 2 };       // weekdays with no new price (matches the feed)
 const FEED_OLD_AFTER_MS = 26 * 3600 * 1000;    // warn if the feed itself has stopped
@@ -60,9 +61,11 @@ async function load(manual = false) {
   const btn = $("refresh");
   btn.disabled = true; btn.textContent = "Refreshing…";
   try {
-    const [feed, comm] = await Promise.all([getJSON(FEED_URL), getJSON(COMMENTARY_URL).catch(() => null)]);
+    const [feed, comm, hold] = await Promise.all([getJSON(FEED_URL), getJSON(COMMENTARY_URL).catch(() => null),
+      getJSON(HOLDINGS_URL).catch(() => null)]);
     state.data = feed.json;
     if (comm) state.commentary = comm.json;
+    if (hold) state.holdings = hold.json;
     state.status = feed.offline || navigator.onLine === false
       ? "Offline: showing the last saved prices."
       : manual ? "Up to date." : "";

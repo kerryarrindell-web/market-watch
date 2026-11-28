@@ -170,6 +170,7 @@ function portfolioHistory(p, markets, months) {
 /* ---------- render ---------- */
 function renderPortfolio(d) {
   const host = $("pf-body"), p = loadPortfolio();
+  if ($("lookthrough")) $("lookthrough").hidden = true;   // shown again below when there is a portfolio
   $("pf-edit").hidden = !p || pfState.editing;
   if (pfState.editing) { renderEditor(p); return; }
   $("pf-editor").hidden = true;
@@ -224,6 +225,13 @@ function renderPortfolio(d) {
   s += `</div><p class="m">Values are your units × the latest prices above. Saved only on this phone. Last updated from your apps on ${esc(fmtDay(p.as_of, { day: "numeric", month: "short", year: "numeric" }))}.${pfState.msg ? " " + esc(pfState.msg) : ""}</p>`;
   host.innerHTML = s;
   drawPortfolioChart(p, markets);
+  if (typeof renderLookThrough === "function") {
+    const fundValues = {};
+    vals.forEach((v) => v.rows.forEach((r) => {
+      fundValues[r.h.market] = r.value == null ? null : (fundValues[r.h.market] ?? 0) + r.value;
+    }));
+    renderLookThrough(fundValues, total);
+  }
   host.querySelectorAll("[data-pfr]").forEach((b) => b.addEventListener("click", () => {
     pfState.range = b.dataset.pfr;
     host.querySelectorAll("[data-pfr]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.pfr === pfState.range)));

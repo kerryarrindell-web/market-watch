@@ -58,6 +58,16 @@ Preview it locally with `python3 -m http.server -d public 8000`.
 - **Your figures are kept off the site.** They're saved in the browser's localStorage on your phone and are never in this repo or sent anywhere. A setup code (the same data as base64 text) loads them in one paste, and **Update** edits them.
 - **Scheduled buys are estimated, as you asked.** Each buy due since the last update is split by target weight and added at the feed's real price for that day, or the latest real price if that day's isn't out yet. These buys are labelled "estimated" until you enter real units with **Update**, which replaces them.
 
+## Where my money is (look-through)
+
+`feed/holdings.py` writes `public/data/holdings.json` once a day, using only each provider's official, dated data:
+
+- **VWRP:** Vanguard UK's product page gives the country allocation and the top 10 holdings, each "As at" a date. Countries Vanguard doesn't list are shown as "Not itemised by the fund", not guessed.
+- **SGLN:** a physical gold ETC, so its exposure is gold by definition.
+- **MyMap 8:** BlackRock's (and iShares') websites refuse automated downloads with HTTP 403, from this server and from GitHub's. It is shown as **no data**, with that reason, and the block is not worked around.
+
+`public/lookthrough.js` turns those weights into pounds using the fund values in My portfolio, so personal figures stay on the phone. It shows a region ring with a tappable legend, then the top 10 holdings across all funds, with £, % of the whole portfolio and the split by fund. Share classes are combined (for example Alphabet A and C). The section shows each source's date and how much of your money it covers, labels partial results, and warns when data is over 3 months old. If a download fails, the last saved copy is kept with its original date.
+
 ## Stage 3: install and offline use (done)
 
 - **Install:** `manifest.webmanifest`, the icons and Apple's home-screen tags. In Safari, tap Share, then "Add to Home Screen". It opens full-screen like an app.

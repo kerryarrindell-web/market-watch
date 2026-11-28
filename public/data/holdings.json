@@ -1,0 +1,168 @@
+{
+ "schema": 1,
+ "generated_at": "2026-11-28T13:44:57+00:00",
+ "funds": {
+  "vwrp": {
+   "status": "ok",
+   "provider": "Vanguard",
+   "source_url": "https://www.vanguard.co.uk/professional/product/etf/equity/9679/ftse-all-world-ucits-etf-usd-accumulating",
+   "regions": {
+    "us": 62.83,
+    "japan": 5.94,
+    "other": 22.53,
+    "uk": 3.25,
+    "not_itemised": 5.45
+   },
+   "regions_as_of": "2026-10-31",
+   "countries": [
+    {
+     "country": "United States of America",
+     "pct": 62.83
+    },
+    {
+     "country": "Japan",
+     "pct": 5.94
+    },
+    {
+     "country": "Taiwan",
+     "pct": 3.31
+    },
+    {
+     "country": "United Kingdom",
+     "pct": 3.25
+    },
+    {
+     "country": "Canada",
+     "pct": 3.09
+    },
+    {
+     "country": "China",
+     "pct": 2.27
+    },
+    {
+     "country": "South Korea",
+     "pct": 2.25
+    },
+    {
+     "country": "Switzerland",
+     "pct": 2.08
+    },
+    {
+     "country": "France",
+     "pct": 1.91
+    },
+    {
+     "country": "Germany",
+     "pct": 1.83
+    },
+    {
+     "country": "Australia",
+     "pct": 1.61
+    },
+    {
+     "country": "India",
+     "pct": 1.55
+    },
+    {
+     "country": "Netherlands",
+     "pct": 1.1
+    },
+    {
+     "country": "Spain",
+     "pct": 0.8
+    },
+    {
+     "country": "Italy",
+     "pct": 0.73
+    }
+   ],
+   "holdings": [
+    {
+     "name": "Apple",
+     "pct": 4.74363,
+     "lines": [
+      "Apple Inc"
+     ]
+    },
+    {
+     "name": "Nvidia",
+     "pct": 4.54553,
+     "lines": [
+      "NVIDIA Corp"
+     ]
+    },
+    {
+     "name": "Microsoft",
+     "pct": 3.6916,
+     "lines": [
+      "Microsoft Corp"
+     ]
+    },
+    {
+     "name": "Alphabet",
+     "pct": 2.81131,
+     "lines": [
+      "Alphabet Inc",
+      "Alphabet Inc"
+     ]
+    },
+    {
+     "name": "Amazon",
+     "pct": 2.21951,
+     "lines": [
+      "Amazon.com Inc"
+     ]
+    },
+    {
+     "name": "TSMC",
+     "pct": 1.68471,
+     "lines": [
+      "Taiwan Semiconductor Manufacturing Co Ltd"
+     ]
+    },
+    {
+     "name": "Broadcom",
+     "pct": 1.44453,
+     "lines": [
+      "Broadcom Inc"
+     ]
+    },
+    {
+     "name": "Meta",
+     "pct": 1.28715,
+     "lines": [
+      "Meta Platforms Inc"
+     ]
+    },
+    {
+     "name": "Tesla",
+     "pct": 1.11218,
+     "lines": [
+      "Tesla Inc"
+     ]
+    }
+   ],
+   "holdings_as_of": "2026-10-31",
+   "holdings_scope": "top 10",
+   "holdings_covered_pct": 23.5402,
+   "total_holdings": 3934
+  },
+  "sgln": {
+   "status": "ok",
+   "provider": "iShares",
+   "by_definition": true,
+   "note": "Physical gold ETC: backed by gold bullion only.",
+   "regions": {
+    "gold": 100.0
+   },
+   "holdings": [],
+   "holdings_scope": "gold only"
+  },
+  "mymap8": {
+   "status": "no_data",
+   "provider": "BlackRock",
+   "source_url": "https://www.blackrock.com/uk/individual/products/326256/",
+   "reason": "BlackRock's website refused the download (HTTP 403)."
+  }
+ }
+}

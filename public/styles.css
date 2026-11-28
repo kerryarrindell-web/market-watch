@@ -168,6 +168,28 @@ body.splashing main, body.splashing main * { animation-play-state: paused !impor
 @keyframes splash-fade { to { opacity: .7; } }
 @keyframes splash-pop { to { transform: scale(1); } }
 @keyframes splash-up { to { opacity: 1; transform: none; } }
+/* Where my money is */
+.lt-h { margin-top: 26px; }
+.lt-card { margin-top: 10px; }
+.lt-ring-wrap { position: relative; width: min(200px, 60vw); margin: 4px auto 10px; }
+.lt-ring { display: block; width: 100%; height: auto; }
+.lt-ring circle { transition: stroke-width .2s, opacity .2s; }
+.lt-centre { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 2px; padding: 0 22%; }
+.lt-pct { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 30px; font-variant-numeric: tabular-nums; }
+.lt-centre .m { font-size: 11px; line-height: 1.2; }
+.lt-legend { display: grid; }
+.lt-row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 10px;
+  padding: 10px 2px; border-bottom: 1px solid var(--bd); cursor: pointer; font-size: 15px; -webkit-tap-highlight-color: transparent; }
+.lt-row:last-child { border-bottom: 0; }
+.lt-row i { width: 10px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--bd); }
+.lt-row[data-reg="no_data"] i { box-shadow: inset 0 0 0 1px var(--mu); }
+.lt-row[aria-pressed="true"] { color: var(--ac); }
+.lt-row:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+.lt-row .num, .lt-line .num { font-variant-numeric: tabular-nums; text-align: right; }
+.lt-top { list-style: none; margin: 0; padding: 0; }
+.lt-top li { padding: 10px 0; border-bottom: 1px solid var(--bd); }
+.lt-top li:last-child { border-bottom: 0; }
+.lt-line { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .hero, .tile, section { animation: rise .5s both; }

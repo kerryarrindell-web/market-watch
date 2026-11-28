@@ -6,6 +6,7 @@ on:
   schedule:
     - cron: "*/30 7-17 * * 1-5"   # every 30 min, London market hours (UTC; covers GMT and BST)
     - cron: "15 9 * * 6"          # Saturday: picks up Friday's fund prices
+    - cron: "40 5 * * *"          # daily: official fund holdings (they change monthly)
   push:
     branches: [main]
   workflow_dispatch: {}
@@ -34,12 +35,16 @@ jobs:
         if: github.event_name != 'push'
         continue-on-error: true      # still publish the last saved prices if Yahoo is down
         run: python feed/fetch.py
+      - name: Fetch official fund holdings
+        if: github.event.schedule == '40 5 * * *' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: python feed/holdings.py
       - name: Commit new prices
         if: github.event_name != 'push'
         run: |
           git config user.name "market-watch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/prices.json
+          git add public/data/prices.json public/data/holdings.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "Update market prices"
           git push

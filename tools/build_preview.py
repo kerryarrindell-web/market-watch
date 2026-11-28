@@ -16,7 +16,7 @@ html = (PUBLIC / "index.html").read_text()
 body = re.search(r"<body>(.*)</body>", html, re.S).group(1)
 body = re.sub(r'<script src="[a-z]+\.js"[^>]*></script>', "", body)
 css = (PUBLIC / "styles.css").read_text()
-js = (PUBLIC / "app.js").read_text() + "\n" + (PUBLIC / "portfolio.js").read_text()
+js = (PUBLIC / "app.js").read_text() + "\n" + (PUBLIC / "portfolio.js").read_text() + "\n" + (PUBLIC / "lookthrough.js").read_text()
 # Optional private seed (personal figures) for the preview only: never committed.
 seed = Path(sys.argv[2]).read_text() if len(sys.argv) > 2 else ""
 
@@ -33,6 +33,6 @@ document.documentElement.dataset.theme = "dark";
 </script>
 """
 (out / "index.html").write_text(page)
-for f in ("prices.json", "commentary.json"):
+for f in ("prices.json", "commentary.json", "holdings.json"):
     shutil.copy(PUBLIC / "data" / f, out / "data" / f)
 print(out / "index.html")
