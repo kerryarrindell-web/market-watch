@@ -1,12 +1,19 @@
 {
  "schema": 2,
- "updated": "2026-11-28T15:15:52+00:00",
- "last_attempt": "2026-11-28T15:15:52+00:00",
+ "updated": "2026-11-30T13:51:30+00:00",
+ "last_attempt": "2026-11-30T13:51:30+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
+    {
+     "title": "Stock markets head for worst month since March; Iraq ‘considers suspending Opec membership’ – business live",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/business/live/2026/nov/30/stock-markets-worst-month-since-march-tech-stocks-nasdaq-ftse100-latest-news-updates",
+     "published": "2026-11-30T13:36+00:00",
+     "topic": "Stock markets"
+    },
     {
      "title": "Liesman: Nvidia whiplash tests Kevin Warsh’s push to read market signals",
      "source": "CNBC",
@@ -41,13 +48,6 @@
      "url": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html",
      "published": "2026-11-26T17:52+00:00",
      "topic": "AI and big tech"
-    },
-    {
-     "title": "Buyer beware? Nvidia's volatile swings expose risks of single-stock ETFs",
-     "source": "CNBC",
-     "url": "https://www.cnbc.com/2026/11/26/nvidias-volatile-swings-expose-risks-of-single-stock-etfs.html",
-     "published": "2026-11-26T16:00+00:00",
-     "topic": "AI and big tech"
     }
    ],
    "sources": [
@@ -55,7 +55,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-11-28T15:15:52+00:00"
+   "updated": "2026-11-30T13:51:30+00:00"
   },
   "drivers": {
    "topics": [
@@ -127,19 +127,19 @@
        "url": "https://www.theguardian.com/us-news/2026/nov/26/brazil-china-react-to-new-trump-tariffs-threat",
        "published": "2026-11-26T12:00+00:00",
        "topic": "Trade and tariffs"
-      },
-      {
-       "title": "US announces new tariffs on host of countries including China",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/c893r9ke5p97o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-11-26T04:10+00:00",
-       "topic": "Trade and tariffs"
       }
      ]
     },
     {
      "topic": "Stock markets",
      "items": [
+      {
+       "title": "Stock markets head for worst month since March; Iraq ‘considers suspending Opec membership’ – business live",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/business/live/2026/nov/30/stock-markets-worst-month-since-march-tech-stocks-nasdaq-ftse100-latest-news-updates",
+       "published": "2026-11-30T13:36+00:00",
+       "topic": "Stock markets"
+      },
       {
        "title": "The S&P 500 is in a correction. Bear markets and recessions don't always follow",
        "source": "CNBC",
@@ -155,7 +155,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-11-28T15:15:52+00:00"
+   "updated": "2026-11-30T13:51:30+00:00"
   },
   "coming_up": {
    "items": [
@@ -176,7 +176,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-11-28T15:15:52+00:00"
+   "updated": "2026-11-30T13:51:30+00:00"
   }
  },
  "forecasts": {
