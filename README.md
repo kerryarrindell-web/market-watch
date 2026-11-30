@@ -72,18 +72,21 @@ Preview it locally with `python3 -m http.server -d public 8000`.
 - `feed/schedule.py` checks the London clock and runs only what is due for the latest timetable slot. Late triggers catch up, and duplicate triggers do nothing.
 - In market hours, the app warns when an expected half-hourly update hasn't arrived within 40 minutes.
 
-## Private hosting (Cloudflare Pages + sign-in)
+## Private hosting (Cloudflare Pages + Access)
 
-The workflow also publishes `public/` to Cloudflare Pages. `functions/_middleware.js` puts a sign-in page in front of everything:
-- **What's protected:** every page and data file needs a signed session cookie (HMAC-SHA-256, about 400 days). Only the sign-in page, manifest and icons are open, so iOS can add the app to the home screen.
-- **Locked by default:** the site stays locked until `SITE_PASSWORD` and `SESSION_SECRET` (32+ characters) are set as encrypted secrets in the Cloudflare project.
-- **Works on iPhone:** sign-in happens on the same site, so it works inside an iPhone home-screen app.
+The workflow publishes a private copy to Cloudflare Pages. Two locks protect it:
 
-**Setup:**
-1. In the Cloudflare dashboard, create an API token with permission **Account → Cloudflare Pages → Edit**, and note your Account ID.
-2. In GitHub (repo → Settings → Secrets and variables → Actions), add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The next run creates the `market-watch` Pages project and publishes.
-3. In Cloudflare → Workers & Pages → market-watch → Settings → Variables and secrets (Production), add `SITE_PASSWORD` and `SESSION_SECRET` as **encrypted** secrets.
-4. Once the private site works on your phone, turn off GitHub Pages (Settings → Pages) and make this repo private. Actions keeps running in a private repo, within GitHub's free monthly minutes.
+1. **Cloudflare Access** on the production address **and** every preview or branch address (`*.<project>.pages.dev`). Only the emails in `ACCESS_ALLOWED_EMAILS` can get in. `tools/cloudflare_access.py ensure` sets this up **before** anything is published. If it fails, nothing is published.
+2. **A password page** (`functions/_middleware.js`). This stays locked until `SITE_PASSWORD` and `SESSION_SECRET` are set in Cloudflare.
+
+After each publish, `tools/cloudflare_access.py verify` requests the production address, the branch address and every listed deployment URL with no cookies. Any address that returns content instead of an Access sign-in or a refusal fails the run, and GitHub emails the owner.
+
+**One-time setup:**
+1. **Cloudflare Zero Trust:** open Zero Trust once and choose a team name (free plan).
+2. **API token:** create one with **Account → Cloudflare Pages → Edit** and **Account → Access: Apps and Policies → Edit**.
+3. **GitHub secrets** (repo → Settings → Secrets and variables → Actions): `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and `ACCESS_ALLOWED_EMAILS` (your email).
+4. **Password:** in Cloudflare → Workers & Pages → market-watch → Settings → Variables and secrets, add encrypted `SITE_PASSWORD` and `SESSION_SECRET` (32+ characters).
+5. **Close the public copy:** after you've confirmed the private site works, turn off GitHub Pages and make this repo private.
 
 ## Reliable timing (outside timer)
 

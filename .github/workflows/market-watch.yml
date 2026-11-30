@@ -47,8 +47,9 @@ jobs:
       # Private copy on Cloudflare Pages (sign-in required). Skipped until both secrets exist.
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      ACCESS_ALLOWED_EMAILS: ${{ secrets.ACCESS_ALLOWED_EMAILS }}
     outputs:
-      failed: ${{ steps.prices.outcome == 'failure' || steps.briefing.outcome == 'failure' || steps.holdings.outcome == 'failure' || steps.cloudflare.outcome == 'failure' }}
+      failed: ${{ steps.prices.outcome == 'failure' || steps.briefing.outcome == 'failure' || steps.holdings.outcome == 'failure' || steps.cf_access.outcome == 'failure' || steps.cloudflare.outcome == 'failure' || steps.cf_verify.outcome == 'failure' }}
       publish: ${{ github.event_name == 'push' || steps.decide.outputs.prices == 'true' }}
     steps:
       - uses: actions/checkout@v4
@@ -97,13 +98,23 @@ jobs:
           git commit -m "Update market data"
           git pull --rebase --quiet origin main
           git push
-      - name: Publish the private copy to Cloudflare Pages
-        id: cloudflare
+      # Private copy on Cloudflare: Access goes on first, content only if that worked,
+      # then every address is checked as a signed-out visitor.
+      - name: Cloudflare Access on every address (before publishing)
+        id: cf_access
         if: (github.event_name == 'push' || steps.decide.outputs.prices == 'true') && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         continue-on-error: true
-        run: |
-          npx --yes wrangler@3.114.15 pages project create market-watch --production-branch main >/dev/null 2>&1 || true
-          npx --yes wrangler@3.114.15 pages deploy public --project-name market-watch --branch main --commit-dirty=true
+        run: python tools/cloudflare_access.py ensure
+      - name: Publish the private copy to Cloudflare Pages
+        id: cloudflare
+        if: steps.cf_access.outcome == 'success'
+        continue-on-error: true
+        run: npx --yes wrangler@3.114.15 pages deploy public --project-name market-watch --branch main --commit-dirty=true
+      - name: Check a signed-out visitor sees nothing
+        id: cf_verify
+        if: steps.cloudflare.outcome == 'success'
+        continue-on-error: true
+        run: python tools/cloudflare_access.py verify
       - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true'
         uses: actions/configure-pages@v5
       - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true'
@@ -129,5 +140,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "::error::A data update failed. The app is showing the previous version and a warning."
+          echo "::error::An update or the private-site check failed. See the build job's log. The app keeps showing the previous version."
           exit 1
