@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T17:01:23+00:00",
+ "generated_at": "2026-11-30T19:01:20+00:00",
  "sources": [
   {
    "name": "Yahoo Finance (via yfinance)",
@@ -13,7 +13,7 @@
   }
  ],
  "header": {
-  "average_move_pct": 0.9502519053959846,
+  "average_move_pct": 0.9534962798832369,
   "average_is_unweighted": true,
   "markets_in_average": 5,
   "up": 5,
@@ -564,6 +564,10 @@
      [
       "2026-11-27",
       -3.8290085495725212
+     ],
+     [
+      "2026-11-30",
+      -2.878656067196639
      ]
     ]
    }
@@ -1911,6 +1915,10 @@
      [
       "2026-11-27",
       -4.369485195415734
+     ],
+     [
+      "2026-11-30",
+      -3.4244736512406226
      ]
     ]
    }
@@ -1926,14 +1934,14 @@
    "label": "S&P 500 index",
    "symbol": "^GSPC",
    "unit": "points",
-   "value": 7335.359863,
+   "value": 7349.240234,
    "date": "2026-11-30"
   },
   "gold": {
    "label": "Gold futures (COMEX)",
    "symbol": "GC=F",
    "unit": "US$ per ounce",
-   "value": 3653.199951,
+   "value": 3664.100098,
    "date": "2026-11-30"
   }
  },
@@ -1949,7 +1957,7 @@
    "currency": "GBP",
    "source_currency": "GBP",
    "market_time": null,
-   "fetched_at": "2026-11-30T17:01:23+00:00",
+   "fetched_at": "2026-11-30T19:01:20+00:00",
    "status": "ok",
    "price": 140.020004,
    "price_date": "2026-11-30",
@@ -2500,7 +2508,7 @@
    "currency": "GBP",
    "source_currency": "GBP",
    "market_time": null,
-   "fetched_at": "2026-11-30T17:01:23+00:00",
+   "fetched_at": "2026-11-30T19:01:20+00:00",
    "status": "ok",
    "price": 109.080002,
    "price_date": "2026-11-30",
@@ -3051,7 +3059,7 @@
    "currency": "GBP",
    "source_currency": "GBp",
    "market_time": null,
-   "fetched_at": "2026-11-30T17:01:23+00:00",
+   "fetched_at": "2026-11-30T19:01:20+00:00",
    "status": "ok",
    "price": 54.05,
    "price_date": "2026-11-30",
@@ -3602,14 +3610,14 @@
    "currency": "GBP",
    "source_currency": "GBP",
    "market_time": null,
-   "fetched_at": "2026-11-30T17:01:23+00:00",
+   "fetched_at": "2026-11-30T19:01:20+00:00",
    "cross_check": {
     "source": "Financial Times",
     "status": "agrees",
     "dates_checked": 5,
     "latest_checked": "2026-11-27",
-    "ft_latest_date": "2026-11-27",
-    "ft_latest_price": 3.97
+    "ft_latest_date": "2026-11-30",
+    "ft_latest_price": 4.05
    },
    "status": "ok",
    "price": 3.9686,
@@ -4157,29 +4165,29 @@
    "currency": "GBP",
    "source_currency": "GBP",
    "market_time": null,
-   "fetched_at": "2026-11-30T17:01:23+00:00",
+   "fetched_at": "2026-11-30T19:01:20+00:00",
    "cross_check": {
     "source": "Financial Times",
     "status": "agrees",
     "dates_checked": 5,
-    "latest_checked": "2026-11-27",
-    "ft_latest_date": "2026-11-27",
-    "ft_latest_price": 1.6
+    "latest_checked": "2026-11-30",
+    "ft_latest_date": "2026-11-30",
+    "ft_latest_price": 1.62
    },
    "status": "ok",
-   "price": 1.60293,
-   "price_date": "2026-11-27",
+   "price": 1.61877,
+   "price_date": "2026-11-30",
    "move": {
-    "from_date": "2026-11-26",
-    "to_date": "2026-11-27",
-    "from_price": 1.5875,
-    "to_price": 1.60293,
-    "pct": 0.9719685039370152
+    "from_date": "2026-11-27",
+    "to_date": "2026-11-30",
+    "from_price": 1.60293,
+    "to_price": 1.61877,
+    "pct": 0.9881903763732769
    },
    "week": {
-    "from_date": "2026-11-20",
-    "to_date": "2026-11-27",
-    "pct": 2.341246025564092
+    "from_date": "2026-11-23",
+    "to_date": "2026-11-30",
+    "pct": 3.564825181536091
    },
    "history": [
     [
@@ -4697,6 +4705,10 @@
     [
      "2026-11-27",
      1.60293
+    ],
+    [
+     "2026-11-30",
+     1.61877
     ]
    ],
    "business_days_behind": 0
