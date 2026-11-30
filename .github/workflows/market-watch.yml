@@ -1,6 +1,8 @@
 name: Market watch
 
-# Updates the app's data files and publishes public/ to GitHub Pages.
+# Updates the app's data files and publishes public/ to GitHub Pages and, once the
+# Cloudflare secrets are set, to a private Cloudflare Pages site (functions/_middleware.js
+# requires a sign-in there).
 #   prices.json     - feed/fetch.py     - every 30 min 08:00-17:00 London (Mon-Fri), 19:00 (Mon-Fri), 09:00 Sat
 #   commentary.json - feed/briefing.py  - 19:00 London, Mon-Fri
 #   holdings.json   - feed/holdings.py  - once a day, at the 09:00 London run
@@ -41,8 +43,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # Private copy on Cloudflare Pages (sign-in required). Skipped until both secrets exist.
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     outputs:
-      failed: ${{ steps.prices.outcome == 'failure' || steps.briefing.outcome == 'failure' || steps.holdings.outcome == 'failure' }}
+      failed: ${{ steps.prices.outcome == 'failure' || steps.briefing.outcome == 'failure' || steps.holdings.outcome == 'failure' || steps.cloudflare.outcome == 'failure' }}
       publish: ${{ github.event_name == 'push' || steps.decide.outputs.prices == 'true' }}
     steps:
       - uses: actions/checkout@v4
@@ -91,6 +97,13 @@ jobs:
           git commit -m "Update market data"
           git pull --rebase --quiet origin main
           git push
+      - name: Publish the private copy to Cloudflare Pages
+        id: cloudflare
+        if: (github.event_name == 'push' || steps.decide.outputs.prices == 'true') && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        continue-on-error: true
+        run: |
+          npx --yes wrangler@3.114.15 pages project create market-watch --production-branch main >/dev/null 2>&1 || true
+          npx --yes wrangler@3.114.15 pages deploy public --project-name market-watch --branch main --commit-dirty=true
       - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true'
         uses: actions/configure-pages@v5
       - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true'

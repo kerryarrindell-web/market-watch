@@ -2,7 +2,7 @@
    Online: always fetch fresh (network first), and save a copy.
    Offline or very slow: serve the last saved copy, marked so the page can say
    it is showing saved prices. Prices are never altered or estimated here. */
-const CACHE = "market-watch-v7";
+const CACHE = "market-watch-v8";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "portfolio.js", "lookthrough.js", "manifest.webmanifest",
   "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png",
   "data/prices.json", "data/commentary.json", "data/holdings.json", "data/status.json"];
@@ -42,7 +42,7 @@ self.addEventListener("fetch", (e) => {
         fetch(req, { cache: "no-store" }),
         new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), TIMEOUT_MS)),
       ]);
-      if (res.ok) {
+      if (res.ok && !res.redirected) {          // never store a sign-in page in place of the app
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(cacheKey(req), copy));
       }

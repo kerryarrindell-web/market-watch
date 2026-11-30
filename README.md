@@ -72,6 +72,19 @@ Preview it locally with `python3 -m http.server -d public 8000`.
 - `feed/schedule.py` checks the London clock and runs only what is due for the latest timetable slot. Late triggers catch up, and duplicate triggers do nothing.
 - In market hours, the app warns when an expected half-hourly update hasn't arrived within 40 minutes.
 
+## Private hosting (Cloudflare Pages + sign-in)
+
+The workflow also publishes `public/` to Cloudflare Pages. `functions/_middleware.js` puts a sign-in page in front of everything:
+- **What's protected:** every page and data file needs a signed session cookie (HMAC-SHA-256, about 400 days). Only the sign-in page, manifest and icons are open, so iOS can add the app to the home screen.
+- **Locked by default:** the site stays locked until `SITE_PASSWORD` and `SESSION_SECRET` (32+ characters) are set as encrypted secrets in the Cloudflare project.
+- **Works on iPhone:** sign-in happens on the same site, so it works inside an iPhone home-screen app.
+
+**Setup:**
+1. In the Cloudflare dashboard, create an API token with permission **Account → Cloudflare Pages → Edit**, and note your Account ID.
+2. In GitHub (repo → Settings → Secrets and variables → Actions), add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The next run creates the `market-watch` Pages project and publishes.
+3. In Cloudflare → Workers & Pages → market-watch → Settings → Variables and secrets (Production), add `SITE_PASSWORD` and `SESSION_SECRET` as **encrypted** secrets.
+4. Once the private site works on your phone, turn off GitHub Pages (Settings → Pages) and make this repo private. Actions keeps running in a private repo, within GitHub's free monthly minutes.
+
 ## Reliable timing (outside timer)
 
 GitHub's scheduled runs can be hours late, so a free cron service (cron-job.org) starts the workflow on time:

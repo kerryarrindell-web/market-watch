@@ -53,6 +53,7 @@ const state = { data: null, commentary: null, range: "1M", view: "bars", focus: 
 /* ---------- loading ---------- */
 async function getJSON(url) {
   const r = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
+  if (r.status === 401) { location.assign("login"); throw new Error("sign-in needed"); }   // private host: session ended
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   return { json: await r.json(), offline: r.headers.get("X-Market-Watch-Offline") === "1" };
 }
