@@ -3,7 +3,7 @@
 Prints GitHub step outputs: prices=, briefing=, holdings= (true/false) and reason=.
 
 Timetable (Europe/London, so it is the same in GMT and BST):
-  prices    every 30 min 08:00-17:00 Mon-Fri, 19:00 Mon-Fri, 09:00 Sat
+  prices    hourly 08:00-17:00 Mon-Fri, 19:00 Mon-Fri, 09:00 Sat
   briefing  19:00 Mon-Fri
   holdings  09:00 Mon-Sat
 An update is due when its most recent timetable slot hasn't been attempted yet
@@ -27,7 +27,7 @@ def slots(day: dt.date, job: str) -> list[dt.time]:
     wd = day.weekday()  # Mon=0 .. Sun=6
     if job == "prices":
         if wd < 5:
-            return [dt.time(h, m) for h in range(8, 17) for m in (0, 30)] + [dt.time(17, 0), dt.time(19, 0)]
+            return [dt.time(h, 0) for h in range(8, 18)] + [dt.time(19, 0)]
         return [dt.time(9, 0)] if wd == 5 else []
     if job == "briefing":
         return [dt.time(19, 0)] if wd < 5 else []

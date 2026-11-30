@@ -3,7 +3,7 @@ name: Market watch
 # Updates the app's data files and publishes public/ to GitHub Pages and, once the
 # Cloudflare secrets are set, to a private Cloudflare Pages site (functions/_middleware.js
 # requires a sign-in there).
-#   prices.json     - feed/fetch.py     - every 30 min 08:00-17:00 London (Mon-Fri), 19:00 (Mon-Fri), 09:00 Sat
+#   prices.json     - feed/fetch.py     - hourly 08:00-17:00 London (Mon-Fri), 19:00 (Mon-Fri), 09:00 Sat
 #   commentary.json - feed/briefing.py  - 19:00 London, Mon-Fri
 #   holdings.json   - feed/holdings.py  - once a day, at the 09:00 London run
 # feed/schedule.py decides what is due from the London clock, so the same
@@ -16,9 +16,9 @@ name: Market watch
 on:
   schedule:
     # GitHub cron runs on UTC and is often late, so these over-cover and the
-    # "Decide" step below checks London time. Minutes :07/:37 avoid GitHub's
-    # busiest moments (on the hour and half hour).
-    - cron: "7,37 7-17 * * 1-5"   # half-hourly, covers 08:00-17:00 London in GMT and BST
+    # "Decide" step below checks London time. Minute :07 avoids GitHub's
+    # busiest moment (on the hour).
+    - cron: "7 7-17 * * 1-5"      # hourly, covers 08:00-17:00 London in GMT and BST
     - cron: "7 18,19 * * 1-5"     # 19:00 London check for daily fund prices (+ briefing)
     - cron: "7 8,9 * * 6"         # Saturday 09:00 London check for Friday's fund prices
   push:

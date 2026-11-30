@@ -187,12 +187,12 @@ function londonWall(t) {
     day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(t)).map((x) => [x.type, x.value]));
   return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) / 60000;
 }
-/* Same timetable as feed/schedule.py: every 30 min 08:00-17:00 and 19:00 Mon-Fri, 09:00 Sat. */
+/* Same timetable as feed/schedule.py: hourly 08:00-17:00 and 19:00 Mon-Fri, 09:00 Sat. */
 function lastPriceSlot(nowMs = Date.now()) {
   const now = londonWall(nowMs), dayStart = Math.floor(now / 1440) * 1440;
   for (let back = 0; back < 8; back++) {
     const d = dayStart - back * 1440, wd = new Date(d * 60000).getUTCDay();   // 0 = Sunday
-    const times = wd >= 1 && wd <= 5 ? [19 * 60, ...Array.from({ length: 19 }, (_, i) => 17 * 60 - i * 30)] : wd === 6 ? [9 * 60] : [];
+    const times = wd >= 1 && wd <= 5 ? [19 * 60, ...Array.from({ length: 10 }, (_, i) => 17 * 60 - i * 60)] : wd === 6 ? [9 * 60] : [];
     for (const m of times) if (d + m <= now) return d + m;
   }
   return null;

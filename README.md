@@ -62,7 +62,7 @@ Preview it locally with `python3 -m http.server -d public 8000`.
 
 | File | Script | When (London time; `.github/workflows/market-watch.yml` + `feed/schedule.py`) |
 |---|---|---|
-| `prices.json` | `feed/fetch.py` | Every 30 min 08:00–17:00 Mon–Fri, 19:00 Mon–Fri, 09:00 Sat |
+| `prices.json` | `feed/fetch.py` | Hourly 08:00–17:00 Mon–Fri, 19:00 Mon–Fri, 09:00 Sat |
 | `commentary.json` | `feed/briefing.py` | 19:00 Mon–Fri |
 | `holdings.json` | `feed/holdings.py` | 09:00 Mon–Sat |
 | `status.json` | `feed/status.py` | After each update: when it was tried, whether it worked, and when it last succeeded |
@@ -70,9 +70,11 @@ Preview it locally with `python3 -m http.server -d public 8000`.
 **Timing:**
 - GitHub's cron runs on UTC and is often late or skipped, so the workflow is started both by GitHub's timer and by an outside timer (see "Reliable timing" below).
 - `feed/schedule.py` checks the London clock and runs only what is due for the latest timetable slot. Late triggers catch up, and duplicate triggers do nothing.
-- In market hours, the app warns when an expected half-hourly update hasn't arrived within 40 minutes.
+- The app warns when an expected update (on the same timetable) hasn't arrived within 40 minutes.
 
-## Private hosting (Cloudflare Pages + Access)
+## Private hosting (Cloudflare Pages + Access): not in use
+
+Switched off: the Cloudflare steps only run if the Cloudflare secrets below exist, and they are not set. The app is published on GitHub Pages.
 
 The workflow publishes a private copy to Cloudflare Pages. Two locks protect it:
 
@@ -95,7 +97,7 @@ GitHub's scheduled runs can be hours late, so a free cron service (cron-job.org)
 - **Address:** `POST https://api.github.com/repos/kerryarrindell-web/market-watch/actions/workflows/market-watch.yml/dispatches`
 - **Headers:** `Authorization: Bearer <fine-grained token, this repo only, Actions: read and write>` and `Accept: application/vnd.github+json`
 - **Body:** `{"ref":"main"}`
-- **Schedules (Europe/London):** every 30 min 08:00–17:00 Mon–Fri; 19:00 Mon–Fri; 09:00 Sat. Turn on the service's failure emails.
+- **Schedules (Europe/London):** hourly 08:00–17:00 Mon–Fri; 19:00 Mon–Fri; 09:00 Sat. Turn on the service's failure emails.
 
 **The briefing** is built only from real, dated, linked sources:
 - **News and market drivers:** headlines from the BBC, Guardian and CNBC RSS feeds, quoted as published, from the last 7 days, grouped by topic.
@@ -130,7 +132,7 @@ No personal holdings are used by any job.
 
 This folder is meant to be the root of its own public repo, because GitHub Pages is free only for public repos. `.github/workflows/market-watch.yml`:
 
-1. Runs every 30 minutes during London market hours, plus Saturday morning for Friday's fund prices, and on every push to `main`.
+1. Runs hourly 08:00–17:00 and at 19:00 on weekdays (London time), at 09:00 on Saturdays, and on every push to `main`.
 2. Runs the tests, fetches prices and commits `public/data/prices.json`. If Yahoo is down, the last saved prices are still published.
 3. Publishes `public/` to GitHub Pages.
 

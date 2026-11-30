@@ -17,19 +17,25 @@ def st(**jobs):
     return {k: {"last_attempt": v.isoformat()} for k, v in jobs.items()}
 
 
-def test_half_hourly_in_market_hours_gmt_and_bst():
-    # Monday 09:37 London (GMT): the 09:30 slot is due once.
+def test_hourly_in_market_hours_gmt_and_bst():
+    # Monday 10:07 London (GMT): the 10:00 slot is due once.
     s = st(prices=at(2026, 11, 30, 9, 7), briefing=at(2026, 11, 27, 19, 7), holdings=at(2026, 11, 30, 9, 7))
-    r = schedule.decide(at(2026, 11, 30, 9, 37), s, "schedule", False)
+    r = schedule.decide(at(2026, 11, 30, 10, 7), s, "schedule", False)
     assert r["prices"] and not r["briefing"] and not r["holdings"]
+    # nothing at half past any more
+    s = st(prices=at(2026, 11, 30, 10, 7), briefing=at(2026, 11, 27, 19, 7), holdings=at(2026, 11, 30, 9, 7))
+    assert not schedule.decide(at(2026, 11, 30, 10, 37), s, "schedule", False)["prices"]
     # same in summer time (BST): 14:07 London
-    s = st(prices=at(2026, 6, 1, 13, 37), briefing=at(2026, 5, 29, 19, 5), holdings=at(2026, 6, 1, 9, 5))
+    s = st(prices=at(2026, 6, 1, 13, 7), briefing=at(2026, 5, 29, 19, 5), holdings=at(2026, 6, 1, 9, 5))
     assert schedule.decide(at(2026, 6, 1, 14, 7), s, "schedule", False)["prices"]
+    # last daytime slot is 17:00, then 19:00
+    assert schedule.slots(dt.date(2026, 11, 30), "prices")[-2:] == [dt.time(17, 0), dt.time(19, 0)]
+    assert len(schedule.slots(dt.date(2026, 11, 30), "prices")) == 11
 
 
 def test_duplicate_trigger_does_nothing():
-    s = st(prices=at(2026, 11, 30, 9, 31), briefing=at(2026, 11, 27, 19, 7), holdings=at(2026, 11, 30, 9, 7))
-    r = schedule.decide(at(2026, 11, 30, 9, 37), s, "workflow_dispatch", False)
+    s = st(prices=at(2026, 11, 30, 10, 7), briefing=at(2026, 11, 27, 19, 7), holdings=at(2026, 11, 30, 9, 7))
+    r = schedule.decide(at(2026, 11, 30, 10, 9), s, "workflow_dispatch", False)
     assert not (r["prices"] or r["briefing"] or r["holdings"])
 
 
