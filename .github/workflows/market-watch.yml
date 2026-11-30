@@ -1,9 +1,11 @@
 name: Market watch
 
 # Updates the app's data files and publishes public/ to GitHub Pages.
-#   prices.json     - feed/fetch.py     - market hours, weekday evenings, Saturday morning
-#   commentary.json - feed/briefing.py  - weekday evenings
-#   holdings.json   - feed/holdings.py  - daily, early morning
+#   prices.json     - feed/fetch.py     - every 30 min 08:00-17:00 London (Mon-Fri), 19:00 (Mon-Fri), 09:00 Sat
+#   commentary.json - feed/briefing.py  - 19:00 London, Mon-Fri
+#   holdings.json   - feed/holdings.py  - once a day, at the 09:00 London run
+# feed/schedule.py decides what is due from the London clock, so the same
+# timetable holds in GMT and BST, and late or duplicate triggers do no harm.
 #   status.json     - feed/status.py    - after every update: what worked, what failed
 # If an update fails, the previous file is kept and published, the app shows a
 # warning, and this run is marked failed so GitHub emails the repo owner.
@@ -11,13 +13,20 @@ name: Market watch
 # Settings -> Pages -> Source must be set to "GitHub Actions".
 on:
   schedule:
-    - cron: "*/30 7-17 * * 1-5"   # every 30 min, London market hours (times are UTC)
-    - cron: "40 21 * * 1-5"       # weekday evening: 9:40pm GMT / 10:40pm BST, after fund prices
-    - cron: "15 9 * * 6"          # Saturday morning: catches Friday's late fund prices
-    - cron: "40 5 * * *"          # daily: official fund holdings (they change monthly)
+    # GitHub cron runs on UTC and is often late, so these over-cover and the
+    # "Decide" step below checks London time. Minutes :07/:37 avoid GitHub's
+    # busiest moments (on the hour and half hour).
+    - cron: "7,37 7-17 * * 1-5"   # half-hourly, covers 08:00-17:00 London in GMT and BST
+    - cron: "7 18,19 * * 1-5"     # 19:00 London check for daily fund prices (+ briefing)
+    - cron: "7 8,9 * * 6"         # Saturday 09:00 London check for Friday's fund prices
   push:
     branches: [main]
-  workflow_dispatch: {}
+  workflow_dispatch:              # also used by the outside timer (see README)
+    inputs:
+      force:
+        description: "Run every update now, whatever the time"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,40 +43,46 @@ jobs:
     timeout-minutes: 15
     outputs:
       failed: ${{ steps.prices.outcome == 'failure' || steps.briefing.outcome == 'failure' || steps.holdings.outcome == 'failure' }}
-    env:
-      EVENING: ${{ github.event.schedule == '40 21 * * 1-5' || github.event_name == 'workflow_dispatch' }}
-      HOLDINGS: ${{ github.event.schedule == '40 5 * * *' || github.event_name == 'workflow_dispatch' }}
+      publish: ${{ github.event_name == 'push' || steps.decide.outputs.prices == 'true' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r feed/requirements.txt pytest
-      - run: python -m pytest -q tests
+      - name: Decide what is due (London time)
+        id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          FORCE: ${{ github.event.inputs.force }}
+        run: python feed/schedule.py >> "$GITHUB_OUTPUT"
+      - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true'
+        run: pip install -r feed/requirements.txt pytest
+      - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true'
+        run: python -m pytest -q tests
       - name: Fetch prices
         id: prices
-        if: github.event_name != 'push'
+        if: steps.decide.outputs.prices == 'true'
         continue-on-error: true      # the previous prices are kept and still published
         run: python feed/fetch.py
       - name: Build the market briefing
         id: briefing
-        if: env.EVENING == 'true'
+        if: steps.decide.outputs.briefing == 'true'
         continue-on-error: true      # each section keeps its previous version on failure
         run: python feed/briefing.py
       - name: Fetch fund holdings
         id: holdings
-        if: env.HOLDINGS == 'true'
+        if: steps.decide.outputs.holdings == 'true'
         continue-on-error: true
         run: python feed/holdings.py
       - name: Record update status
-        if: github.event_name != 'push'
+        if: steps.decide.outputs.prices == 'true'
         run: >
           python feed/status.py
           prices=${{ steps.prices.outcome }}
           briefing=${{ steps.briefing.outcome }}
           holdings=${{ steps.holdings.outcome }}
       - name: Commit updated data
-        if: github.event_name != 'push'
+        if: steps.decide.outputs.prices == 'true'
         run: |
           git config user.name "market-watch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -76,13 +91,16 @@ jobs:
           git commit -m "Update market data"
           git pull --rebase --quiet origin main
           git push
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true'
+        uses: actions/configure-pages@v5
+      - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: public
 
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

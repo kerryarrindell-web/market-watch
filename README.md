@@ -60,12 +60,26 @@ Preview it locally with `python3 -m http.server -d public 8000`.
 
 ## Automatic updates
 
-| File | Script | When (GitHub Actions, `.github/workflows/market-watch.yml`) |
+| File | Script | When (London time; `.github/workflows/market-watch.yml` + `feed/schedule.py`) |
 |---|---|---|
-| `prices.json` | `feed/fetch.py` | Every 30 min in London market hours, every weekday evening (21:40 UTC, which is 9:40pm GMT or 10:40pm BST), and Saturday 09:15 UTC |
-| `commentary.json` | `feed/briefing.py` | Every weekday evening (21:40 UTC) |
-| `holdings.json` | `feed/holdings.py` | Daily, 05:40 UTC |
+| `prices.json` | `feed/fetch.py` | Every 30 min 08:00–17:00 Mon–Fri, 19:00 Mon–Fri, 09:00 Sat |
+| `commentary.json` | `feed/briefing.py` | 19:00 Mon–Fri |
+| `holdings.json` | `feed/holdings.py` | 09:00 Mon–Sat |
 | `status.json` | `feed/status.py` | After each update: when it was tried, whether it worked, and when it last succeeded |
+
+**Timing:**
+- GitHub's cron runs on UTC and is often late or skipped, so the workflow is started both by GitHub's timer and by an outside timer (see "Reliable timing" below).
+- `feed/schedule.py` checks the London clock and runs only what is due for the latest timetable slot. Late triggers catch up, and duplicate triggers do nothing.
+- In market hours, the app warns when an expected half-hourly update hasn't arrived within 40 minutes.
+
+## Reliable timing (outside timer)
+
+GitHub's scheduled runs can be hours late, so a free cron service (cron-job.org) starts the workflow on time:
+
+- **Address:** `POST https://api.github.com/repos/kerryarrindell-web/market-watch/actions/workflows/market-watch.yml/dispatches`
+- **Headers:** `Authorization: Bearer <fine-grained token, this repo only, Actions: read and write>` and `Accept: application/vnd.github+json`
+- **Body:** `{"ref":"main"}`
+- **Schedules (Europe/London):** every 30 min 08:00–17:00 Mon–Fri; 19:00 Mon–Fri; 09:00 Sat. Turn on the service's failure emails.
 
 **The briefing** is built only from real, dated, linked sources:
 - **News and market drivers:** headlines from the BBC, Guardian and CNBC RSS feeds, quoted as published, from the last 7 days, grouped by topic.

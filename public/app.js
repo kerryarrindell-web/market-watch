@@ -180,13 +180,38 @@ function renderHeader(d) {
 const londonDayOf = (iso) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date(iso));
 const isStale = (iso) => !iso || weekdaysMissed(londonDayOf(iso), londonToday()) > 0;
 
+/* London wall-clock time, as minutes since 1970 on a UTC-shaped scale (fine for comparing). */
+function londonWall(t) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit",
+    day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) / 60000;
+}
+/* Same timetable as feed/schedule.py: every 30 min 08:00-17:00 and 19:00 Mon-Fri, 09:00 Sat. */
+function lastPriceSlot(nowMs = Date.now()) {
+  const now = londonWall(nowMs), dayStart = Math.floor(now / 1440) * 1440;
+  for (let back = 0; back < 8; back++) {
+    const d = dayStart - back * 1440, wd = new Date(d * 60000).getUTCDay();   // 0 = Sunday
+    const times = wd >= 1 && wd <= 5 ? [19 * 60, ...Array.from({ length: 19 }, (_, i) => 17 * 60 - i * 30)] : wd === 6 ? [9 * 60] : [];
+    for (const m of times) if (d + m <= now) return d + m;
+  }
+  return null;
+}
+const SLOT_GRACE_MIN = 40;   // allow a run time to finish and GitHub to be a little late
+/* Late = the most recent slot that is more than SLOT_GRACE_MIN old hasn't been delivered. */
+function pricesLate(generatedAt, nowMs = Date.now()) {
+  const slot = lastPriceSlot(nowMs - SLOT_GRACE_MIN * 60000);
+  if (slot == null) return null;
+  return londonWall(generatedAt) < slot - 2 ? slot : null;
+}
+const slotLabel = (m) => { const d = new Date(m * 60000); return d.toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }); };
+
 function updateWarnings(d, c) {
   const out = [], u = state.updates || {};
   const failed = (name) => u[name] && u[name].ok === false;
   if (d && failed("prices"))
     out.push(`The price update failed at ${fmtDateTime(u.prices.last_attempt)}. Showing prices from ${fmtDateTime(d.generated_at)}.`);
-  else if (d && isStale(d.generated_at))
-    out.push(`Prices haven't updated since ${fmtDateTime(d.generated_at)}.`);
+  else if (d && pricesLate(d.generated_at) != null)
+    out.push(`Prices are late: the ${slotLabel(pricesLate(d.generated_at))} update hasn't arrived. Last update ${fmtDateTime(d.generated_at)}.`);
   const briefingAt = c?.updated;
   if (c && (failed("briefing") || c.status === "failed"))
     out.push(`The briefing update failed at ${fmtDateTime(u.briefing?.last_attempt || c.last_attempt)}. Showing the version from ${briefingAt ? fmtDateTime(briefingAt) : "earlier"}.`);
