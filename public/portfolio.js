@@ -167,6 +167,20 @@ function portfolioHistory(p, markets, months) {
   return value.length > 1 ? { value, putIn, start: dates[0], last, worked: events.some((e) => !e.after) } : null;
 }
 
+/* "Today" only for price moves that end today; otherwise the change is labelled
+   with the day it is to. Never mixes in or estimates a missing day's move. */
+function changeLine(rows, today) {
+  const withMove = rows.filter((r) => r.today != null && r.m?.move);
+  const sum = (list) => list.reduce((t, r) => t + r.today, 0);
+  const todays = withMove.filter((r) => r.m.move.to_date === today);
+  if (todays.length) {
+    return { value: sum(todays), label: todays.length === rows.length ? "Today" : `Today (${todays.length} of ${rows.length} priced today)` };
+  }
+  if (!withMove.length) return { value: null, label: "Latest change" };
+  const dates = [...new Set(withMove.map((r) => r.m.move.to_date))].sort();
+  return { value: sum(withMove), label: `Latest change (to ${dates.map(shortDay).join(" / ")})` };
+}
+
 /* ---------- render ---------- */
 function renderPortfolio(d) {
   const host = $("pf-body"), p = loadPortfolio();
@@ -187,7 +201,7 @@ function renderPortfolio(d) {
   const total = vals.every((v) => v.value != null) ? vals.reduce((t, v) => t + v.value, 0) : null;
   const invested = vals.reduce((t, v) => t + v.invested, 0);
   const gain = total != null ? total - invested : null;
-  const todayAll = vals.every((v) => v.today != null) ? vals.reduce((t, v) => t + v.today, 0) : null;
+  const change = changeLine(vals.flatMap((v) => v.rows), today);
   const allBuys = vals.flatMap((v) => v.buys), estTotal = allBuys.reduce((t, b) => t + b.amount, 0);
   // The plan that applies from the start of next month (so a change already booked shows).
   const [ty, tm] = today.split("-").map(Number);
@@ -201,7 +215,7 @@ function renderPortfolio(d) {
     <div class="m">Total value</div>
     <div class="pf-big">${gbp(total)}</div>
     <div class="pf-line">${gbpSigned(gain)} <span class="m">(${pctOf(gain, invested) == null ? "no data" : signed(pctOf(gain, invested))}) on ${gbp(invested)} put in</span></div>
-    <div class="pf-line"><span class="m">Today</span> ${gbpSigned(todayAll)} <span class="m">from each fund's latest price move</span></div>
+    <div class="pf-line"><span class="m">${esc(change.label)}</span> ${gbpSigned(change.value)}</div>
     ${allBuys.length ? `<p class="est">Includes ${allBuys.length} estimated scheduled ${allBuys.length === 1 ? "buy" : "buys"} (£${num(estTotal, 2)}) since ${esc(fmtDay(p.as_of))}, at the feed's price for each day. Tap Update and enter units from your apps to make it exact.</p>` : ""}
     <div class="seg" role="group" aria-label="Portfolio chart period">
       ${["1M", "3M"].map((r) => `<button class="chip" type="button" data-pfr="${r}" aria-pressed="${r === pfState.range}">${r === "1M" ? "1 month" : "3 months"}</button>`).join("")}
@@ -219,7 +233,7 @@ function renderPortfolio(d) {
       <span class="name">${esc(a.name)}</span><span class="sub">${esc(a.label)}</span>
       <span class="p">${gbp(v.value)}</span>
       <span class="sub">${gbpSigned(v.gain)} (${pctOf(v.gain, v.invested) == null ? "no data" : signed(pctOf(v.gain, v.invested))})</span>
-      <span class="sub">Today ${gbpSigned(v.today)}</span>${v.buys.length ? `<span class="est">Incl. ${v.buys.length} estimated ${v.buys.length === 1 ? "buy" : "buys"}</span>` : ""}</button>
+      <span class="sub">${(() => { const c = changeLine(v.rows, today); return `${esc(c.label)} ${gbpSigned(c.value)}`; })()}</span>${v.buys.length ? `<span class="est">Incl. ${v.buys.length} estimated ${v.buys.length === 1 ? "buy" : "buys"}</span>` : ""}</button>
       ${open ? `<div class="more">${accountDetail(a, v, p, today)}</div>` : ""}</article>`;
   });
   s += `</div><p class="m">Values are your units × the latest prices above. Saved only on this phone. Last updated from your apps on ${esc(fmtDay(p.as_of, { day: "numeric", month: "short", year: "numeric" }))}.${pfState.msg ? " " + esc(pfState.msg) : ""}</p>`;

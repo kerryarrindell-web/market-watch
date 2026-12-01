@@ -58,6 +58,19 @@ Preview it locally with `python3 -m http.server -d public 8000`.
 - **Your figures are kept off the site.** They're saved in the browser's localStorage on your phone and are never in this repo or sent anywhere. A setup code (the same data as base64 text) loads them in one paste, and **Update** edits them.
 - **Scheduled buys are estimated, as you asked.** Each buy due since the last update is split by target weight and added at the feed's real price for that day, or the latest real price if that day's isn't out yet. These buys are labelled "estimated" until you enter real units with **Update**, which replaces them.
 
+## How prices are chosen (`feed/closes.py`, `feed/calendar_uk.py`)
+
+Nothing is estimated or filled in. A missing day is "no data".
+
+- **What counts as a close:** an ETF price is that day's close only if it was captured after the market closed. That's 16:30, or 12:30 on Christmas Eve and New Year's Eve, plus 20 minutes for the closing auction and data delay. Earlier prices are shown as "Today, live" and never kept as a close. Daily-priced funds have one price a day, so any capture is final.
+- **Published closes win:** a published close (Yahoo, then FT) always beats a saved one. If it differs, the published figure is used and the difference is logged: `CORRECTION` lines in the workflow log and `corrections` in prices.json.
+- **When Yahoo leaves a day blank:** use FT's published close for that day. If FT has none or can't be reached, keep our saved close if it was a proper close. Otherwise the day stays a gap. This is what happened on 1 Dec 2026: Yahoo blanked Mon 30 Nov for VWRP, VUAG and SGLN after we had saved it.
+- **If FT can't be reached:** the update carries on with a warning.
+- **Out-of-date warnings use UK trading days:** England & Wales bank holidays with substitutes, plus extra one-offs in `EXTRA_HOLIDAYS`.
+  - **ETFs:** expected to have today's price from 08:45, otherwise the previous trading day's.
+  - **Funds:** expected to have the previous trading day's price.
+- **"Today" means today:** the app says "Today" only for moves that end today. Otherwise it names the day, for example "Latest change (to Mon 30 Nov)".
+
 ## Automatic updates
 
 | File | Script | When (London time; `.github/workflows/market-watch.yml` + `feed/schedule.py`) |

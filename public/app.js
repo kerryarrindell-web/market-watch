@@ -7,7 +7,50 @@ const FEED_URL = "data/prices.json";
 const COMMENTARY_URL = "data/commentary.json";
 const HOLDINGS_URL = "data/holdings.json";
 const AUTO_REFRESH_MS = 5 * 60 * 1000;
-const STALE_AFTER = { etf: 1, fund: 2 };       // weekdays with no new price (matches the feed)
+/* ---------- UK trading calendar (same rules as feed/calendar_uk.py) ---------- */
+const EXTRA_HOLIDAYS = new Set([]);           // one-off bank holidays, "YYYY-MM-DD"
+const isoUTC = (y, m, d) => new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10);
+function easterSunday(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+  const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  return [Math.floor((h + l - 7 * m + 114) / 31), ((h + l - 7 * m + 114) % 31) + 1];
+}
+const holidayCache = {};
+function bankHolidays(y) {
+  if (holidayCache[y]) return holidayCache[y];
+  const wd = (iso) => new Date(iso + "T00:00:00Z").getUTCDay();
+  const plus = (iso, n) => new Date(Date.parse(iso + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+  const [em, ed] = easterSunday(y), easter = isoUTC(y, em, ed);
+  const firstMon = (mo) => { const s = isoUTC(y, mo, 1); return plus(s, (8 - wd(s)) % 7); };
+  const lastMon = (mo) => { const e = new Date(Date.UTC(y, mo, 0)).toISOString().slice(0, 10); return plus(e, -((wd(e) + 6) % 7)); };
+  const out = new Set([plus(easter, -2), plus(easter, 1), firstMon(5), lastMon(5), lastMon(8)]);
+  const ny = isoUTC(y, 1, 1); out.add(plus(ny, { 6: 2, 0: 1 }[wd(ny)] || 0));
+  const xmas = isoUTC(y, 12, 25), xw = wd(xmas);
+  if (xw === 6) [27, 28].forEach((d) => out.add(isoUTC(y, 12, d)));
+  else if (xw === 0) [26, 27].forEach((d) => out.add(isoUTC(y, 12, d)));
+  else if (xw === 5) [25, 28].forEach((d) => out.add(isoUTC(y, 12, d)));
+  else [25, 26].forEach((d) => out.add(isoUTC(y, 12, d)));
+  EXTRA_HOLIDAYS.forEach((d) => d.startsWith(String(y)) && out.add(d));
+  return (holidayCache[y] = out);
+}
+const isTradingDay = (iso) => { const w = new Date(iso + "T00:00:00Z").getUTCDay(); return w >= 1 && w <= 5 && !bankHolidays(+iso.slice(0, 4)).has(iso); };
+function prevTradingDay(iso) {
+  let t = Date.parse(iso + "T00:00:00Z");
+  do { t -= 864e5; } while (!isTradingDay(new Date(t).toISOString().slice(0, 10)));
+  return new Date(t).toISOString().slice(0, 10);
+}
+/* The newest price date each market should have by now. ETFs: today once trading has
+   run a while (prices are 15 min delayed); funds: the previous trading day. */
+function expectedDate(kind, nowMs = Date.now()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit",
+    day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(nowMs)).map((x) => [x.type, x.value]));
+  const today = `${p.year}-${p.month}-${p.day}`, hm = +p.hour * 60 + +p.minute;
+  if (kind === "etf" && isTradingDay(today) && hm >= 8 * 60 + 45) return today;
+  return prevTradingDay(today);
+}
+const outOfDate = (m, nowMs) => (m.status === "ok" && m.price_date < expectedDate(m.kind, nowMs) ? expectedDate(m.kind, nowMs) : null);
+const shortDay = (iso) => fmtDay(iso, { weekday: "short", day: "numeric", month: "short" });
 const STATUS_URL = "data/status.json";
 const DASHED = new Set(["hsbc"]);              // HSBC tracks the same index as VWRP: same colour, dashed
 
@@ -159,7 +202,19 @@ const pctAxis = (v, step) => (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v
 function renderHeader(d) {
   const today = londonToday();
   $("today").textContent = fmtDay(today, { weekday: "long", day: "numeric", month: "long" });
-  const h = d?.header, avg = $("avg");
+  // "Today" only for moves that end today; otherwise say which day the moves are to.
+  const moved = (d?.markets || []).filter((m) => m.status === "ok" && m.move);
+  const todays = moved.filter((m) => m.move.to_date === today);
+  const set = todays.length ? todays : moved;
+  const toDates = [...new Set(set.map((m) => m.move.to_date))].sort();
+  const avgOf = set.length ? set.reduce((t, m) => t + m.move.pct, 0) / set.length : null;
+  $("avg-label").textContent = todays.length
+    ? `Average of today's moves (${todays.length} of ${(d?.markets || []).length} markets have a price for today). Simple average, not weighted.`
+    : `Average of each market's latest move, to ${toDates.map(shortDay).join(" / ")}. No market has a price for today yet. Simple average, not weighted.`;
+  const h = avgOf == null ? null : { average_move_pct: avgOf, up: set.filter((m) => m.move.pct > 0).length,
+    down: set.filter((m) => m.move.pct < 0).length, flat: set.filter((m) => m.move.pct === 0).length,
+    no_data: (d?.markets || []).filter((m) => m.status !== "ok").length };
+  const avg = $("avg");
   if (h && h.average_move_pct != null) {
     const target = h.average_move_pct;
     avg.className = "big " + cls(target);
@@ -225,8 +280,8 @@ function warningsFor(d) {
   const out = updateWarnings(d, state.commentary), today = londonToday();
   for (const m of d.markets) {
     if (m.status !== "ok") { out.push(`${m.short}: no data.`); continue; }
-    const missed = weekdaysMissed(m.price_date, today);
-    if (missed > STALE_AFTER[m.kind]) out.push(`${m.short}: old price, from ${fmtDay(m.price_date, { weekday: "short", day: "numeric", month: "short" })}.`);
+    const want = outOfDate(m);
+    if (want) out.push(`${m.short}: price is out of date. Latest is ${shortDay(m.price_date)}; ${shortDay(want)}'s is missing.`);
   }
   for (const w of d.warnings) if (w.type === "weekly_fall" || w.type === "source_mismatch") out.push(w.text);
   return out;
@@ -261,14 +316,17 @@ function renderTiles(d) {
     const tile = document.createElement("article");
     tile.className = "tile" + (state.open === m.id ? " open" : "");
     if (state.firstPaint) tile.style.animationDelay = i * 70 + "ms";
-    const old = ok && weekdaysMissed(m.price_date, today) > STALE_AFTER[m.kind];
+    const want = ok ? outOfDate(m) : null;
+    const when = !ok ? "" : m.price_date === today
+      ? (m.price_is_close === false ? "Today, live (15 min delayed)" : "Today")
+      : `${m.kind === "fund" ? "Priced" : "Close"} ${shortDay(m.price_date)}`;
     const fall = (d.warnings || []).some((w) => w.type === "weekly_fall" && w.market === m.id);
     const head = `<button class="tile-head" type="button" aria-expanded="${state.open === m.id}" aria-controls="more-${esc(m.id)}">
       <span class="name">${esc(m.short)}</span><span class="sub">${esc(m.name)}</span>
       <span class="p">${ok ? money(m.price, m.kind) : '<span class="nd">no data</span>'}</span>
-      ${ok ? tag(mv) : ""}
-      <span class="sub">${ok ? (m.kind === "fund" ? "Priced " : "") + esc(fmtDay(m.price_date, { weekday: "short", day: "numeric", month: "short" })) : ""}</span>
-      ${old ? '<span class="old">⚠ Old price</span>' : ""}${fall ? '<span class="old">⚠ Down 5%+ this week</span>' : ""}
+      ${ok ? tag(mv) : ""}${ok && m.move && m.move.to_date !== today ? `<span class="sub">change on ${esc(shortDay(m.move.to_date))}</span>` : ""}
+      <span class="sub">${esc(when)}</span>
+      ${want ? `<span class="old">⚠ Out of date: ${esc(shortDay(want))}'s price is missing</span>` : ""}${fall ? '<span class="old">⚠ Down 5%+ this week</span>' : ""}
       ${ok ? sparkSVG(tileSeries(m, "1M")) : ""}</button>`;
     tile.innerHTML = head + `<div class="more" id="more-${esc(m.id)}" ${state.open === m.id ? "" : "hidden"}></div>`;
     tile.querySelector(".tile-head").addEventListener("click", () => {
@@ -325,8 +383,10 @@ function renderTotals(d) {
   const card = (label, p) => `<div class="card"><div class="m">${label}</div>${p
     ? `<span class="fig ${cls(p.average_pct)}">${signed(p.average_pct)}</span><span class="m">${esc(fmtDay(p.from_date))} → ${esc(fmtDay(p.to_date))}</span>`
     : '<span class="fig nd">no data</span>'}</div>`;
-  host.innerHTML = card("Today", t.today) + card("Week", t.week) + card("Month", t.month) +
-    `<div class="card" style="grid-column:1/-1"><table class="fc"><tr><td class="m">As of ${esc(fmtDay(t.as_of))}</td><td class="num m">Today</td><td class="num m">Week</td><td class="num m">Month</td></tr>` +
+  const dayLabel = t.today && t.today.to_date === londonToday() ? "Today" : "Latest day";
+  $("h-tot").textContent = `${dayLabel}, week and month`;
+  host.innerHTML = card(dayLabel, t.today) + card("Week", t.week) + card("Month", t.month) +
+    `<div class="card" style="grid-column:1/-1"><table class="fc"><tr><td class="m">As of ${esc(fmtDay(t.as_of))}</td><td class="num m">${dayLabel}</td><td class="num m">Week</td><td class="num m">Month</td></tr>` +
     Object.keys(names).map((id) => `<tr><td>${esc(names[id])}</td><td class="num">${tag(t.today?.pct[id], 2, false)}</td><td class="num">${tag(t.week?.pct[id], 2, false)}</td><td class="num">${tag(t.month?.pct[id], 2, false)}</td></tr>`).join("") +
     "</table></div>";
 }

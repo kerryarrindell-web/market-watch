@@ -2,7 +2,8 @@
 
 `symbol` is the Yahoo Finance code. The two funds use Yahoo's Morningstar-style
 codes, matched to their ISINs with Yahoo's own search on 27 Nov 2026.
-`ft` is the Financial Times fund code used as a second source for the funds.
+`ft` is the Financial Times code: a second, published source for every market
+(fills a day Yahoo leaves blank, and cross-checks Yahoo).
 """
 
 MARKETS = [
@@ -12,6 +13,7 @@ MARKETS = [
         "short": "VWRP",
         "symbol": "VWRP.L",
         "isin": "IE00BK5BQT80",
+        "ft": "VWRP:LSE:GBP",
         "kind": "etf",
         "pricing": "Trades on the London Stock Exchange during market hours",
     },
@@ -21,6 +23,7 @@ MARKETS = [
         "short": "VUAG",
         "symbol": "VUAG.L",
         "isin": "IE00BFMXXD54",
+        "ft": "VUAG:LSE:GBP",
         "kind": "etf",
         "pricing": "Trades on the London Stock Exchange during market hours",
     },
@@ -30,6 +33,7 @@ MARKETS = [
         "short": "SGLN",
         "symbol": "SGLN.L",
         "isin": "IE00B4ND3602",
+        "ft": "SGLN:LSE:GBX",
         "kind": "etf",
         "pricing": "Trades on the London Stock Exchange; quoted in pence, shown in pounds",
     },

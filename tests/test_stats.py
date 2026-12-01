@@ -84,11 +84,13 @@ def test_failed_download_keeps_last_real_prices_and_flags_them(tmp_path, monkeyp
 
     good = {"vwrp": ETF, "vuag": ETF, "sgln": ETF, "hsbc": FUND, "mymap8": FUND}
     sym_to_id = {m["symbol"]: m["id"] for m in fetch.MARKETS}
-    monkeypatch.setattr(fetch, "fetch_ft", lambda code: FUND)
+    def no_ft(code, kind="fund"):
+        raise ConnectionError("FT down")
+    monkeypatch.setattr(fetch, "fetch_ft", no_ft)
     monkeypatch.setattr(fetch, "fetch_context", lambda: {})
     monkeypatch.setattr(fetch, "fetch_yahoo", lambda sym: (good[sym_to_id[sym]], {"source_currency": "GBP"}))
     out = tmp_path / "prices.json"
-    now = dt.datetime(2026, 11, 27, 12, tzinfo=fetch.LONDON)
+    now = dt.datetime(2026, 11, 27, 18, tzinfo=fetch.LONDON)     # after the close: 27 Nov is a real close
     out.write_text(json.dumps(fetch.build(out, now), default=fetch.to_json))
 
     def broken(sym):
@@ -102,6 +104,28 @@ def test_failed_download_keeps_last_real_prices_and_flags_them(tmp_path, monkeyp
     vwrp = next(m for m in data["markets"] if m["id"] == "vwrp")
     assert vwrp["carried_over"] and vwrp["price"] == 112 and vwrp["price_date"] == D(2026, 11, 27)
     assert any(w["type"] == "old_price" and w["market"] == "vwrp" for w in data["warnings"])
+    assert any(w["type"] == "ft_unavailable" for w in data["warnings"])      # FT down: warn, don't fail
+
+
+def test_intraday_price_is_never_kept_as_a_close(tmp_path, monkeypatch):
+    import json
+    import fetch
+
+    good = {"vwrp": ETF, "vuag": ETF, "sgln": ETF, "hsbc": FUND, "mymap8": FUND}
+    sym_to_id = {m["symbol"]: m["id"] for m in fetch.MARKETS}
+
+    def no_ft(code, kind="fund"):
+        raise ConnectionError("FT down")
+    monkeypatch.setattr(fetch, "fetch_ft", no_ft)
+    monkeypatch.setattr(fetch, "fetch_context", lambda: {})
+    monkeypatch.setattr(fetch, "fetch_yahoo", lambda sym: (good[sym_to_id[sym]], {"source_currency": "GBP"}))
+    out = tmp_path / "prices.json"
+    noon = dt.datetime(2026, 11, 27, 12, tzinfo=fetch.LONDON)       # 27 Nov's ETF price is intraday here
+    out.write_text(json.dumps(fetch.build(out, noon), default=fetch.to_json))
+    monkeypatch.setattr(fetch, "fetch_yahoo", lambda sym: (_ for _ in ()).throw(ConnectionError("down")))
+    data = fetch.build(out, dt.datetime(2026, 11, 30, 9, tzinfo=fetch.LONDON))
+    vwrp = next(m for m in data["markets"] if m["id"] == "vwrp")
+    assert vwrp["price_date"] == D(2026, 11, 26)          # 27 Nov intraday dropped, not kept as a close
 
 
 def test_no_history_at_all_is_no_data(tmp_path, monkeypatch):
@@ -111,6 +135,7 @@ def test_no_history_at_all_is_no_data(tmp_path, monkeypatch):
         raise ConnectionError("down")
 
     monkeypatch.setattr(fetch, "fetch_yahoo", broken)
+    monkeypatch.setattr(fetch, "fetch_ft", broken)
     monkeypatch.setattr(fetch, "fetch_context", lambda: {})
     data = fetch.build(tmp_path / "none.json", dt.datetime(2026, 11, 27, 12, tzinfo=fetch.LONDON))
     assert all(m["status"] == "no_data" and m["price"] is None for m in data["markets"])

@@ -4,12 +4,16 @@ Run:  python3 market-watch/feed/fetch.py [--out PATH]
 
 Sources (free, no key):
   * Yahoo Finance via the open-source `yfinance` library: all five markets.
-  * Financial Times fund pages: a second, independent check on the two funds.
+  * Financial Times price history: a second, published source for all five.
+    It cross-checks Yahoo and fills a day Yahoo leaves blank. If FT can't be
+    reached the update carries on with what it has.
 
-Rules from the brief:
+Rules (see feed/closes.py):
   * Never estimate or fill a missing price. Missing means "no data".
-  * If a market fails to download, its last saved real prices are kept with
-    their real dates (so the old-price warning fires), never a made-up value.
+  * An ETF price only counts as a day's close if captured after that day's
+    close; a published close always beats a saved one (differences are logged).
+  * Saved real closes are kept when a source later leaves that day blank.
+  * Out-of-date warnings use UK trading days (bank holidays, early closes).
 """
 from __future__ import annotations
 
@@ -26,8 +30,10 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import calendar_uk as cal  # noqa: E402
+import closes  # noqa: E402
 import stats  # noqa: E402
-from markets import (MARKETS, OVERLAP_NOTES, STALE_AFTER_BUSINESS_DAYS,  # noqa: E402
+from markets import (MARKETS, OVERLAP_NOTES,  # noqa: E402
                      WEEKLY_FALL_WARNING_PCT)
 
 LONDON = ZoneInfo("Europe/London")
@@ -92,13 +98,16 @@ def fetch_context() -> dict:
 
 # ---------------------------------------------------------------- FT (funds check)
 
-def fetch_ft(code: str) -> stats.Series:
-    url = f"https://markets.ft.com/data/funds/tearsheet/historical?s={code}"
+def fetch_ft(code: str, kind: str = "fund") -> stats.Series:
+    """FT's published daily closes, in pounds (pence pages are divided by 100)."""
+    url = f"https://markets.ft.com/data/{'etfs' if kind == 'etf' else 'funds'}/tearsheet/historical?s={code}"
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=20) as r:
         page = r.read().decode("utf-8", "replace")
-    if "Price (GBP)" not in page:
-        raise ValueError("FT page is not priced in GBP or has changed layout")
+    cur = re.search(r"Price \((GBP|GBX|GBp)\)", page)
+    if not cur:
+        raise ValueError("FT page is not priced in GBP/GBX or has changed layout")
+    divisor = 1.0 if cur.group(1) == "GBP" else 100.0
     out = []
     for row in re.findall(r"<tr>(.*?)</tr>", page, re.S):
         cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
@@ -109,7 +118,7 @@ def fetch_ft(code: str) -> stats.Series:
             continue
         day = dt.datetime.strptime(m.group(1), "%B %d, %Y").date()
         close = float(re.sub(r"[^\d.]", "", html.unescape(cells[4])))
-        out.append((day, close))
+        out.append((day, round(close / divisor, 6)))
     if not out:
         raise ValueError("no rows found on FT page")
     return sorted(out)
@@ -138,62 +147,92 @@ def cross_check(yahoo: stats.Series, ft: stats.Series) -> dict:
 
 # ---------------------------------------------------------------- build
 
-def load_previous(path: Path) -> dict:
+def load_previous(path: Path) -> tuple[dict, dt.datetime | None]:
     try:
-        return {m["id"]: m for m in json.loads(path.read_text())["markets"]}
+        data = json.loads(path.read_text())
+        return {m["id"]: m for m in data["markets"]}, dt.datetime.fromisoformat(data["generated_at"])
     except Exception:
-        return {}
+        return {}, None
+
+
+def expected_date(kind: str, now: dt.datetime) -> dt.date:
+    """The newest price date we should have by now (UK trading days)."""
+    local = now.astimezone(LONDON)
+    today = local.date()
+    if kind == "etf" and cal.is_trading_day(today) and local.time() >= dt.time(8, 45):
+        return today                       # trading has started (prices are 15 min delayed)
+    return cal.previous_trading_day(today)  # funds publish a day's price that evening/next day
 
 
 def build(out_path: Path, now: dt.datetime | None = None) -> dict:
     now = now or dt.datetime.now(LONDON)
-    today = now.date()
-    previous = load_previous(out_path)
+    previous, prev_at = load_previous(out_path)
 
     markets_out, all_series, warnings = [], {}, []
 
     for m in MARKETS:
         entry = {k: m[k] for k in ("id", "name", "short", "symbol", "isin", "kind", "pricing")}
         entry["currency"] = "GBP"
-        series: stats.Series = []
-        try:
-            series, info = fetch_yahoo(m["symbol"])
-            entry.update(info)
-            entry["fetched_at"] = now.isoformat(timespec="seconds")
-            if not series:
-                raise ValueError("no prices returned")
-        except Exception as exc:  # keep last real prices, never invent
-            entry["error"] = f"{type(exc).__name__}: {exc}"
-            prev = previous.get(m["id"])
-            if prev and prev.get("history"):
-                series = [(dt.date.fromisoformat(d), p) for d, p in prev["history"]]
-                entry["carried_over"] = True
-                entry["fetched_at"] = prev.get("fetched_at")
-                entry["source_currency"] = prev.get("source_currency")
+        prev = previous.get(m["id"]) or {}
+        prev_history = [(dt.date.fromisoformat(d), p) for d, p in prev.get("history", [])]
 
-        if m.get("ft") and series:
+        yahoo = None
+        try:
+            yahoo, info = fetch_yahoo(m["symbol"])
+            entry.update(info)
+            if not yahoo:
+                raise ValueError("no prices returned")
+        except Exception as exc:
+            yahoo = None
+            entry["error"] = f"Yahoo: {type(exc).__name__}: {exc}"
+
+        ft = None
+        if m.get("ft"):
             try:
-                entry["cross_check"] = cross_check(series, fetch_ft(m["ft"]))
-            except Exception as exc:
+                ft = fetch_ft(m["ft"], m["kind"])
+            except Exception as exc:          # FT down: carry on with what we have, and say so
                 entry["cross_check"] = {"source": "Financial Times", "status": "unavailable",
                                         "error": f"{type(exc).__name__}: {exc}"}
+                warnings.append({"type": "ft_unavailable", "market": m["id"],
+                                 "text": f"{m['short']}: FT couldn't be reached, so its prices weren't checked."})
+
+        series, meta, corrections, notes = closes.merge(
+            m["kind"], yahoo, ft, prev_history, prev.get("closes"), prev_at, now)
+        entry["closes"] = meta
+        if corrections:
+            entry["corrections"] = corrections
+            for c in corrections:
+                print(f"CORRECTION {m['short']} {c['date']}: saved {c['saved']} -> published {c['published']} "
+                      f"({c['source']}, difference {c['difference']:+})")
+        if notes:
+            entry["notes"] = notes
+            for n in notes:
+                print(f"NOTE {m['short']} {n}")
+        if yahoo is None and series:
+            entry["carried_over"] = True
+        entry["fetched_at"] = now.isoformat(timespec="seconds") if yahoo else prev.get("fetched_at")
+        if ft and yahoo:
+            entry["cross_check"] = cross_check([(d, p) for d, p in yahoo
+                                                if closes.is_final(m["kind"], d, now)], ft)
 
         if series:
             last_d, last_p = series[-1]
             entry["status"] = "ok"
             entry["price"] = last_p
             entry["price_date"] = last_d
+            entry["price_is_close"] = bool(meta.get(last_d.isoformat(), {}).get("final", True))
             entry["move"] = stats.latest_move(series)
             entry["week"] = stats.change_over_days(series, 7)
             entry["history"] = series
             all_series[m["id"]] = series
 
-            behind = stats.business_days_behind(last_d, today)
-            entry["business_days_behind"] = behind
-            if behind > STALE_AFTER_BUSINESS_DAYS[m["kind"]]:
+            expected = expected_date(m["kind"], now)
+            entry["expected_date"] = expected
+            if last_d < expected:
+                missing = cal.trading_days_between(last_d, expected) + 1
                 warnings.append({"type": "old_price", "market": m["id"],
-                                 "text": f"{m['short']}: latest price is from "
-                                         f"{last_d:%a %d %b}, {behind} weekday(s) with no new price."})
+                                 "text": f"{m['short']}: latest price is from {last_d:%a %d %b}; "
+                                         f"{expected:%a %d %b}'s is missing ({missing} trading day(s))."})
             wk = entry["week"]
             if wk and wk["pct"] <= WEEKLY_FALL_WARNING_PCT:
                 warnings.append({"type": "weekly_fall", "market": m["id"],

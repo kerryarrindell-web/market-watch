@@ -37,7 +37,7 @@
     <b class="eyebrow" id="today">&nbsp;</b>
     <h1 id="title">Market watch</h1>
     <div id="avg" class="big">–</div>
-    <div class="m on-hero">Average of today's moves across the 5 markets. This is a simple average, not weighted.</div>
+    <div class="m on-hero" id="avg-label">Average of the latest moves. Simple average, not weighted.</div>
     <p id="count" class="count"></p>
     <div class="m on-hero" id="updated" aria-live="polite">Loading prices…</div>
     <div class="m on-hero">Updates hourly 08:00–17:00 and at 19:00 on weekdays, and at 09:00 on Saturdays.</div>
@@ -64,7 +64,7 @@
   <div class="grid" id="tiles" aria-label="Markets"></div>
 
   <section aria-labelledby="h-tot">
-    <h2 id="h-tot">Today, week and month</h2>
+    <h2 id="h-tot">Latest day, week and month</h2>
     <div class="m">All five measured between the same dates, so daily-priced funds and ETFs line up. Simple average, not weighted.</div>
     <div class="three" id="totals"></div>
   </section>
