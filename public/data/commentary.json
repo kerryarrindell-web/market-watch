@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "updated": "2026-12-01T08:29:18+00:00",
- "last_attempt": "2026-12-01T08:29:18+00:00",
+ "updated": "2026-12-01T19:01:17+00:00",
+ "last_attempt": "2026-12-01T19:01:17+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
@@ -11,15 +11,8 @@
      "title": "Below-inflation public sector pay would be a 'disgrace', union says",
      "source": "BBC News",
      "url": "https://www.bbc.co.uk/news/articles/cw8083nzje0jo?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-01T04:33+00:00",
+     "published": "2026-12-01T16:46+00:00",
      "topic": "Interest rates and inflation"
-    },
-    {
-     "title": "How gaming chip maker Nvidia became an AI giant worth trillions – in charts",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/cmlywr43871do?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-01T00:04+00:00",
-     "topic": "AI and big tech"
     },
     {
      "title": "Liesman: Nvidia whiplash tests Kevin Warsh’s push to read market signals",
@@ -48,6 +41,13 @@
      "url": "https://www.bbc.co.uk/news/articles/c6r7g4e3yep1o?at_medium=RSS&at_campaign=rss",
      "published": "2026-11-26T19:55+00:00",
      "topic": "Trade and tariffs"
+    },
+    {
+     "title": "Semiconductor chips are the new oil. Here's why",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html",
+     "published": "2026-11-26T17:52+00:00",
+     "topic": "AI and big tech"
     }
    ],
    "sources": [
@@ -55,20 +55,13 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-01T08:29:18+00:00"
+   "updated": "2026-12-01T19:01:17+00:00"
   },
   "drivers": {
    "topics": [
     {
      "topic": "AI and big tech",
      "items": [
-      {
-       "title": "How gaming chip maker Nvidia became an AI giant worth trillions – in charts",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cmlywr43871do?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-01T00:04+00:00",
-       "topic": "AI and big tech"
-      },
       {
        "title": "Liesman: Nvidia whiplash tests Kevin Warsh’s push to read market signals",
        "source": "CNBC",
@@ -82,6 +75,13 @@
        "url": "https://www.bbc.co.uk/news/articles/cqevr4lnd1nxo?at_medium=RSS&at_campaign=rss",
        "published": "2026-11-26T23:08+00:00",
        "topic": "AI and big tech"
+      },
+      {
+       "title": "Semiconductor chips are the new oil. Here's why",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html",
+       "published": "2026-11-26T17:52+00:00",
+       "topic": "AI and big tech"
       }
      ]
     },
@@ -92,21 +92,7 @@
        "title": "Below-inflation public sector pay would be a 'disgrace', union says",
        "source": "BBC News",
        "url": "https://www.bbc.co.uk/news/articles/cw8083nzje0jo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-01T04:33+00:00",
-       "topic": "Interest rates and inflation"
-      },
-      {
-       "title": "UK food inflation could hit 5% next year, Bank of England says",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/business/2026/nov/25/uk-food-inflation-sharp-rise-next-year-mounting-cost-pressures-bank-of-england",
-       "published": "2026-11-25T19:25+00:00",
-       "topic": "Interest rates and inflation"
-      },
-      {
-       "title": "US inflation hits highest since May after prices climb 3.8% over the last year",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/business/2026/nov/25/consumer-prices-september-october-energy-inflation",
-       "published": "2026-11-25T15:46+00:00",
+       "published": "2026-12-01T16:46+00:00",
        "topic": "Interest rates and inflation"
       }
      ]
@@ -148,7 +134,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-01T08:29:18+00:00"
+   "updated": "2026-12-01T19:01:17+00:00"
   },
   "coming_up": {
    "items": [
@@ -169,7 +155,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-01T08:29:18+00:00"
+   "updated": "2026-12-01T19:01:17+00:00"
   }
  },
  "forecasts": {
