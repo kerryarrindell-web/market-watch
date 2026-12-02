@@ -1,12 +1,19 @@
 {
  "schema": 2,
- "updated": "2026-12-01T19:01:17+00:00",
- "last_attempt": "2026-12-01T19:01:17+00:00",
+ "updated": "2026-12-02T19:01:24+00:00",
+ "last_attempt": "2026-12-02T19:01:24+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
+    {
+     "title": "Jensen Huang's Nvidia return shows the U.S.-China AI race is about more than chips",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/11/25/jensen-huang-nvidia-ai-talent-race.html",
+     "published": "2026-12-02T13:21+00:00",
+     "topic": "AI and big tech"
+    },
     {
      "title": "Below-inflation public sector pay would be a 'disgrace', union says",
      "source": "BBC News",
@@ -29,24 +36,17 @@
      "topic": "Stock markets"
     },
     {
-     "title": "Asia made a big AI bet on Nvidia. What happens now?",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/cqevr4lnd1nxo?at_medium=RSS&at_campaign=rss",
-     "published": "2026-11-26T23:08+00:00",
-     "topic": "AI and big tech"
-    },
-    {
-     "title": "Faisal Islam: Why Trump's new tariffs are less of a threat",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/c6r7g4e3yep1o?at_medium=RSS&at_campaign=rss",
-     "published": "2026-11-26T19:55+00:00",
-     "topic": "Trade and tariffs"
-    },
-    {
      "title": "Semiconductor chips are the new oil. Here's why",
      "source": "CNBC",
      "url": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html",
      "published": "2026-11-26T17:52+00:00",
+     "topic": "AI and big tech"
+    },
+    {
+     "title": "Buyer beware? Nvidia's volatile swings expose risks of single-stock ETFs",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/11/26/nvidias-volatile-swings-expose-risks-of-single-stock-etfs.html",
+     "published": "2026-11-26T16:00+00:00",
      "topic": "AI and big tech"
     }
    ],
@@ -55,7 +55,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-01T19:01:17+00:00"
+   "updated": "2026-12-02T19:01:24+00:00"
   },
   "drivers": {
    "topics": [
@@ -63,17 +63,17 @@
      "topic": "AI and big tech",
      "items": [
       {
+       "title": "Jensen Huang's Nvidia return shows the U.S.-China AI race is about more than chips",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/11/25/jensen-huang-nvidia-ai-talent-race.html",
+       "published": "2026-12-02T13:21+00:00",
+       "topic": "AI and big tech"
+      },
+      {
        "title": "Liesman: Nvidia whiplash tests Kevin Warsh’s push to read market signals",
        "source": "CNBC",
        "url": "https://www.cnbc.com/2026/11/25/nvidia-kevin-warsh-fed-market-signals.html",
        "published": "2026-11-27T13:29+00:00",
-       "topic": "AI and big tech"
-      },
-      {
-       "title": "Asia made a big AI bet on Nvidia. What happens now?",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cqevr4lnd1nxo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-11-26T23:08+00:00",
        "topic": "AI and big tech"
       },
       {
@@ -98,25 +98,6 @@
      ]
     },
     {
-     "topic": "Trade and tariffs",
-     "items": [
-      {
-       "title": "Faisal Islam: Why Trump's new tariffs are less of a threat",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/c6r7g4e3yep1o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-11-26T19:55+00:00",
-       "topic": "Trade and tariffs"
-      },
-      {
-       "title": "China reserves right to take ‘necessary measures’ after Trump’s new tariff proposals",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/us-news/2026/nov/26/brazil-china-react-to-new-trump-tariffs-threat",
-       "published": "2026-11-26T12:00+00:00",
-       "topic": "Trade and tariffs"
-      }
-     ]
-    },
-    {
      "topic": "Stock markets",
      "items": [
       {
@@ -134,7 +115,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-01T19:01:17+00:00"
+   "updated": "2026-12-02T19:01:24+00:00"
   },
   "coming_up": {
    "items": [
@@ -155,7 +136,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-01T19:01:17+00:00"
+   "updated": "2026-12-02T19:01:24+00:00"
   }
  },
  "forecasts": {
