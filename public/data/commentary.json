@@ -1,25 +1,32 @@
 {
  "schema": 2,
- "updated": "2026-12-02T19:01:24+00:00",
- "last_attempt": "2026-12-02T19:01:24+00:00",
+ "updated": "2026-12-03T19:01:23+00:00",
+ "last_attempt": "2026-12-03T19:01:23+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
     {
+     "title": "Gold jumps almost 3% as bitcoin slides on latest encryption panic",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html",
+     "published": "2026-12-03T18:15+00:00",
+     "topic": "Gold and oil"
+    },
+    {
+     "title": "The risks of selling your gold in 'Wild West' market",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/ck792l83ee8eo?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-03T06:24+00:00",
+     "topic": "Gold and oil"
+    },
+    {
      "title": "Jensen Huang's Nvidia return shows the U.S.-China AI race is about more than chips",
      "source": "CNBC",
      "url": "https://www.cnbc.com/2026/11/25/jensen-huang-nvidia-ai-talent-race.html",
      "published": "2026-12-02T13:21+00:00",
      "topic": "AI and big tech"
-    },
-    {
-     "title": "Below-inflation public sector pay would be a 'disgrace', union says",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/cw8083nzje0jo?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-01T16:46+00:00",
-     "topic": "Interest rates and inflation"
     },
     {
      "title": "Liesman: Nvidia whiplash tests Kevin Warsh’s push to read market signals",
@@ -34,20 +41,6 @@
      "url": "https://www.cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html",
      "published": "2026-11-27T13:21+00:00",
      "topic": "Stock markets"
-    },
-    {
-     "title": "Semiconductor chips are the new oil. Here's why",
-     "source": "CNBC",
-     "url": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html",
-     "published": "2026-11-26T17:52+00:00",
-     "topic": "AI and big tech"
-    },
-    {
-     "title": "Buyer beware? Nvidia's volatile swings expose risks of single-stock ETFs",
-     "source": "CNBC",
-     "url": "https://www.cnbc.com/2026/11/26/nvidias-volatile-swings-expose-risks-of-single-stock-etfs.html",
-     "published": "2026-11-26T16:00+00:00",
-     "topic": "AI and big tech"
     }
    ],
    "sources": [
@@ -55,7 +48,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-02T19:01:24+00:00"
+   "updated": "2026-12-03T19:01:23+00:00"
   },
   "drivers": {
    "topics": [
@@ -75,25 +68,25 @@
        "url": "https://www.cnbc.com/2026/11/25/nvidia-kevin-warsh-fed-market-signals.html",
        "published": "2026-11-27T13:29+00:00",
        "topic": "AI and big tech"
-      },
-      {
-       "title": "Semiconductor chips are the new oil. Here's why",
-       "source": "CNBC",
-       "url": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html",
-       "published": "2026-11-26T17:52+00:00",
-       "topic": "AI and big tech"
       }
      ]
     },
     {
-     "topic": "Interest rates and inflation",
+     "topic": "Gold and oil",
      "items": [
       {
-       "title": "Below-inflation public sector pay would be a 'disgrace', union says",
+       "title": "Gold jumps almost 3% as bitcoin slides on latest encryption panic",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html",
+       "published": "2026-12-03T18:15+00:00",
+       "topic": "Gold and oil"
+      },
+      {
+       "title": "The risks of selling your gold in 'Wild West' market",
        "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cw8083nzje0jo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-01T16:46+00:00",
-       "topic": "Interest rates and inflation"
+       "url": "https://www.bbc.co.uk/news/articles/ck792l83ee8eo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-03T06:24+00:00",
+       "topic": "Gold and oil"
       }
      ]
     },
@@ -115,7 +108,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-02T19:01:24+00:00"
+   "updated": "2026-12-03T19:01:23+00:00"
   },
   "coming_up": {
    "items": [
@@ -136,7 +129,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-02T19:01:24+00:00"
+   "updated": "2026-12-03T19:01:23+00:00"
   }
  },
  "forecasts": {
