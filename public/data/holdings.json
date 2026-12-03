@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T09:01:24+00:00",
+ "generated_at": "2026-12-03T09:01:32+00:00",
  "funds": {
   "vwrp": {
    "status": "ok",
@@ -387,7 +387,7 @@
      "pct": 9.44,
      "status": "ok",
      "ft_symbol": "GB00BN090521:GBP",
-     "holdings_as_of": "2026-09-30",
+     "holdings_as_of": "2026-10-31",
      "covered_pct": 35.37,
      "holdings": [
       {
@@ -648,47 +648,47 @@
      "status": "ok",
      "ft_symbol": "SAEM:LSE:USD",
      "holdings_as_of": "2026-11-25",
-     "covered_pct": 32.11,
+     "covered_pct": 32.9,
      "holdings": [
       {
        "name": "Taiwan Semiconductor Manufacturing Company Limited",
-       "pct": 14.2
+       "pct": 14.12
       },
       {
        "name": "Samsung Electronics Co Ltd",
-       "pct": 5.29
+       "pct": 5.62
       },
       {
        "name": "SK hynix Inc",
-       "pct": 3.77
+       "pct": 4.32
       },
       {
        "name": "Tencent Holdings Limited",
-       "pct": 2.35
+       "pct": 2.34
       },
       {
        "name": "Alibaba Group Holding Limited",
-       "pct": 1.54
+       "pct": 1.63
       },
       {
        "name": "MEDIATEK INC.",
-       "pct": 1.42
-      },
-      {
-       "name": "China Construction Bank Corp",
-       "pct": 0.97
+       "pct": 1.45
       },
       {
        "name": "HDFC Bank Limited",
-       "pct": 0.95
+       "pct": 0.91
+      },
+      {
+       "name": "China Construction Bank Corp",
+       "pct": 0.9
       },
       {
        "name": "ICICI Bank Limited",
-       "pct": 0.86
+       "pct": 0.82
       },
       {
-       "name": "Reliance Industries Ltd",
-       "pct": 0.76
+       "name": "Samsung Electronics Co Ltd Pfd Registered Shs Non-Voting",
+       "pct": 0.78
       }
      ]
     }
@@ -753,7 +753,7 @@
     },
     {
      "name": "TSMC",
-     "pct": 1.68166,
+     "pct": 1.67992,
      "lines": [
       "Taiwan Semiconductor Manufacturing Company Limited via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "Taiwan Semiconductor Manufacturing Company Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -801,7 +801,7 @@
     },
     {
      "name": "Samsung",
-     "pct": 0.80863,
+     "pct": 0.81579,
      "lines": [
       "Samsung Electronics Co Ltd via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "Samsung Electronics Co Ltd via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -816,7 +816,7 @@
     },
     {
      "name": "SK hynix",
-     "pct": 0.54531,
+     "pct": 0.55724,
      "lines": [
       "SK hynix Inc via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "SK hynix Inc via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -886,18 +886,18 @@
      ]
     },
     {
+     "name": "Alibaba Group Holding",
+     "pct": 0.22606,
+     "lines": [
+      "Alibaba Group Holding Limited via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
+      "Alibaba Group Holding Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
+     ]
+    },
+    {
      "name": "Unilever",
      "pct": 0.22488,
      "lines": [
       "Unilever PLC via iShares UK Equity ESG Index Fund (UK) X Acc"
-     ]
-    },
-    {
-     "name": "Alibaba Group Holding",
-     "pct": 0.22411,
-     "lines": [
-      "Alibaba Group Holding Limited via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
-      "Alibaba Group Holding Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
      ]
     },
     {
@@ -937,7 +937,7 @@
     },
     {
      "name": "Mediatek",
-     "pct": 0.18468,
+     "pct": 0.18533,
      "lines": [
       "MEDIATEK INC. via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "MEDIATEK INC. via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -1015,7 +1015,7 @@
     },
     {
      "name": "China Construction Bank",
-     "pct": 0.13055,
+     "pct": 0.12903,
      "lines": [
       "China Construction Bank Corp via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "China Construction Bank Corp via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -1135,36 +1135,36 @@
     },
     {
      "name": "Tencent Holdings",
-     "pct": 0.05099,
+     "pct": 0.05078,
      "lines": [
       "Tencent Holdings Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
      ]
     },
     {
      "name": "HDFC Bank",
-     "pct": 0.02061,
+     "pct": 0.01975,
      "lines": [
       "HDFC Bank Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
      ]
     },
     {
      "name": "ICICI Bank",
-     "pct": 0.01866,
+     "pct": 0.01779,
      "lines": [
       "ICICI Bank Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
      ]
     },
     {
-     "name": "Reliance Industries",
-     "pct": 0.01649,
+     "name": "Samsung Electronics Co Ltd Pfd Registered Shs Non-Voting",
+     "pct": 0.01693,
      "lines": [
-      "Reliance Industries Ltd via iShares MSCI EM IMI Scrn ETF USD Acc"
+      "Samsung Electronics Co Ltd Pfd Registered Shs Non-Voting via iShares MSCI EM IMI Scrn ETF USD Acc"
      ]
     }
    ],
    "holdings_scope": "top 10 of each inner fund",
-   "holdings_covered_pct": 35.1582,
-   "holdings_as_of": "2026-09-30",
+   "holdings_covered_pct": 35.1753,
+   "holdings_as_of": "2026-10-31",
    "holdings_as_of_latest": "2026-11-27",
    "blackrock": "BlackRock's website refused the download (HTTP 403)."
   }
