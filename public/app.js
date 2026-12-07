@@ -6,6 +6,7 @@
 const FEED_URL = "data/prices.json";
 const COMMENTARY_URL = "data/commentary.json";
 const HOLDINGS_URL = "data/holdings.json";
+const T212_URL = "data/t212.enc.json";        // Trading 212 sync, encrypted to the phone (portfolio.js)
 const AUTO_REFRESH_MS = 5 * 60 * 1000;
 /* ---------- UK trading calendar (same rules as feed/calendar_uk.py) ---------- */
 const EXTRA_HOLIDAYS = new Set([]);           // one-off bank holidays, "YYYY-MM-DD"
@@ -105,9 +106,10 @@ async function load(manual = false) {
   const btn = $("refresh");
   btn.disabled = true; btn.textContent = "Refreshing…";
   try {
-    const [feed, comm, hold, stat] = await Promise.all([getJSON(FEED_URL), getJSON(COMMENTARY_URL).catch(() => null),
-      getJSON(HOLDINGS_URL).catch(() => null), getJSON(STATUS_URL).catch(() => null)]);
+    const [feed, comm, hold, stat, sync] = await Promise.all([getJSON(FEED_URL), getJSON(COMMENTARY_URL).catch(() => null),
+      getJSON(HOLDINGS_URL).catch(() => null), getJSON(STATUS_URL).catch(() => null), getJSON(T212_URL).catch(() => null)]);
     if (stat) state.updates = stat.json;
+    if (sync) state.t212 = sync.json;
     state.data = feed.json;
     if (comm) state.commentary = comm.json;
     if (hold) state.holdings = hold.json;

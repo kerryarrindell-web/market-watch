@@ -8,10 +8,13 @@ name: Market watch
 #   holdings.json   - feed/holdings.py  - once a day, at the 09:00 London run
 # feed/schedule.py decides what is due from the London clock, so the same
 # timetable holds in GMT and BST, and late or duplicate triggers do no harm.
+#   t212.enc.json   - feed/t212.py      - with every price update, once its 3 secrets exist.
+#                     Trading 212 holdings, encrypted so only your phone can read them.
+#                     Never printed to this (public) log or committed in plain text.
 #   status.json     - feed/status.py    - after every update: what worked, what failed
 # If an update fails, the previous file is kept and published, the app shows a
 # warning, and this run is marked failed so GitHub emails the repo owner.
-# No personal holdings are used or stored here.
+# No personal holdings are used or stored here in readable form.
 # Settings -> Pages -> Source must be set to "GitHub Actions".
 on:
   schedule:
@@ -48,8 +51,12 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       ACCESS_ALLOWED_EMAILS: ${{ secrets.ACCESS_ALLOWED_EMAILS }}
+      # Trading 212 sync (read-only key). Skipped until all three exist.
+      T212_API_KEY: ${{ secrets.T212_API_KEY }}
+      T212_API_SECRET: ${{ secrets.T212_API_SECRET }}
+      T212_SYNC_PUBLIC_KEY: ${{ secrets.T212_SYNC_PUBLIC_KEY }}
     outputs:
-      failed: ${{ steps.prices.outcome == 'failure' || steps.briefing.outcome == 'failure' || steps.holdings.outcome == 'failure' || steps.cf_access.outcome == 'failure' || steps.cloudflare.outcome == 'failure' || steps.cf_verify.outcome == 'failure' }}
+      failed: ${{ steps.prices.outcome == 'failure' || steps.t212.outcome == 'failure' || steps.briefing.outcome == 'failure' || steps.holdings.outcome == 'failure' || steps.cf_access.outcome == 'failure' || steps.cloudflare.outcome == 'failure' || steps.cf_verify.outcome == 'failure' }}
       publish: ${{ github.event_name == 'push' || steps.decide.outputs.prices == 'true' }}
     steps:
       - uses: actions/checkout@v4
@@ -71,6 +78,11 @@ jobs:
         if: steps.decide.outputs.prices == 'true'
         continue-on-error: true      # the previous prices are kept and still published
         run: python feed/fetch.py
+      - name: Sync Trading 212 holdings (encrypted)
+        id: t212
+        if: steps.decide.outputs.prices == 'true' && env.T212_API_KEY != '' && env.T212_API_SECRET != '' && env.T212_SYNC_PUBLIC_KEY != ''
+        continue-on-error: true      # the previous synced file is kept
+        run: python feed/t212.py
       - name: Build the market briefing
         id: briefing
         if: steps.decide.outputs.briefing == 'true'
@@ -88,12 +100,14 @@ jobs:
           prices=${{ steps.prices.outcome }}
           briefing=${{ steps.briefing.outcome }}
           holdings=${{ steps.holdings.outcome }}
+          t212=${{ steps.t212.outcome }}
       - name: Commit updated data
         if: steps.decide.outputs.prices == 'true'
         run: |
           git config user.name "market-watch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data/prices.json public/data/holdings.json public/data/commentary.json public/data/status.json
+          if [ -f public/data/t212.enc.json ]; then git add public/data/t212.enc.json; fi
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "Update market data"
           git pull --rebase --quiet origin main

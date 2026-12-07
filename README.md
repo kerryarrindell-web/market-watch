@@ -56,7 +56,22 @@ Preview it locally with `python3 -m http.server -d public 8000`.
 - **Graph:** value against money put in over 1 or 3 months, plotted only on days all your funds have a real price. Before your last update it's worked back from your plans at each day's real price, and labelled as approximate.
 - **Value** is units × the feed's latest real price. You enter the units and the amount you put in.
 - **Your figures are kept off the site.** They're saved in the browser's localStorage on your phone and are never in this repo or sent anywhere. A setup code (the same data as base64 text) loads them in one paste, and **Update** edits them.
-- **Scheduled buys are estimated, as you asked.** Each buy due since the last update is split by target weight and added at the feed's real price for that day, or the latest real price if that day's isn't out yet. These buys are labelled "estimated" until you enter real units with **Update**, which replaces them.
+- **Trading 212 syncs itself** (see below). Monzo stays manual.
+- **Scheduled buys are estimated, as you asked**, for manual accounts only. Each buy due since the last update is split by target weight and added at the feed's real price for that day, or the latest real price if that day's isn't out yet. These buys are labelled "estimated" until you enter real units with **Update**, which replaces them.
+
+## Trading 212 sync (encrypted to your phone)
+
+`feed/t212.py` runs with every price update. It calls the official Trading 212 Public API (`GET /api/v0/equity/positions`, HTTP Basic with a **read-only** key and secret) and keeps, for VWRP (`VWRPl_EQ`) and SGLN (`SGLNl_EQ`) only, the `quantity` and `walletImpact.totalCost` (amount invested, in £). A value the API doesn't give is "no data", never estimated.
+
+- **Only your phone can read it.** The figures are encrypted to your phone's sync key (ECDH P-256, HKDF-SHA256, AES-256-GCM) and saved as `public/data/t212.enc.json`. That file is public, but it's unreadable without the private half of the key, which lives only in your phone's browser and in your setup code. The feed can't read the file back, and no figures are printed to the public workflow log.
+- **In My portfolio**, the Trading 212 card uses the synced units and amount put in, shows "Synced from Trading 212 at [time]", and adds no estimated buys. If the sync isn't set up or can't be read, the card falls back to your manual figures.
+- **If a sync fails**, the previous file is kept, the card warns "Latest sync failed", and GitHub emails the owner.
+
+**One-time setup:**
+1. In the app: **Update → Trading 212 sync → Set up sync**, then **Copy sync key**.
+2. In Trading 212: **Settings → API**, create a key with read access to your portfolio only (no order permissions). Copy the key and its secret.
+3. In GitHub (repo → Settings → Secrets and variables → Actions), add `T212_API_KEY`, `T212_API_SECRET` and `T212_SYNC_PUBLIC_KEY` (the sync key from step 1).
+4. Wait for the next price update, or run the workflow by hand. On another phone, load your setup code: it carries the sync key.
 
 ## How prices are chosen (`feed/closes.py`, `feed/calendar_uk.py`)
 
@@ -78,6 +93,7 @@ Nothing is estimated or filled in. A missing day is "no data".
 | `prices.json` | `feed/fetch.py` | Hourly 08:00–17:00 Mon–Fri, 19:00 Mon–Fri, 09:00 Sat |
 | `commentary.json` | `feed/briefing.py` | 19:00 Mon–Fri |
 | `holdings.json` | `feed/holdings.py` | 09:00 Mon–Sat |
+| `t212.enc.json` | `feed/t212.py` | With every price update, once its 3 secrets are set |
 | `status.json` | `feed/status.py` | After each update: when it was tried, whether it worked, and when it last succeeded |
 
 **Timing:**
@@ -124,7 +140,7 @@ Nothing is written or invented by the job.
 - The app shows each section's "Updated" time, and warns when an update failed or a whole weekday has passed without one.
 - The run is marked failed, so GitHub emails the owner.
 
-No personal holdings are used by any job.
+No job stores or logs personal holdings in readable form; the Trading 212 sync is encrypted to your phone.
 
 ## Where my money is (look-through)
 
