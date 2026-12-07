@@ -61,7 +61,7 @@ Preview it locally with `python3 -m http.server -d public 8000`.
 
 ## Trading 212 sync (encrypted to your phone)
 
-`feed/t212.py` runs with every price update. It calls the official Trading 212 Public API (`GET /api/v0/equity/positions`, HTTP Basic with a **read-only** key and secret) and keeps, for VWRP (`VWRPl_EQ`) and SGLN (`SGLNl_EQ`) only, the `quantity` and `walletImpact.totalCost` (amount invested, in £). A value the API doesn't give is "no data", never estimated.
+`feed/t212.py` runs on every workflow run, including manual runs and runs where no price update is due, and its new file is always committed and published. It calls the official Trading 212 Public API (`GET /api/v0/equity/positions`, HTTP Basic with a **read-only** key and secret) and keeps, for VWRP (`VWRPl_EQ`) and SGLN (`SGLNl_EQ`) only, the `quantity` and `walletImpact.totalCost` (amount invested, in £). A value the API doesn't give is "no data", never estimated.
 
 - **Only your phone can read it.** The figures are encrypted to your phone's sync key (ECDH P-256, HKDF-SHA256, AES-256-GCM) and saved as `public/data/t212.enc.json`. That file is public, but it's unreadable without the private half of the key, which lives only in your phone's browser and in your setup code. The feed can't read the file back, and no figures are printed to the public workflow log.
 - **In My portfolio**, the Trading 212 card uses the synced units and amount put in, shows "Synced from Trading 212 at [time]", and adds no estimated buys. If the sync isn't set up or can't be read, the card falls back to your manual figures.
@@ -93,7 +93,7 @@ Nothing is estimated or filled in. A missing day is "no data".
 | `prices.json` | `feed/fetch.py` | Hourly 08:00–17:00 Mon–Fri, 19:00 Mon–Fri, 09:00 Sat |
 | `commentary.json` | `feed/briefing.py` | 19:00 Mon–Fri |
 | `holdings.json` | `feed/holdings.py` | 09:00 Mon–Sat |
-| `t212.enc.json` | `feed/t212.py` | With every price update, once its 3 secrets are set |
+| `t212.enc.json` | `feed/t212.py` | Every run (timer, manual or push), once its 3 secrets are set, and always published, even when no price update is due |
 | `status.json` | `feed/status.py` | After each update: when it was tried, whether it worked, and when it last succeeded |
 
 **Timing:**
