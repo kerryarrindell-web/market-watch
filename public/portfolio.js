@@ -399,7 +399,10 @@ function accountDetail(a, v, p, today) {
       <td class="num">${gbp(r.value)}<br>${gbpSigned(r.gain)}<br><span class="m">${gbp(r.invested)} put in</span></td></tr>`;
   }).join("");
   const plans = a.plans.filter((pl) => !pl.until || pl.until >= today);
-  const nexts = plans.map((pl) => ({ pl, d: nextDate(pl, today) })).filter((x) => x.d).sort((x, y) => (x.d < y.d ? -1 : 1));
+  // Synced: that day's buy is already in the synced figures, so the next one is after the sync date.
+  const after = a.synced ? addDays(londonDateOf(a.synced), 1) : today;
+  const from = after > today ? after : today;
+  const nexts = plans.map((pl) => ({ pl, d: nextDate(pl, from) })).filter((x) => x.d).sort((x, y) => (x.d < y.d ? -1 : 1));
   const split = a.holdings.some((h) => h.target != null)
     ? " (" + a.holdings.map((h) => `£${num((nexts[0]?.pl.amount ?? 0) * h.target / 100, 2)} ${esc(state.data?.markets.find((m) => m.id === h.market)?.short || h.market)}`).join(", ") + ")" : "";
   return `<table class="fc">${rows}</table>

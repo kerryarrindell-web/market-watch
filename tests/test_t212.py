@@ -133,3 +133,62 @@ def test_wrong_shape_fails_run_and_keeps_previous_file(tmp_path):
     env = {"T212_API_KEY": "k", "T212_API_SECRET": "s", "T212_SYNC_PUBLIC_KEY": t212.b64u(raw)}
     assert t212.main(env, opener_returning([{"ticker": "VWRPl_EQ", "quantity": 1}]), out) == 1
     assert out.read_text() == "previous"
+
+
+def sync_env(raw, tmp_path, secret="s"):
+    return {"T212_API_KEY": "k", "T212_API_SECRET": secret, "T212_SYNC_PUBLIC_KEY": t212.b64u(raw),
+            "GITHUB_OUTPUT": str(tmp_path / "gh_output")}
+
+
+def outputs(tmp_path):
+    return (tmp_path / "gh_output").read_text().split()
+
+
+def test_unchanged_holdings_leave_the_file_alone(tmp_path):
+    priv, raw = phone_keys()
+    out = tmp_path / "t212.enc.json"
+    assert t212.main(sync_env(raw, tmp_path), opener_returning(POSITIONS), out) == 0
+    first = out.read_text()
+    assert t212.main(sync_env(raw, tmp_path), opener_returning(POSITIONS), out) == 0
+    assert out.read_text() == first                       # byte for byte: nothing to commit
+    assert outputs(tmp_path) == ["changed=true", "changed=false"]
+
+
+def test_changed_figures_or_new_phone_key_write_a_new_file(tmp_path):
+    priv, raw = phone_keys()
+    out = tmp_path / "t212.enc.json"
+    t212.main(sync_env(raw, tmp_path), opener_returning(POSITIONS), out)
+    first = out.read_text()
+    bought = json.loads(json.dumps(POSITIONS))
+    bought[0]["quantity"] += 0.13
+    bought[0]["walletImpact"]["totalCost"] += 18
+    t212.main(sync_env(raw, tmp_path), opener_returning(bought), out)
+    assert out.read_text() != first
+    assert decrypt(json.loads(out.read_text()), priv)["holdings"]["vwrp"]["invested"] == 658.55
+    second = out.read_text()
+    priv2, raw2 = phone_keys()                            # same figures, new phone key
+    t212.main(sync_env(raw2, tmp_path), opener_returning(bought), out)
+    assert out.read_text() != second
+    assert decrypt(json.loads(out.read_text()), priv2)["holdings"]["vwrp"]["units"] == 4.6423
+    assert outputs(tmp_path) == ["changed=true"] * 3
+
+
+def test_fingerprint_is_keyed_with_the_api_secret_and_holds_no_figures(tmp_path):
+    _, raw = phone_keys()
+    out = tmp_path / "t212.enc.json"
+    t212.main(sync_env(raw, tmp_path, secret="s1"), opener_returning(POSITIONS), out)
+    rec = json.loads(out.read_text())
+    holdings = t212.pick_holdings(POSITIONS)
+    assert rec["fp"] == t212.fingerprint(holdings, rec["key_id"], "s1")
+    assert rec["fp"] != t212.fingerprint(holdings, rec["key_id"], "s2")
+    unkeyed = __import__("hashlib").sha256(json.dumps({"key_id": rec["key_id"], "holdings": holdings},
+                                                      sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    assert rec["fp"] != unkeyed
+
+
+def test_file_from_before_fingerprints_is_rewritten_once(tmp_path):
+    _, raw = phone_keys()
+    out = tmp_path / "t212.enc.json"
+    out.write_text(json.dumps({"v": 1, "key_id": "x", "epk": "", "iv": "", "ct": ""}))
+    assert t212.main(sync_env(raw, tmp_path), opener_returning(POSITIONS), out) == 0
+    assert "fp" in json.loads(out.read_text()) and outputs(tmp_path) == ["changed=true"]

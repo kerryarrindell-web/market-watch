@@ -8,9 +8,10 @@ name: Market watch
 #   holdings.json   - feed/holdings.py  - once a day, at the 09:00 London run
 # feed/schedule.py decides what is due from the London clock, so the same
 # timetable holds in GMT and BST, and late or duplicate triggers do no harm.
-#   t212.enc.json   - feed/t212.py      - on EVERY run (timer, manual, push), once its 3 secrets
-#                     exist, and then always committed and published, even when no
-#                     price update is due.
+#   t212.enc.json   - feed/t212.py      - checked on EVERY run (timer, manual, push) once its 3
+#                     secrets exist. Rewritten, committed and published only when the
+#                     holdings change (HMAC fingerprint, keyed with T212_API_SECRET),
+#                     or the status is published when the sync fails.
 #                     Trading 212 holdings, encrypted so only your phone can read them.
 #                     Never printed to this (public) log or committed in plain text.
 #   status.json     - feed/status.py    - after every update: what worked, what failed
@@ -59,10 +60,10 @@ jobs:
       T212_SYNC_PUBLIC_KEY: ${{ secrets.T212_SYNC_PUBLIC_KEY }}
     outputs:
       failed: ${{ steps.prices.outcome == 'failure' || steps.t212.outcome == 'failure' || steps.briefing.outcome == 'failure' || steps.holdings.outcome == 'failure' || steps.cf_access.outcome == 'failure' || steps.cloudflare.outcome == 'failure' || steps.cf_verify.outcome == 'failure' }}
-      publish: ${{ github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.sync_cfg.outputs.on == 'true' }}
+      publish: ${{ github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outcome == 'failure' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Decide what is due (London time)
@@ -105,7 +106,7 @@ jobs:
         continue-on-error: true
         run: python feed/holdings.py
       - name: Record update status
-        if: steps.decide.outputs.prices == 'true' || steps.sync_cfg.outputs.on == 'true'
+        if: steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outcome == 'failure'
         run: >
           python feed/status.py
           prices=${{ steps.prices.outcome }}
@@ -113,7 +114,7 @@ jobs:
           holdings=${{ steps.holdings.outcome }}
           t212=${{ steps.t212.outcome }}
       - name: Commit updated data
-        if: steps.decide.outputs.prices == 'true' || steps.sync_cfg.outputs.on == 'true'
+        if: steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outcome == 'failure'
         run: |
           git config user.name "market-watch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -127,7 +128,7 @@ jobs:
       # then every address is checked as a signed-out visitor.
       - name: Cloudflare Access on every address (before publishing)
         id: cf_access
-        if: (github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.sync_cfg.outputs.on == 'true') && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        if: (github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outcome == 'failure') && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         continue-on-error: true
         run: python tools/cloudflare_access.py ensure
       - name: Publish the private copy to Cloudflare Pages
@@ -140,10 +141,10 @@ jobs:
         if: steps.cloudflare.outcome == 'success'
         continue-on-error: true
         run: python tools/cloudflare_access.py verify
-      - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.sync_cfg.outputs.on == 'true'
-        uses: actions/configure-pages@v5
-      - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.sync_cfg.outputs.on == 'true'
-        uses: actions/upload-pages-artifact@v3
+      - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outcome == 'failure'
+        uses: actions/configure-pages@v6
+      - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outcome == 'failure'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: public
 
@@ -156,7 +157,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   report:
     # Runs after publishing, so the previous data is live; failing here makes GitHub email the owner.

@@ -18,6 +18,12 @@ What it does:
      cannot read the file back, and nothing personal is written in plain text,
      printed to the (public) workflow log, or committed.
 
+Only when the holdings change: the file also carries `fp`, an HMAC-SHA256 of
+the plaintext figures (and the sync key's id) keyed with T212_API_SECRET. If a
+new sync gives the same fp, the file is left untouched, so nothing is
+committed or deployed. Without the secret, fp reveals nothing about the
+figures. The step output `changed=true|false` tells the workflow.
+
 On any failure the previous file is left as it was and the script exits 1, so
 the run is marked failed and GitHub emails the owner.
 """
@@ -26,6 +32,7 @@ from __future__ import annotations
 import base64
 import datetime as dt
 import hashlib
+import hmac
 import json
 import os
 import sys
@@ -142,6 +149,28 @@ def encrypt(payload: dict, public_raw: bytes) -> dict:
             "epk": b64u(epk), "iv": b64u(iv), "ct": b64u(ct)}
 
 
+def fingerprint(holdings: dict, kid: str, secret: str) -> str:
+    """HMAC of the figures that matter, so an unchanged sync can be skipped.
+    The key id is included: a new phone key must get a new file it can read."""
+    msg = json.dumps({"key_id": kid, "holdings": holdings}, sort_keys=True, separators=(",", ":"))
+    return hmac.new(secret.encode(), msg.encode(), hashlib.sha256).hexdigest()
+
+
+def previous_fp(out: Path) -> str | None:
+    try:
+        return json.loads(out.read_text()).get("fp")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def set_output(env, **values) -> None:
+    path = env.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a") as f:
+            for k, v in values.items():
+                f.write(f"{k}={v}\n")
+
+
 # ---------------------------------------------------------------- main
 
 def main(env=os.environ, opener=urllib.request.urlopen, out: Path = OUT) -> int:
@@ -155,13 +184,21 @@ def main(env=os.environ, opener=urllib.request.urlopen, out: Path = OUT) -> int:
         except ValueError:
             raise SyncError("T212_SYNC_PUBLIC_KEY isn't a valid sync key: copy it again from the app") from None
         positions = fetch_positions(key, secret, opener)
+        holdings = pick_holdings(positions)
+        fp = fingerprint(holdings, key_id(public_raw), secret)
+        if fp == previous_fp(out):
+            set_output(env, changed="false")
+            print("Trading 212 sync: holdings unchanged since the last sync. File left as it is.")
+            return 0
         payload = {"synced_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                    "source": "Trading 212 Public API, GET /api/v0/equity/positions",
-                   "holdings": pick_holdings(positions)}
+                   "holdings": holdings}
         record = encrypt(payload, public_raw)
+        record["fp"] = fp
     except SyncError as e:
         print(f"::error::Trading 212 sync failed: {e}. The previous synced file is kept.")
         return 1
+    set_output(env, changed="true")
     tmp = out.with_suffix(".tmp")
     tmp.write_text(json.dumps(record, indent=1))
     tmp.replace(out)
