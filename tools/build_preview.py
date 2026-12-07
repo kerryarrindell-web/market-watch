@@ -33,6 +33,7 @@ document.documentElement.dataset.theme = "dark";
 </script>
 """
 (out / "index.html").write_text(page)
-for f in ("prices.json", "commentary.json", "holdings.json"):
-    shutil.copy(PUBLIC / "data" / f, out / "data" / f)
+for f in ("prices.json", "commentary.json", "holdings.json", "status.json", "t212.enc.json"):
+    if (PUBLIC / "data" / f).exists():
+        shutil.copy(PUBLIC / "data" / f, out / "data" / f)
 print(out / "index.html")
