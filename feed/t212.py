@@ -93,16 +93,18 @@ def _num(v):
 
 def pick_holdings(positions: list) -> dict:
     """Quantity and amount invested for VWRP and SGLN. Missing values stay None."""
+    # Official schema: the ticker (and ISIN) sit in position["instrument"], not at the
+    # top level. A position without that object means the response isn't what we
+    # expect, so fail loudly rather than report VWRP or SGLN as not held.
+    for p in positions:
+        if not isinstance(p, dict) or not isinstance(p.get("instrument"), dict) or not p["instrument"].get("ticker"):
+            raise SyncError("A Trading 212 position has no instrument.ticker: the API's response shape has changed")
     out = {}
     for mid, ref in WANTED.items():
         hit = None
         for p in positions:
-            if not isinstance(p, dict):
-                continue
-            inst = p.get("instrument") if isinstance(p.get("instrument"), dict) else {}
-            ticker = p.get("ticker") or inst.get("ticker")
-            isin = p.get("isin") or inst.get("isin")
-            if ticker == ref["ticker"] or (isin and isin == ref["isin"]):
+            inst = p["instrument"]
+            if inst["ticker"] == ref["ticker"] or (inst.get("isin") and inst.get("isin") == ref["isin"]):
                 hit = p
                 break
         if hit is None:

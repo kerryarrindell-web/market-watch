@@ -17,9 +17,9 @@ POSITIONS = [
     {"instrument": {"ticker": "VWRPl_EQ", "isin": "IE00BK5BQT80", "currency": "GBP"},
      "quantity": 4.5123, "averagePricePaid": 140.1,
      "walletImpact": {"currency": "GBP", "totalCost": 640.55, "currentValue": 655.0}},
-    {"ticker": "SGLNl_EQ", "quantity": 1.25, "averagePricePaid": 6010.0,
+    {"instrument": {"ticker": "SGLNl_EQ"}, "quantity": 1.25, "averagePricePaid": 6010.0,
      "walletImpact": {"totalCost": 76.1}},
-    {"ticker": "AAPL_US_EQ", "quantity": 3, "walletImpact": {"totalCost": 500}},
+    {"instrument": {"ticker": "AAPL_US_EQ"}, "quantity": 3, "walletImpact": {"totalCost": 500}},
 ]
 
 
@@ -58,13 +58,13 @@ def test_picks_only_vwrp_and_sgln_with_quantity_and_total_cost():
 
 
 def test_missing_cost_is_no_data_and_missing_fund_is_not_held():
-    h = t212.pick_holdings([{"ticker": "VWRPl_EQ", "quantity": 2}])
+    h = t212.pick_holdings([{"instrument": {"ticker": "VWRPl_EQ"}, "quantity": 2}])
     assert h["vwrp"] == {"units": 2.0, "invested": None, "held": True}      # never estimated from avg price
     assert h["sgln"] == {"units": 0.0, "invested": 0.0, "held": False}
 
 
 def test_non_pound_cost_is_not_converted():
-    h = t212.pick_holdings([{"ticker": "SGLNl_EQ", "quantity": 1, "walletImpact": {"currency": "EUR", "totalCost": 9}}])
+    h = t212.pick_holdings([{"instrument": {"ticker": "SGLNl_EQ"}, "quantity": 1, "walletImpact": {"currency": "EUR", "totalCost": 9}}])
     assert h["sgln"]["invested"] is None
 
 
@@ -114,3 +114,22 @@ def test_bad_sync_key_fails_cleanly(tmp_path):
     env = {"T212_API_KEY": "k", "T212_API_SECRET": "s", "T212_SYNC_PUBLIC_KEY": "not-a-key"}
     assert t212.main(env, opener_returning(POSITIONS), out) == 1
     assert not out.exists()
+
+
+def test_ticker_is_read_from_instrument_not_top_level():
+    import pytest
+    # A top-level ticker is not the official schema: fail loudly, never "not held".
+    with pytest.raises(t212.SyncError):
+        t212.pick_holdings([{"ticker": "VWRPl_EQ", "quantity": 2, "walletImpact": {"totalCost": 9}}])
+    # A misleading top-level field is ignored; instrument.ticker decides.
+    h = t212.pick_holdings([{"ticker": "SGLNl_EQ", "instrument": {"ticker": "VWRPl_EQ"}, "quantity": 2}])
+    assert h["vwrp"]["held"] and not h["sgln"]["held"]
+
+
+def test_wrong_shape_fails_run_and_keeps_previous_file(tmp_path):
+    _, raw = phone_keys()
+    out = tmp_path / "t212.enc.json"
+    out.write_text("previous")
+    env = {"T212_API_KEY": "k", "T212_API_SECRET": "s", "T212_SYNC_PUBLIC_KEY": t212.b64u(raw)}
+    assert t212.main(env, opener_returning([{"ticker": "VWRPl_EQ", "quantity": 1}]), out) == 1
+    assert out.read_text() == "previous"
