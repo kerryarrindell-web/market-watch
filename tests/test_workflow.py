@@ -1,10 +1,12 @@
-"""The Trading 212 sync must run, commit and publish on every run, not only when
-the price timetable says an update is due (run #97: a manual run skipped it)."""
+"""The Trading 212 sync must be checked on every run, not only when the price
+timetable says an update is due (run #97: a manual run skipped it), and its
+result committed and published only when the holdings changed or it failed."""
 import re
 from pathlib import Path
 
 WF = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "market-watch.yml").read_text()
 SYNC_ON = "steps.sync_cfg.outputs.on == 'true'"
+SYNC_NEWS = "steps.t212.outputs.changed == 'true' || steps.t212.outcome == 'failure'"
 
 
 def step_if(marker: str) -> str:
@@ -21,12 +23,22 @@ def test_sync_step_depends_only_on_its_secrets():
     assert SYNC_ON in cond and "decide" not in cond
 
 
-def test_sync_result_is_installed_recorded_committed_and_published():
-    for marker in ("pip install", "Record update status", "Commit updated data",
+def test_sync_can_run_on_every_run():
+    assert SYNC_ON in step_if("pip install")
+
+
+def test_sync_is_committed_and_published_only_when_it_changed_or_failed():
+    for marker in ("Record update status", "Commit updated data",
                    "actions/configure-pages", "actions/upload-pages-artifact"):
-        assert SYNC_ON in step_if(marker), marker
+        cond = step_if(marker)
+        assert SYNC_NEWS in cond and SYNC_ON not in cond, marker
     publish = re.search(r"publish: \$\{\{(.+)\}\}", WF).group(1)
-    assert SYNC_ON in publish
+    assert SYNC_NEWS in publish and SYNC_ON not in publish
+
+
+def test_no_node20_actions():
+    for old in ("checkout@v4", "setup-python@v5", "configure-pages@v5", "upload-pages-artifact@v3", "deploy-pages@v4"):
+        assert old not in WF, old
 
 
 def test_failure_is_reported_even_without_a_deploy():
