@@ -115,7 +115,7 @@ async function load(manual = false) {
     if (hold) state.holdings = hold.json;
     state.status = feed.offline || navigator.onLine === false
       ? "Offline: showing the last saved prices."
-      : manual ? "Up to date." : "";
+      : manual ? "Feed refreshed." : "";
   } catch (e) {
     state.status = state.data ? "Couldn't reach the feed, so these are the last prices loaded." : "Couldn't reach the feed.";
   } finally {
@@ -283,7 +283,7 @@ function warningsFor(d) {
   for (const m of d.markets) {
     if (m.status !== "ok") { out.push(`${m.short}: no data.`); continue; }
     const want = outOfDate(m);
-    if (want) out.push(`${m.short}: price is out of date. Latest is ${shortDay(m.price_date)}; ${shortDay(want)}'s is missing.`);
+    if (want) out.push(m.kind === "fund" && m.price_date === prevTradingDay(want) ? `${m.short}: awaiting ${shortDay(want)}’s fund price. Latest available: ${shortDay(m.price_date)}.` : `${m.short}: price is out of date. Latest is ${shortDay(m.price_date)}; ${shortDay(want)}’s is missing.`);
   }
   for (const w of d.warnings) if (w.type === "weekly_fall" || w.type === "source_mismatch") out.push(w.text);
   return out;
@@ -328,7 +328,7 @@ function renderTiles(d) {
       <span class="p">${ok ? money(m.price, m.kind) : '<span class="nd">no data</span>'}</span>
       ${ok ? tag(mv) : ""}${ok && m.move && m.move.to_date !== today ? `<span class="sub">change on ${esc(shortDay(m.move.to_date))}</span>` : ""}
       <span class="sub">${esc(when)}</span>
-      ${want ? `<span class="old">⚠ Out of date: ${esc(shortDay(want))}'s price is missing</span>` : ""}${fall ? '<span class="old">⚠ Down 5%+ this week</span>' : ""}
+      ${want ? `<span class="old">⚠ ${m.kind === "fund" && m.price_date === prevTradingDay(want) ? `Awaiting ${esc(shortDay(want))}’s fund price` : `Out of date: ${esc(shortDay(want))}’s price is missing`}</span>` : ""}${fall ? '<span class="old">⚠ Down 5%+ this week</span>' : ""}
       ${ok ? sparkSVG(tileSeries(m, "1M")) : ""}</button>`;
     tile.innerHTML = head + `<div class="more" id="more-${esc(m.id)}" ${state.open === m.id ? "" : "hidden"}></div>`;
     tile.querySelector(".tile-head").addEventListener("click", () => {
