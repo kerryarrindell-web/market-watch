@@ -1,53 +1,53 @@
 {
  "schema": 2,
- "updated": "2026-12-07T19:01:17+00:00",
- "last_attempt": "2026-12-07T19:01:17+00:00",
+ "updated": "2026-12-08T19:01:27+00:00",
+ "last_attempt": "2026-12-08T19:01:27+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
     {
-     "title": "Nvidia shares fall further as Huang's affair delays financial filing",
+     "title": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
      "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-07T17:49+00:00",
+     "url": "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-08T18:58+00:00",
      "topic": "AI and big tech"
     },
     {
-     "title": "New 23-hour-a-day Wall Street trading kicks off",
+     "title": "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
+     "published": "2026-12-08T16:48+00:00",
+     "topic": "Stock markets"
+    },
+    {
+     "title": "Tories pledge to scrap stamp duty on shares for most companies",
      "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/cm7025epy6n3o?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-07T11:56+00:00",
+     "url": "https://www.bbc.co.uk/news/articles/cqj6lpk814xdo?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-08T12:40+00:00",
      "topic": "Stock markets"
     },
     {
-     "title": "Going out? In this economy? Gen Z opt for cheaper dates in time of high inflation",
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/business/2026/dec/07/gen-z-dating-economy-inflation",
-     "published": "2026-12-07T11:00+00:00",
-     "topic": "Interest rates and inflation"
-    },
-    {
-     "title": "Wall Street’s opening bell sounds a different tune as 23 hours-a-day trading begins",
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/business/2026/dec/06/wall-street-23-hour-trading-begins",
-     "published": "2026-12-06T14:39+00:00",
-     "topic": "Stock markets"
-    },
-    {
-     "title": "‘It’s just an empty tax’: small retailers reel from Trump tariffs as holiday season heats up",
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/us-news/2026/dec/05/us-small-retailers-tariffs",
-     "published": "2026-12-05T12:00+00:00",
+     "title": "India to release bulk whisky held in trade tariff row",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6rrgp5nd1xpo?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-08T11:13+00:00",
      "topic": "Trade and tariffs"
     },
     {
-     "title": "Keep AI under human control or risk extinction, Anthropic investor warns",
+     "title": "Nvidia shares fall further as Huang's affair delays financial filing",
      "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-05T10:59+00:00",
+     "url": "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-07T21:16+00:00",
      "topic": "AI and big tech"
+    },
+    {
+     "title": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html",
+     "published": "2026-12-07T20:42+00:00",
+     "topic": "Interest rates and inflation"
     }
    ],
    "sources": [
@@ -55,7 +55,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-07T19:01:17+00:00"
+   "updated": "2026-12-08T19:01:27+00:00"
   },
   "drivers": {
    "topics": [
@@ -63,24 +63,24 @@
      "topic": "AI and big tech",
      "items": [
       {
+       "title": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-08T18:58+00:00",
+       "topic": "AI and big tech"
+      },
+      {
        "title": "Nvidia shares fall further as Huang's affair delays financial filing",
        "source": "BBC News",
        "url": "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-07T17:49+00:00",
+       "published": "2026-12-07T21:16+00:00",
        "topic": "AI and big tech"
       },
       {
-       "title": "Keep AI under human control or risk extinction, Anthropic investor warns",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-05T10:59+00:00",
-       "topic": "AI and big tech"
-      },
-      {
-       "title": "Nvidia shares tumble and US markets slide on ongoing AI concerns",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cqgm340l8x41o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-04T21:14+00:00",
+       "title": "World’s economy faces threat of AI-driven market crash and fallout from Middle East war, OECD warns",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/business/2026/dec/04/world-economy-ai-stock-market-middle-east-oecd",
+       "published": "2026-12-04T10:00+00:00",
        "topic": "AI and big tech"
       }
      ]
@@ -89,24 +89,17 @@
      "topic": "Interest rates and inflation",
      "items": [
       {
+       "title": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html",
+       "published": "2026-12-07T20:42+00:00",
+       "topic": "Interest rates and inflation"
+      },
+      {
        "title": "Going out? In this economy? Gen Z opt for cheaper dates in time of high inflation",
        "source": "The Guardian",
        "url": "https://www.theguardian.com/business/2026/dec/07/gen-z-dating-economy-inflation",
        "published": "2026-12-07T11:00+00:00",
-       "topic": "Interest rates and inflation"
-      },
-      {
-       "title": "Surprise 6,000 fall in US jobs in November ahead of Fed rate decision",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/c5y4jgzp8n3mo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-04T14:59+00:00",
-       "topic": "Interest rates and inflation"
-      },
-      {
-       "title": "OECD upgrades UK growth outlook but  says inflation risks remain",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/ckj05n9p4v3mo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-04T12:17+00:00",
        "topic": "Interest rates and inflation"
       }
      ]
@@ -127,6 +120,13 @@
      "topic": "Trade and tariffs",
      "items": [
       {
+       "title": "India to release bulk whisky held in trade tariff row",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/c6rrgp5nd1xpo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-08T11:13+00:00",
+       "topic": "Trade and tariffs"
+      },
+      {
        "title": "‘It’s just an empty tax’: small retailers reel from Trump tariffs as holiday season heats up",
        "source": "The Guardian",
        "url": "https://www.theguardian.com/us-news/2026/dec/05/us-small-retailers-tariffs",
@@ -139,24 +139,24 @@
      "topic": "Stock markets",
      "items": [
       {
+       "title": "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
+       "published": "2026-12-08T16:48+00:00",
+       "topic": "Stock markets"
+      },
+      {
+       "title": "Tories pledge to scrap stamp duty on shares for most companies",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cqj6lpk814xdo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-08T12:40+00:00",
+       "topic": "Stock markets"
+      },
+      {
        "title": "New 23-hour-a-day Wall Street trading kicks off",
        "source": "BBC News",
        "url": "https://www.bbc.co.uk/news/articles/cm7025epy6n3o?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-07T11:56+00:00",
-       "topic": "Stock markets"
-      },
-      {
-       "title": "Wall Street’s opening bell sounds a different tune as 23 hours-a-day trading begins",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/business/2026/dec/06/wall-street-23-hour-trading-begins",
-       "published": "2026-12-06T14:39+00:00",
-       "topic": "Stock markets"
-      },
-      {
-       "title": "Wall Street to launch all-night share trading",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/c94gnlype6g8o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-04T13:26+00:00",
        "topic": "Stock markets"
       }
      ]
@@ -167,7 +167,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-07T19:01:17+00:00"
+   "updated": "2026-12-08T19:01:27+00:00"
   },
   "coming_up": {
    "items": [
@@ -188,7 +188,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-07T19:01:17+00:00"
+   "updated": "2026-12-08T19:01:27+00:00"
   }
  },
  "forecasts": {
