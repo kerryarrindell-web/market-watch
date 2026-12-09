@@ -1,39 +1,20 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T09:01:30+00:00",
+ "generated_at": "2026-12-09T09:01:25+00:00",
  "funds": {
   "vwrp": {
    "status": "ok",
    "provider": "Vanguard",
    "source_url": "https://www.vanguard.co.uk/professional/product/etf/equity/9679/ftse-all-world-ucits-etf-usd-accumulating",
    "regions": {
-    "us": 62.83,
-    "japan": 5.94,
-    "other": 22.53,
-    "uk": 3.25,
-    "not_itemised": 5.45
+    "other": 14.15,
+    "not_itemised": 85.85
    },
    "regions_as_of": "2026-10-31",
    "countries": [
     {
-     "country": "United States of America",
-     "pct": 62.83
-    },
-    {
-     "country": "Japan",
-     "pct": 5.94
-    },
-    {
      "country": "Taiwan",
      "pct": 3.31
-    },
-    {
-     "country": "United Kingdom",
-     "pct": 3.25
-    },
-    {
-     "country": "Canada",
-     "pct": 3.09
     },
     {
      "country": "China",
@@ -48,10 +29,6 @@
      "pct": 2.08
     },
     {
-     "country": "France",
-     "pct": 1.91
-    },
-    {
      "country": "Germany",
      "pct": 1.83
     },
@@ -60,20 +37,8 @@
      "pct": 1.61
     },
     {
-     "country": "India",
-     "pct": 1.55
-    },
-    {
-     "country": "Netherlands",
-     "pct": 1.1
-    },
-    {
      "country": "Spain",
      "pct": 0.8
-    },
-    {
-     "country": "Italy",
-     "pct": 0.73
     }
    ],
    "holdings": [
