@@ -1,12 +1,26 @@
 {
  "schema": 2,
- "updated": "2026-12-08T19:01:27+00:00",
- "last_attempt": "2026-12-08T19:01:27+00:00",
+ "updated": "2026-12-09T19:01:18+00:00",
+ "last_attempt": "2026-12-09T19:01:18+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
+    {
+     "title": "Fed expected to raise rates as Trump demands a cut - here's what it means",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cr15jxzv4w24o?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-09T16:08+00:00",
+     "topic": "Interest rates and inflation"
+    },
+    {
+     "title": "Trump aide Natalie Harp ‘emailed Fed officials urging them to cut interest rates’",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/business/2026/dec/09/trump-aide-emailed-fed-officials-interest-rates-natalie-harp",
+     "published": "2026-12-09T11:06+00:00",
+     "topic": "Interest rates and inflation"
+    },
     {
      "title": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
      "source": "BBC News",
@@ -34,20 +48,6 @@
      "url": "https://www.bbc.co.uk/news/articles/c6rrgp5nd1xpo?at_medium=RSS&at_campaign=rss",
      "published": "2026-12-08T11:13+00:00",
      "topic": "Trade and tariffs"
-    },
-    {
-     "title": "Nvidia shares fall further as Huang's affair delays financial filing",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-07T21:16+00:00",
-     "topic": "AI and big tech"
-    },
-    {
-     "title": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
-     "source": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html",
-     "published": "2026-12-07T20:42+00:00",
-     "topic": "Interest rates and inflation"
     }
    ],
    "sources": [
@@ -55,7 +55,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-08T19:01:27+00:00"
+   "updated": "2026-12-09T19:01:18+00:00"
   },
   "drivers": {
    "topics": [
@@ -89,17 +89,24 @@
      "topic": "Interest rates and inflation",
      "items": [
       {
+       "title": "Fed expected to raise rates as Trump demands a cut - here's what it means",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cr15jxzv4w24o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-09T16:08+00:00",
+       "topic": "Interest rates and inflation"
+      },
+      {
+       "title": "Trump aide Natalie Harp ‘emailed Fed officials urging them to cut interest rates’",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/business/2026/dec/09/trump-aide-emailed-fed-officials-interest-rates-natalie-harp",
+       "published": "2026-12-09T11:06+00:00",
+       "topic": "Interest rates and inflation"
+      },
+      {
        "title": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
        "source": "CNBC",
        "url": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html",
        "published": "2026-12-07T20:42+00:00",
-       "topic": "Interest rates and inflation"
-      },
-      {
-       "title": "Going out? In this economy? Gen Z opt for cheaper dates in time of high inflation",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/business/2026/dec/07/gen-z-dating-economy-inflation",
-       "published": "2026-12-07T11:00+00:00",
        "topic": "Interest rates and inflation"
       }
      ]
@@ -153,10 +160,10 @@
        "topic": "Stock markets"
       },
       {
-       "title": "New 23-hour-a-day Wall Street trading kicks off",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cm7025epy6n3o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-07T11:56+00:00",
+       "title": "Wall Street’s opening bell sounds a different tune as 23 hours-a-day trading begins",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/business/2026/dec/06/wall-street-23-hour-trading-begins",
+       "published": "2026-12-06T14:39+00:00",
        "topic": "Stock markets"
       }
      ]
@@ -167,7 +174,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-08T19:01:27+00:00"
+   "updated": "2026-12-09T19:01:18+00:00"
   },
   "coming_up": {
    "items": [
@@ -188,7 +195,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-08T19:01:27+00:00"
+   "updated": "2026-12-09T19:01:18+00:00"
   }
  },
  "forecasts": {
