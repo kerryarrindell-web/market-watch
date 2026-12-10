@@ -1,53 +1,53 @@
 {
  "schema": 2,
- "updated": "2026-12-09T19:01:18+00:00",
- "last_attempt": "2026-12-09T19:01:18+00:00",
+ "updated": "2026-12-10T19:01:28+00:00",
+ "last_attempt": "2026-12-10T19:01:28+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
     {
-     "title": "Fed expected to raise rates as Trump demands a cut - here's what it means",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/cr15jxzv4w24o?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-09T16:08+00:00",
-     "topic": "Interest rates and inflation"
-    },
-    {
-     "title": "Trump aide Natalie Harp ‘emailed Fed officials urging them to cut interest rates’",
+     "title": "US stocks tumble amid fears over AI overspending and higher interest rates",
      "source": "The Guardian",
-     "url": "https://www.theguardian.com/business/2026/dec/09/trump-aide-emailed-fed-officials-interest-rates-natalie-harp",
-     "published": "2026-12-09T11:06+00:00",
-     "topic": "Interest rates and inflation"
-    },
-    {
-     "title": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-08T18:58+00:00",
+     "url": "https://www.theguardian.com/business/2026/dec/10/us-inflation-remains-stubbornly-high-as-consumer-prices-rise",
+     "published": "2026-12-10T17:20+00:00",
      "topic": "AI and big tech"
     },
     {
-     "title": "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
-     "source": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
-     "published": "2026-12-08T16:48+00:00",
-     "topic": "Stock markets"
+     "title": "US inflation steady at 3.7% - here's what is happening with prices",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cwy8lx3pg4k2o?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-10T14:37+00:00",
+     "topic": "Interest rates and inflation"
     },
     {
-     "title": "Tories pledge to scrap stamp duty on shares for most companies",
+     "title": "More teetotallers, more trade wars - the woes facing California's wine industry",
      "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/cqj6lpk814xdo?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-08T12:40+00:00",
-     "topic": "Stock markets"
-    },
-    {
-     "title": "India to release bulk whisky held in trade tariff row",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/c6rrgp5nd1xpo?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-08T11:13+00:00",
+     "url": "https://www.bbc.co.uk/news/articles/crx20e1vw5gno?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-10T00:00+00:00",
      "topic": "Trade and tariffs"
+    },
+    {
+     "title": "Fed votes to raise interest rates for second time this year in bid to curb inflation",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/business/2026/dec/09/fed-interest-rates-inflation",
+     "published": "2026-12-09T22:49+00:00",
+     "topic": "Interest rates and inflation"
+    },
+    {
+     "title": "DoubleLine’s Gundlach warns of ‘classic signs of credit deterioration’ as Fed points to more rate hikes ahead",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/09/gundlach-credit-deterioration-fed-rate-hike.html",
+     "published": "2026-12-09T22:31+00:00",
+     "topic": "Interest rates and inflation"
+    },
+    {
+     "title": "Here are the five key takeaways from the Fed rate decision and Warsh's press conference",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-warshs-press-conference-takeaways.html",
+     "published": "2026-12-09T22:10+00:00",
+     "topic": "Interest rates and inflation"
     }
    ],
    "sources": [
@@ -55,7 +55,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-09T19:01:18+00:00"
+   "updated": "2026-12-10T19:01:28+00:00"
   },
   "drivers": {
    "topics": [
@@ -63,24 +63,24 @@
      "topic": "AI and big tech",
      "items": [
       {
+       "title": "US stocks tumble amid fears over AI overspending and higher interest rates",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/business/2026/dec/10/us-inflation-remains-stubbornly-high-as-consumer-prices-rise",
+       "published": "2026-12-10T17:20+00:00",
+       "topic": "AI and big tech"
+      },
+      {
+       "title": "Megaspeed denies links to man accused of diverting Nvidia chips to China",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/c6jd7pvllve8o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-09T17:45+00:00",
+       "topic": "AI and big tech"
+      },
+      {
        "title": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
        "source": "BBC News",
        "url": "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-08T18:58+00:00",
-       "topic": "AI and big tech"
-      },
-      {
-       "title": "Nvidia shares fall further as Huang's affair delays financial filing",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-07T21:16+00:00",
-       "topic": "AI and big tech"
-      },
-      {
-       "title": "World’s economy faces threat of AI-driven market crash and fallout from Middle East war, OECD warns",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/business/2026/dec/04/world-economy-ai-stock-market-middle-east-oecd",
-       "published": "2026-12-04T10:00+00:00",
        "topic": "AI and big tech"
       }
      ]
@@ -89,24 +89,24 @@
      "topic": "Interest rates and inflation",
      "items": [
       {
-       "title": "Fed expected to raise rates as Trump demands a cut - here's what it means",
+       "title": "US inflation steady at 3.7% - here's what is happening with prices",
        "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cr15jxzv4w24o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-09T16:08+00:00",
+       "url": "https://www.bbc.co.uk/news/articles/cwy8lx3pg4k2o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-10T14:37+00:00",
        "topic": "Interest rates and inflation"
       },
       {
-       "title": "Trump aide Natalie Harp ‘emailed Fed officials urging them to cut interest rates’",
+       "title": "Fed votes to raise interest rates for second time this year in bid to curb inflation",
        "source": "The Guardian",
-       "url": "https://www.theguardian.com/business/2026/dec/09/trump-aide-emailed-fed-officials-interest-rates-natalie-harp",
-       "published": "2026-12-09T11:06+00:00",
+       "url": "https://www.theguardian.com/business/2026/dec/09/fed-interest-rates-inflation",
+       "published": "2026-12-09T22:49+00:00",
        "topic": "Interest rates and inflation"
       },
       {
-       "title": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
+       "title": "DoubleLine’s Gundlach warns of ‘classic signs of credit deterioration’ as Fed points to more rate hikes ahead",
        "source": "CNBC",
-       "url": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html",
-       "published": "2026-12-07T20:42+00:00",
+       "url": "https://www.cnbc.com/2026/12/09/gundlach-credit-deterioration-fed-rate-hike.html",
+       "published": "2026-12-09T22:31+00:00",
        "topic": "Interest rates and inflation"
       }
      ]
@@ -127,10 +127,10 @@
      "topic": "Trade and tariffs",
      "items": [
       {
-       "title": "India to release bulk whisky held in trade tariff row",
+       "title": "More teetotallers, more trade wars - the woes facing California's wine industry",
        "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/c6rrgp5nd1xpo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-08T11:13+00:00",
+       "url": "https://www.bbc.co.uk/news/articles/crx20e1vw5gno?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-10T00:00+00:00",
        "topic": "Trade and tariffs"
       },
       {
@@ -151,20 +151,6 @@
        "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
        "published": "2026-12-08T16:48+00:00",
        "topic": "Stock markets"
-      },
-      {
-       "title": "Tories pledge to scrap stamp duty on shares for most companies",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cqj6lpk814xdo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-08T12:40+00:00",
-       "topic": "Stock markets"
-      },
-      {
-       "title": "Wall Street’s opening bell sounds a different tune as 23 hours-a-day trading begins",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/business/2026/dec/06/wall-street-23-hour-trading-begins",
-       "published": "2026-12-06T14:39+00:00",
-       "topic": "Stock markets"
       }
      ]
     }
@@ -174,16 +160,10 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-09T19:01:18+00:00"
+   "updated": "2026-12-10T19:01:28+00:00"
   },
   "coming_up": {
    "items": [
-    {
-     "date": "2026-12-09",
-     "text": "US Federal Reserve interest-rate decision",
-     "source": "Federal Reserve",
-     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-    },
     {
      "date": "2026-12-17",
      "text": "Bank of England interest-rate decision",
@@ -195,7 +175,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-09T19:01:18+00:00"
+   "updated": "2026-12-10T19:01:28+00:00"
   }
  },
  "forecasts": {
