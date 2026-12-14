@@ -1,53 +1,53 @@
 {
  "schema": 2,
- "updated": "2026-12-11T19:01:26+00:00",
- "last_attempt": "2026-12-11T19:01:26+00:00",
+ "updated": "2026-12-14T19:01:30+00:00",
+ "last_attempt": "2026-12-14T19:01:30+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
     {
-     "title": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+     "title": "White House holds hearing on Lisa Cook in latest effort to oust Fed governor",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/business/2026/dec/14/white-house-hearing-lisa-cook-firing",
+     "published": "2026-12-14T17:21+00:00",
+     "topic": "Interest rates and inflation"
+    },
+    {
+     "title": "Trade wars, real wars and the economics of the G20",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/videos/c6regrpnyv11o?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-14T15:44+00:00",
+     "topic": "Trade and tariffs"
+    },
+    {
+     "title": "AI infrastructure spending could hit a ceiling next year, JPMorgan Chase M&A chief says",
      "source": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
-     "published": "2026-12-11T16:23+00:00",
-     "topic": "Interest rates and inflation"
-    },
-    {
-     "title": "Oil price falls to lowest since August on US-Iran war peace hopes",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-11T13:53+00:00",
-     "topic": "Gold and oil"
-    },
-    {
-     "title": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-11T11:15+00:00",
+     "url": "https://www.cnbc.com/2026/12/14/ai-infrastructure-ceiling-jpmorgan-ma-chief.html",
+     "published": "2026-12-14T14:35+00:00",
      "topic": "AI and big tech"
     },
     {
-     "title": "Oil prices drop to lowest level since August amid hopes of de-escalation in Iran war",
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/business/2026/dec/11/oil-prices-drop-iran-war-stock-markets-us-interest-rates",
-     "published": "2026-12-11T10:10+00:00",
-     "topic": "Gold and oil"
-    },
-    {
-     "title": "US stocks tumble amid fears over AI overspending and higher interest rates",
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/business/2026/dec/10/us-inflation-remains-stubbornly-high-as-consumer-prices-rise",
-     "published": "2026-12-10T22:02+00:00",
-     "topic": "AI and big tech"
-    },
-    {
-     "title": "US inflation steady at 3.7% - here's what is happening with prices",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/cwy8lx3pg4k2o?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-10T14:37+00:00",
+     "title": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
+     "published": "2026-12-14T14:31+00:00",
      "topic": "Interest rates and inflation"
+    },
+    {
+     "title": "'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/12/bull-market-warning-janus-henderson-reacts-to-fed-hikes-growth-scare.html",
+     "published": "2026-12-12T18:00+00:00",
+     "topic": "Stock markets"
+    },
+    {
+     "title": "What’s ruining grandma’s recipes? It’s probably Wall Street",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/us-news/2026/dec/12/wall-street-ruining-grandmas-recipes",
+     "published": "2026-12-12T12:00+00:00",
+     "topic": "Stock markets"
     }
    ],
    "sources": [
@@ -55,13 +55,20 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-11T19:01:26+00:00"
+   "updated": "2026-12-14T19:01:30+00:00"
   },
   "drivers": {
    "topics": [
     {
      "topic": "AI and big tech",
      "items": [
+      {
+       "title": "AI infrastructure spending could hit a ceiling next year, JPMorgan Chase M&A chief says",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/12/14/ai-infrastructure-ceiling-jpmorgan-ma-chief.html",
+       "published": "2026-12-14T14:35+00:00",
+       "topic": "AI and big tech"
+      },
       {
        "title": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
        "source": "BBC News",
@@ -75,13 +82,6 @@
        "url": "https://www.theguardian.com/business/2026/dec/10/us-inflation-remains-stubbornly-high-as-consumer-prices-rise",
        "published": "2026-12-10T22:02+00:00",
        "topic": "AI and big tech"
-      },
-      {
-       "title": "Megaspeed denies links to man accused of diverting Nvidia chips to China",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/c6jd7pvllve8o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-09T17:45+00:00",
-       "topic": "AI and big tech"
       }
      ]
     },
@@ -89,24 +89,24 @@
      "topic": "Interest rates and inflation",
      "items": [
       {
-       "title": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+       "title": "White House holds hearing on Lisa Cook in latest effort to oust Fed governor",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/business/2026/dec/14/white-house-hearing-lisa-cook-firing",
+       "published": "2026-12-14T17:21+00:00",
+       "topic": "Interest rates and inflation"
+      },
+      {
+       "title": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
+       "published": "2026-12-14T14:31+00:00",
+       "topic": "Interest rates and inflation"
+      },
+      {
+       "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
        "source": "CNBC",
        "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
-       "published": "2026-12-11T16:23+00:00",
-       "topic": "Interest rates and inflation"
-      },
-      {
-       "title": "US inflation steady at 3.7% - here's what is happening with prices",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cwy8lx3pg4k2o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-10T14:37+00:00",
-       "topic": "Interest rates and inflation"
-      },
-      {
-       "title": "Fed votes to raise interest rates for second time this year in bid to curb inflation",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/business/2026/dec/09/fed-interest-rates-inflation",
-       "published": "2026-12-09T22:49+00:00",
+       "published": "2026-12-11T19:52+00:00",
        "topic": "Interest rates and inflation"
       }
      ]
@@ -134,17 +134,17 @@
      "topic": "Trade and tariffs",
      "items": [
       {
+       "title": "Trade wars, real wars and the economics of the G20",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/videos/c6regrpnyv11o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-14T15:44+00:00",
+       "topic": "Trade and tariffs"
+      },
+      {
        "title": "More teetotallers, more trade wars - the woes facing California's wine industry",
        "source": "BBC News",
        "url": "https://www.bbc.co.uk/news/articles/crx20e1vw5gno?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-10T00:00+00:00",
-       "topic": "Trade and tariffs"
-      },
-      {
-       "title": "‘It’s just an empty tax’: small retailers reel from Trump tariffs as holiday season heats up",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/us-news/2026/dec/05/us-small-retailers-tariffs",
-       "published": "2026-12-05T12:00+00:00",
        "topic": "Trade and tariffs"
       }
      ]
@@ -152,6 +152,20 @@
     {
      "topic": "Stock markets",
      "items": [
+      {
+       "title": "'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/12/12/bull-market-warning-janus-henderson-reacts-to-fed-hikes-growth-scare.html",
+       "published": "2026-12-12T18:00+00:00",
+       "topic": "Stock markets"
+      },
+      {
+       "title": "What’s ruining grandma’s recipes? It’s probably Wall Street",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/us-news/2026/dec/12/wall-street-ruining-grandmas-recipes",
+       "published": "2026-12-12T12:00+00:00",
+       "topic": "Stock markets"
+      },
       {
        "title": "Kalshi and Wall Street are building sports indexes, claiming that hedging helps manage risk",
        "source": "CNBC",
@@ -167,7 +181,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-11T19:01:26+00:00"
+   "updated": "2026-12-14T19:01:30+00:00"
   },
   "coming_up": {
    "items": [
@@ -176,13 +190,25 @@
      "text": "Bank of England interest-rate decision",
      "source": "Bank of England",
      "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+    },
+    {
+     "date": "2027-01-26",
+     "text": "US Federal Reserve interest-rate decision",
+     "source": "Federal Reserve",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    {
+     "date": "2027-01-27",
+     "text": "US Federal Reserve interest-rate decision",
+     "source": "Federal Reserve",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     }
    ],
    "sources": [
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-11T19:01:26+00:00"
+   "updated": "2026-12-14T19:01:30+00:00"
   }
  },
  "forecasts": {
