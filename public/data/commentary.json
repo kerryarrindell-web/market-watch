@@ -1,18 +1,39 @@
 {
  "schema": 2,
- "updated": "2026-12-15T19:01:24+00:00",
- "last_attempt": "2026-12-15T19:01:24+00:00",
+ "updated": "2026-12-16T19:01:34+00:00",
+ "last_attempt": "2026-12-16T19:01:34+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
     {
+     "title": "Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/16/bank-stocks-fall-for-12-days-as-yield-and-cyber-risks-mount.html",
+     "published": "2026-12-16T18:09+00:00",
+     "topic": "Stock markets"
+    },
+    {
+     "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-16T09:11+00:00",
+     "topic": "Interest rates and inflation"
+    },
+    {
      "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
      "source": "CNBC",
      "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
-     "published": "2026-12-15T18:22+00:00",
+     "published": "2026-12-15T20:34+00:00",
      "topic": "Interest rates and inflation"
+    },
+    {
+     "title": "Prediction markets see a lower likelihood of the S&P 500 ending the year in positive territory",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/15/prediction-markets-sp-500-year-end-performance.html",
+     "published": "2026-12-15T19:25+00:00",
+     "topic": "Stock markets"
     },
     {
      "title": "US signs trade deals with Vietnam and India at G20",
@@ -27,27 +48,6 @@
      "url": "https://www.bbc.co.uk/news/articles/cr8682j969d2o?at_medium=RSS&at_campaign=rss",
      "published": "2026-12-15T00:03+00:00",
      "topic": "AI and big tech"
-    },
-    {
-     "title": "White House holds hearing on Lisa Cook in latest effort to oust Fed governor",
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/business/2026/dec/14/white-house-hearing-lisa-cook-firing",
-     "published": "2026-12-14T17:21+00:00",
-     "topic": "Interest rates and inflation"
-    },
-    {
-     "title": "Trade wars, real wars and the economics of the G20",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/videos/c6regrpnyv11o?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-14T15:44+00:00",
-     "topic": "Trade and tariffs"
-    },
-    {
-     "title": "AI infrastructure spending could hit a ceiling next year, JPMorgan Chase M&A chief says",
-     "source": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/14/ai-infrastructure-ceiling-jpmorgan-ma-chief.html",
-     "published": "2026-12-14T14:35+00:00",
-     "topic": "AI and big tech"
     }
    ],
    "sources": [
@@ -55,7 +55,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-15T19:01:24+00:00"
+   "updated": "2026-12-16T19:01:34+00:00"
   },
   "drivers": {
    "topics": [
@@ -82,10 +82,17 @@
      "topic": "Interest rates and inflation",
      "items": [
       {
+       "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-16T09:11+00:00",
+       "topic": "Interest rates and inflation"
+      },
+      {
        "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
        "source": "CNBC",
        "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
-       "published": "2026-12-15T18:22+00:00",
+       "published": "2026-12-15T20:34+00:00",
        "topic": "Interest rates and inflation"
       },
       {
@@ -93,13 +100,6 @@
        "source": "The Guardian",
        "url": "https://www.theguardian.com/business/2026/dec/14/white-house-hearing-lisa-cook-firing",
        "published": "2026-12-14T17:21+00:00",
-       "topic": "Interest rates and inflation"
-      },
-      {
-       "title": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
-       "source": "CNBC",
-       "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
-       "published": "2026-12-14T14:31+00:00",
        "topic": "Interest rates and inflation"
       }
      ]
@@ -134,17 +134,24 @@
      "topic": "Stock markets",
      "items": [
       {
+       "title": "Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/12/16/bank-stocks-fall-for-12-days-as-yield-and-cyber-risks-mount.html",
+       "published": "2026-12-16T18:09+00:00",
+       "topic": "Stock markets"
+      },
+      {
+       "title": "Prediction markets see a lower likelihood of the S&P 500 ending the year in positive territory",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/12/15/prediction-markets-sp-500-year-end-performance.html",
+       "published": "2026-12-15T19:25+00:00",
+       "topic": "Stock markets"
+      },
+      {
        "title": "'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb",
        "source": "CNBC",
        "url": "https://www.cnbc.com/2026/12/12/bull-market-warning-janus-henderson-reacts-to-fed-hikes-growth-scare.html",
        "published": "2026-12-12T18:00+00:00",
-       "topic": "Stock markets"
-      },
-      {
-       "title": "What’s ruining grandma’s recipes? It’s probably Wall Street",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/us-news/2026/dec/12/wall-street-ruining-grandmas-recipes",
-       "published": "2026-12-12T12:00+00:00",
        "topic": "Stock markets"
       }
      ]
@@ -155,7 +162,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-15T19:01:24+00:00"
+   "updated": "2026-12-16T19:01:34+00:00"
   },
   "coming_up": {
    "items": [
@@ -182,7 +189,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-15T19:01:24+00:00"
+   "updated": "2026-12-16T19:01:34+00:00"
   }
  },
  "forecasts": {
