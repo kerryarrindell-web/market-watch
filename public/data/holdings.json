@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-18T09:01:35+00:00",
+ "generated_at": "2026-12-19T09:44:45+00:00",
  "funds": {
   "vwrp": {
    "status": "ok",
@@ -148,7 +148,7 @@
      "pct": 17.99,
      "status": "ok",
      "ft_symbol": "0ACQ:LSE:EUR",
-     "holdings_as_of": "2026-12-09",
+     "holdings_as_of": "2026-12-11",
      "covered_pct": 36.29,
      "holdings": [
       {
@@ -160,7 +160,7 @@
        "pct": 5.16
       },
       {
-       "name": "NVIDIA Corporation",
+       "name": "Nvidia Corp",
        "pct": 4.86
       },
       {
@@ -200,7 +200,7 @@
      "pct": 17.94,
      "status": "ok",
      "ft_symbol": "SASU:LSE:USD",
-     "holdings_as_of": "2026-12-09",
+     "holdings_as_of": "2026-12-11",
      "covered_pct": 37.87,
      "holdings": [
       {
@@ -212,7 +212,7 @@
        "pct": 5.48
       },
       {
-       "name": "NVIDIA Corporation",
+       "name": "Nvidia Corp",
        "pct": 5.16
       },
       {
@@ -260,7 +260,7 @@
        "pct": 7.81
       },
       {
-       "name": "NVIDIA Corporation",
+       "name": "Nvidia Corp",
        "pct": 7.45
       },
       {
@@ -416,7 +416,7 @@
        "pct": 7.57
       },
       {
-       "name": "NVIDIA Corporation",
+       "name": "Nvidia Corp",
        "pct": 7.25
       },
       {
@@ -460,7 +460,7 @@
      "pct": 7.16,
      "status": "ok",
      "ft_symbol": "CBUI:GER:EUR",
-     "holdings_as_of": "2026-12-10",
+     "holdings_as_of": "2026-12-11",
      "covered_pct": 23.83,
      "holdings": [
       {
@@ -468,11 +468,11 @@
        "pct": 3.95
       },
       {
-       "name": "Micron Technology, Inc.",
+       "name": "Micron Technology, Inc",
        "pct": 3.24
       },
       {
-       "name": "NVIDIA Corporation",
+       "name": "Nvidia Corp",
        "pct": 3.1
       },
       {
@@ -616,24 +616,24 @@
      "pct": 2.17,
      "status": "ok",
      "ft_symbol": "SAEM:LSE:USD",
-     "holdings_as_of": "2026-12-08",
-     "covered_pct": 32.45,
+     "holdings_as_of": null,
+     "covered_pct": 32.4,
      "holdings": [
       {
        "name": "Taiwan Semiconductor Manufacturing Company Limited",
-       "pct": 13.46
+       "pct": 13.36
       },
       {
        "name": "Samsung Electronics Co Ltd",
-       "pct": 5.62
+       "pct": 5.63
       },
       {
        "name": "SK hynix Inc",
-       "pct": 4.61
+       "pct": 4.62
       },
       {
        "name": "Tencent Holdings Limited",
-       "pct": 2.32
+       "pct": 2.33
       },
       {
        "name": "Alibaba Group Holding Limited",
@@ -641,11 +641,11 @@
       },
       {
        "name": "MEDIATEK INC.",
-       "pct": 1.4
+       "pct": 1.41
       },
       {
        "name": "HDFC Bank Limited",
-       "pct": 0.92
+       "pct": 0.91
       },
       {
        "name": "China Construction Bank Corp",
@@ -653,11 +653,11 @@
       },
       {
        "name": "ICICI Bank Limited",
-       "pct": 0.83
+       "pct": 0.82
       },
       {
        "name": "Samsung Electronics Co Ltd Pfd Registered Shs Non-Voting",
-       "pct": 0.79
+       "pct": 0.82
       }
      ]
     }
@@ -679,11 +679,11 @@
      "name": "Nvidia",
      "pct": 3.97376,
      "lines": [
-      "NVIDIA Corporation via iShares MSCI USA CTB Enh ESG ETF USD Acc",
-      "NVIDIA Corporation via iShares MSCI USA Screened ETF USD Acc",
-      "NVIDIA Corporation via iShares US Equity ESG Index Fund (UK) X Acc",
-      "NVIDIA Corporation via iShares US Equity Index Fund (UK) X Acc",
-      "NVIDIA Corporation via iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)"
+      "Nvidia Corp via iShares MSCI USA CTB Enh ESG ETF USD Acc",
+      "Nvidia Corp via iShares MSCI USA Screened ETF USD Acc",
+      "Nvidia Corp via iShares US Equity ESG Index Fund (UK) X Acc",
+      "Nvidia Corp via iShares US Equity Index Fund (UK) X Acc",
+      "Nvidia Corp via iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)"
      ]
     },
     {
@@ -722,7 +722,7 @@
     },
     {
      "name": "TSMC",
-     "pct": 1.6656,
+     "pct": 1.66343,
      "lines": [
       "Taiwan Semiconductor Manufacturing Company Limited via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "Taiwan Semiconductor Manufacturing Company Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -760,7 +760,7 @@
     },
     {
      "name": "Samsung",
-     "pct": 0.81579,
+     "pct": 0.81601,
      "lines": [
       "Samsung Electronics Co Ltd via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "Samsung Electronics Co Ltd via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -792,7 +792,7 @@
     },
     {
      "name": "SK hynix",
-     "pct": 0.56354,
+     "pct": 0.56375,
      "lines": [
       "SK hynix Inc via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "SK hynix Inc via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -866,7 +866,7 @@
      "name": "Micron",
      "pct": 0.23198,
      "lines": [
-      "Micron Technology, Inc. via iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)"
+      "Micron Technology, Inc via iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)"
      ]
     },
     {
@@ -907,7 +907,7 @@
     },
     {
      "name": "Mediatek",
-     "pct": 0.18425,
+     "pct": 0.18447,
      "lines": [
       "MEDIATEK INC. via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "MEDIATEK INC. via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -1098,37 +1098,37 @@
     },
     {
      "name": "Tencent Holdings",
-     "pct": 0.05034,
+     "pct": 0.05056,
      "lines": [
       "Tencent Holdings Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
      ]
     },
     {
      "name": "HDFC Bank",
-     "pct": 0.01996,
+     "pct": 0.01975,
      "lines": [
       "HDFC Bank Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
      ]
     },
     {
      "name": "ICICI Bank",
-     "pct": 0.01801,
+     "pct": 0.01779,
      "lines": [
       "ICICI Bank Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
      ]
     },
     {
      "name": "Samsung Electronics Co Ltd Pfd Registered Shs Non-Voting",
-     "pct": 0.01714,
+     "pct": 0.01779,
      "lines": [
       "Samsung Electronics Co Ltd Pfd Registered Shs Non-Voting via iShares MSCI EM IMI Scrn ETF USD Acc"
      ]
     }
    ],
    "holdings_scope": "top 10 of each inner fund",
-   "holdings_covered_pct": 35.0561,
+   "holdings_covered_pct": 35.055,
    "holdings_as_of": "2026-10-31",
-   "holdings_as_of_latest": "2026-12-10",
+   "holdings_as_of_latest": "2026-12-11",
    "blackrock": "BlackRock's website refused the download (HTTP 403)."
   }
  }
