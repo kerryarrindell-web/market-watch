@@ -1,18 +1,32 @@
 {
  "schema": 2,
- "updated": "2026-12-21T19:01:28+00:00",
- "last_attempt": "2026-12-21T19:01:28+00:00",
+ "updated": "2026-12-22T19:01:30+00:00",
+ "last_attempt": "2026-12-22T19:01:30+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
     {
-     "title": "China vows measures against US laws to restrict AI chip exports",
+     "title": "China and EU criticise US move to restrict AI chip exports",
      "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-21T15:54+00:00",
+     "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-22T14:38+00:00",
      "topic": "AI and big tech"
+    },
+    {
+     "title": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-22T03:30+00:00",
+     "topic": "Stock markets"
+    },
+    {
+     "title": "EU and UK agree to suspend tariffs on each other’s EV exports",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/business/2026/dec/21/eu-uk-suspend-tariffs-ev-exports-car-industry-brexit",
+     "published": "2026-12-21T15:07+00:00",
+     "topic": "Trade and tariffs"
     },
     {
      "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
@@ -34,20 +48,6 @@
      "url": "https://www.bbc.co.uk/news/articles/c5y4jj91yrlyo?at_medium=RSS&at_campaign=rss",
      "published": "2026-12-18T08:12+00:00",
      "topic": "Interest rates and inflation"
-    },
-    {
-     "title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-17T23:22+00:00",
-     "topic": "AI and big tech"
-    },
-    {
-     "title": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
-     "source": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
-     "published": "2026-12-17T19:40+00:00",
-     "topic": "Interest rates and inflation"
     }
    ],
    "sources": [
@@ -55,7 +55,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-21T19:01:28+00:00"
+   "updated": "2026-12-22T19:01:30+00:00"
   },
   "drivers": {
    "topics": [
@@ -63,17 +63,10 @@
      "topic": "AI and big tech",
      "items": [
       {
-       "title": "China vows measures against US laws to restrict AI chip exports",
+       "title": "China and EU criticise US move to restrict AI chip exports",
        "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-21T15:54+00:00",
-       "topic": "AI and big tech"
-      },
-      {
-       "title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-17T23:22+00:00",
+       "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-22T14:38+00:00",
        "topic": "AI and big tech"
       },
       {
@@ -112,8 +105,27 @@
      ]
     },
     {
+     "topic": "Trade and tariffs",
+     "items": [
+      {
+       "title": "EU and UK agree to suspend tariffs on each other’s EV exports",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/business/2026/dec/21/eu-uk-suspend-tariffs-ev-exports-car-industry-brexit",
+       "published": "2026-12-21T15:07+00:00",
+       "topic": "Trade and tariffs"
+      }
+     ]
+    },
+    {
      "topic": "Stock markets",
      "items": [
+      {
+       "title": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-22T03:30+00:00",
+       "topic": "Stock markets"
+      },
       {
        "title": "Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry",
        "source": "CNBC",
@@ -136,7 +148,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-21T19:01:28+00:00"
+   "updated": "2026-12-22T19:01:30+00:00"
   },
   "coming_up": {
    "items": [
@@ -163,7 +175,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-21T19:01:28+00:00"
+   "updated": "2026-12-22T19:01:30+00:00"
   }
  },
  "forecasts": {
