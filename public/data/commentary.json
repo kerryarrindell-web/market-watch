@@ -1,12 +1,26 @@
 {
  "schema": 2,
- "updated": "2026-12-23T19:01:36+00:00",
- "last_attempt": "2026-12-23T19:01:36+00:00",
+ "updated": "2026-12-24T19:01:28+00:00",
+ "last_attempt": "2026-12-24T19:01:28+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
+    {
+     "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
+     "published": "2026-12-24T16:34+00:00",
+     "topic": "AI and big tech"
+    },
+    {
+     "title": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-24T15:28+00:00",
+     "topic": "Stock markets"
+    },
     {
      "title": "Cancelled Nvidia orders spark glut in secondhand AI chip market",
      "source": "The Guardian",
@@ -34,20 +48,6 @@
      "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
      "published": "2026-12-22T14:38+00:00",
      "topic": "AI and big tech"
-    },
-    {
-     "title": "Gold poised for worst year since 2013 and first annual fall in four years",
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/business/2026/dec/22/gold-poised-for-worst-year-since-2013-and-first-annual-fall-in-four-years",
-     "published": "2026-12-22T12:00+00:00",
-     "topic": "Gold and oil"
-    },
-    {
-     "title": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-22T03:30+00:00",
-     "topic": "Stock markets"
     }
    ],
    "sources": [
@@ -55,13 +55,20 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-23T19:01:36+00:00"
+   "updated": "2026-12-24T19:01:28+00:00"
   },
   "drivers": {
    "topics": [
     {
      "topic": "AI and big tech",
      "items": [
+      {
+       "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
+       "published": "2026-12-24T16:34+00:00",
+       "topic": "AI and big tech"
+      },
       {
        "title": "Cancelled Nvidia orders spark glut in secondhand AI chip market",
        "source": "The Guardian",
@@ -74,13 +81,6 @@
        "source": "BBC News",
        "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-22T14:38+00:00",
-       "topic": "AI and big tech"
-      },
-      {
-       "title": "US commerce secretary faces furious bipartisan grilling over Nvidia chips in China",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/us-news/2026/dec/17/howard-lutnick-senate-questioning-family-ties-nvidia",
-       "published": "2026-12-17T19:15+00:00",
        "topic": "AI and big tech"
       }
      ]
@@ -146,17 +146,17 @@
      "topic": "Stock markets",
      "items": [
       {
+       "title": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-24T15:28+00:00",
+       "topic": "Stock markets"
+      },
+      {
        "title": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
        "source": "BBC News",
        "url": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-22T03:30+00:00",
-       "topic": "Stock markets"
-      },
-      {
-       "title": "Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry",
-       "source": "CNBC",
-       "url": "https://www.cnbc.com/2026/12/16/bank-stocks-fall-for-12-days-as-yield-and-cyber-risks-mount.html",
-       "published": "2026-12-16T22:44+00:00",
        "topic": "Stock markets"
       }
      ]
@@ -167,7 +167,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-23T19:01:36+00:00"
+   "updated": "2026-12-24T19:01:28+00:00"
   },
   "coming_up": {
    "items": [
@@ -194,7 +194,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-23T19:01:36+00:00"
+   "updated": "2026-12-24T19:01:28+00:00"
   }
  },
  "forecasts": {
