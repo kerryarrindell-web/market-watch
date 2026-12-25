@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "updated": "2026-12-24T19:01:28+00:00",
- "last_attempt": "2026-12-24T19:01:28+00:00",
+ "updated": "2026-12-25T19:01:44+00:00",
+ "last_attempt": "2026-12-25T19:01:44+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
@@ -55,7 +55,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-24T19:01:28+00:00"
+   "updated": "2026-12-25T19:01:44+00:00"
   },
   "drivers": {
    "topics": [
@@ -100,13 +100,6 @@
        "source": "CNBC",
        "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
        "published": "2026-12-18T19:54+00:00",
-       "topic": "Interest rates and inflation"
-      },
-      {
-       "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
-       "source": "CNBC",
-       "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
-       "published": "2026-12-18T17:11+00:00",
        "topic": "Interest rates and inflation"
       }
      ]
@@ -167,7 +160,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-24T19:01:28+00:00"
+   "updated": "2026-12-25T19:01:44+00:00"
   },
   "coming_up": {
    "items": [
@@ -194,7 +187,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-24T19:01:28+00:00"
+   "updated": "2026-12-25T19:01:44+00:00"
   }
  },
  "forecasts": {
