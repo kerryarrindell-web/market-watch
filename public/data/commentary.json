@@ -1,12 +1,33 @@
 {
  "schema": 2,
- "updated": "2026-12-25T19:01:44+00:00",
- "last_attempt": "2026-12-25T19:01:44+00:00",
+ "updated": "2026-12-28T19:01:34+00:00",
+ "last_attempt": "2026-12-28T19:01:34+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
+    {
+     "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+     "published": "2026-12-28T14:33+00:00",
+     "topic": "Interest rates and inflation"
+    },
+    {
+     "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-28T08:29+00:00",
+     "topic": "AI and big tech"
+    },
+    {
+     "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+     "published": "2026-12-28T03:37+00:00",
+     "topic": "AI and big tech"
+    },
     {
      "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
      "source": "CNBC",
@@ -27,27 +48,6 @@
      "url": "https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market",
      "published": "2026-12-23T14:38+00:00",
      "topic": "AI and big tech"
-    },
-    {
-     "title": "Oil price falls after Trump says no immediate plans for strikes on Iran",
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
-     "published": "2026-12-23T14:22+00:00",
-     "topic": "Gold and oil"
-    },
-    {
-     "title": "Why TV prices are beating inflation",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-23T00:01+00:00",
-     "topic": "Interest rates and inflation"
-    },
-    {
-     "title": "China and EU criticise US move to restrict AI chip exports",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-22T14:38+00:00",
-     "topic": "AI and big tech"
     }
    ],
    "sources": [
@@ -55,7 +55,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-25T19:01:44+00:00"
+   "updated": "2026-12-28T19:01:34+00:00"
   },
   "drivers": {
    "topics": [
@@ -63,24 +63,24 @@
      "topic": "AI and big tech",
      "items": [
       {
+       "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-28T08:29+00:00",
+       "topic": "AI and big tech"
+      },
+      {
+       "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-28T03:37+00:00",
+       "topic": "AI and big tech"
+      },
+      {
        "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
        "source": "CNBC",
        "url": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
        "published": "2026-12-24T16:34+00:00",
-       "topic": "AI and big tech"
-      },
-      {
-       "title": "Cancelled Nvidia orders spark glut in secondhand AI chip market",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market",
-       "published": "2026-12-23T14:38+00:00",
-       "topic": "AI and big tech"
-      },
-      {
-       "title": "China and EU criticise US move to restrict AI chip exports",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-22T14:38+00:00",
        "topic": "AI and big tech"
       }
      ]
@@ -89,17 +89,17 @@
      "topic": "Interest rates and inflation",
      "items": [
       {
+       "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+       "published": "2026-12-28T14:33+00:00",
+       "topic": "Interest rates and inflation"
+      },
+      {
        "title": "Why TV prices are beating inflation",
        "source": "BBC News",
        "url": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-23T00:01+00:00",
-       "topic": "Interest rates and inflation"
-      },
-      {
-       "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
-       "source": "CNBC",
-       "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
-       "published": "2026-12-18T19:54+00:00",
        "topic": "Interest rates and inflation"
       }
      ]
@@ -124,18 +124,6 @@
      ]
     },
     {
-     "topic": "Trade and tariffs",
-     "items": [
-      {
-       "title": "EU and UK agree to suspend tariffs on each other’s EV exports",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/business/2026/dec/21/eu-uk-suspend-tariffs-ev-exports-car-industry-brexit",
-       "published": "2026-12-21T15:07+00:00",
-       "topic": "Trade and tariffs"
-      }
-     ]
-    },
-    {
      "topic": "Stock markets",
      "items": [
       {
@@ -143,13 +131,6 @@
        "source": "BBC News",
        "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-24T15:28+00:00",
-       "topic": "Stock markets"
-      },
-      {
-       "title": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-22T03:30+00:00",
        "topic": "Stock markets"
       }
      ]
@@ -160,7 +141,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-25T19:01:44+00:00"
+   "updated": "2026-12-28T19:01:34+00:00"
   },
   "coming_up": {
    "items": [
@@ -187,7 +168,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-25T19:01:44+00:00"
+   "updated": "2026-12-28T19:01:34+00:00"
   }
  },
  "forecasts": {
