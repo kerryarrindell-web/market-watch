@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "updated": "2026-12-28T19:01:34+00:00",
- "last_attempt": "2026-12-28T19:01:34+00:00",
+ "updated": "2026-12-29T19:58:44+00:00",
+ "last_attempt": "2026-12-29T19:58:44+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
@@ -55,7 +55,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-28T19:01:34+00:00"
+   "updated": "2026-12-29T19:58:44+00:00"
   },
   "drivers": {
    "topics": [
@@ -113,13 +113,6 @@
        "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
        "published": "2026-12-23T14:22+00:00",
        "topic": "Gold and oil"
-      },
-      {
-       "title": "Gold poised for worst year since 2013 and first annual fall in four years",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/business/2026/dec/22/gold-poised-for-worst-year-since-2013-and-first-annual-fall-in-four-years",
-       "published": "2026-12-22T12:00+00:00",
-       "topic": "Gold and oil"
       }
      ]
     },
@@ -141,7 +134,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-28T19:01:34+00:00"
+   "updated": "2026-12-29T19:58:44+00:00"
   },
   "coming_up": {
    "items": [
@@ -168,7 +161,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-28T19:01:34+00:00"
+   "updated": "2026-12-29T19:58:44+00:00"
   }
  },
  "forecasts": {
