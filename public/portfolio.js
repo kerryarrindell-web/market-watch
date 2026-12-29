@@ -185,7 +185,9 @@ function valueAccount(acc, markets, asOf, today) {
     const u = h.units != null && canEstimate ? h.units + estUnits : null;
     const ok = m && m.status === "ok" && u != null;
     const value = ok ? u * m.price : null;
-    const todayMove = ok && m.move ? u * (m.price - m.move.from_price) : null;
+    // An estimated buy only shares in a price move if it was bought by the start of that move.
+    const heldForMove = ok && m.move ? u - extra.reduce((t, p) => t + (p.price.date > m.move.from_date ? p.units : 0), 0) : null;
+    const todayMove = heldForMove != null ? heldForMove * (m.price - m.move.from_price) : null;
     const invested = h.invested != null ? h.invested + estPaid : null;
     return { h, m, units: u, estUnits, estPaid, value, today: todayMove, invested, gain: value != null && invested != null ? value - invested : null };
   });
@@ -202,8 +204,11 @@ const pctOf = (gain, base) => (gain != null && base ? (gain / base) * 100 : null
    as_of is taken off, at the real price on its day. Later dates add the
    estimated buys. Only dates where every fund you hold has a real price are
    plotted. A synced account counts from its sync date and never adds
-   estimated buys. */
-function portfolioHistory(p, markets, months) {
+   estimated buys.
+   `now` ({day, value, invested}) is the total shown at the top of the card. When
+   it is newer than the last shared date and differs from it, it is added as the
+   final point, so the chart always ends on the total. */
+function portfolioHistory(p, markets, months, now) {
   const held = [...new Set(p.accounts.flatMap((a) => a.holdings.map((h) => h.market)))];
   if (!held.every((id) => markets[id]?.history?.length)) return null;
   const sets = held.map((id) => new Set(markets[id].history.map((x) => x[0])));
@@ -247,7 +252,11 @@ function portfolioHistory(p, markets, months) {
     }
     if (ok) { value.push([day, v]); putIn.push([day, inv]); }
   }
-  return value.length > 1 ? { value, putIn, start: dates[0], last, worked: events.some((e) => !e.after) } : null;
+  if (value.length < 2) return null;
+  const current = !!now && now.value != null && now.day > last &&
+    (Math.abs(now.value - value.at(-1)[1]) >= 0.005 || Math.abs(now.invested - putIn.at(-1)[1]) >= 0.005);
+  if (current) { value.push([now.day, now.value]); putIn.push([now.day, now.invested]); }
+  return { value, putIn, start: dates[0], last, current, worked: events.some((e) => !e.after) };
 }
 
 /* "Today" only for price moves that end today; otherwise the change is labelled
@@ -287,6 +296,8 @@ function renderPortfolio(d) {
   const gain = total != null ? total - invested : null;
   const change = changeLine(vals.flatMap((v) => v.rows), today);
   const allBuys = vals.flatMap((v) => v.buys), estTotal = allBuys.reduce((t, b) => t + b.amount, 0);
+  const estPending = allBuys.some((b) => b.parts.some((pt) => pt.price?.pending));
+  const now = { day: today, value: total, invested };
   // The plan that applies from the start of next month (so a change already booked shows).
   const [ty, tm] = today.split("-").map(Number);
   const nextMonth = new Date(Date.UTC(ty, tm, 1)).toISOString().slice(0, 10);
@@ -300,7 +311,7 @@ function renderPortfolio(d) {
     <div class="pf-big">${gbp(total)}</div>
     <div class="pf-line">${gbpSigned(gain)} <span class="m">(${pctOf(gain, invested) == null ? "no data" : signed(pctOf(gain, invested))}) on ${gbp(invested)} put in</span></div>
     <div class="pf-line"><span class="m">${esc(change.label)}</span> ${gbpSigned(change.value)}</div>
-    ${allBuys.length ? `<p class="est">Includes ${allBuys.length} estimated scheduled ${allBuys.length === 1 ? "buy" : "buys"} (£${num(estTotal, 2)}) since ${esc(fmtDay(p.as_of))}, at the feed's price for each day. Tap Update and enter units from your apps to make it exact.</p>` : ""}
+    ${allBuys.length ? `<p class="est">Includes ${allBuys.length} estimated scheduled ${allBuys.length === 1 ? "buy" : "buys"} (£${num(estTotal, 2)}) since ${esc(fmtDay(p.as_of))}, at the feed's price for each day${estPending ? " (or the latest price where that day's isn't out yet)" : ""}. Tap Update and enter units from your apps to make it exact.</p>` : ""}
     <div class="seg" role="group" aria-label="Portfolio chart period">
       ${["1M", "3M"].map((r) => `<button class="chip" type="button" data-pfr="${r}" aria-pressed="${r === pfState.range}">${r === "1M" ? "1 month" : "3 months"}</button>`).join("")}
     </div>
@@ -327,7 +338,7 @@ function renderPortfolio(d) {
   const syncNote = saved.sync && !p.accounts.some((a) => a.synced) && syncState.problem ? ` Trading 212 sync: ${esc(syncState.problem)}` : "";
   s += `</div><p class="m">Values are your units × the latest prices above. Saved only on this phone. ${updatedText}${syncNote}${pfState.msg ? " " + esc(pfState.msg) : ""}</p>`;
   host.innerHTML = s;
-  drawPortfolioChart(p, markets);
+  drawPortfolioChart(p, markets, now);
   if (typeof renderLookThrough === "function") {
     const fundValues = {};
     vals.forEach((v) => v.rows.forEach((r) => {
@@ -338,7 +349,7 @@ function renderPortfolio(d) {
   host.querySelectorAll("[data-pfr]").forEach((b) => b.addEventListener("click", () => {
     pfState.range = b.dataset.pfr;
     host.querySelectorAll("[data-pfr]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.pfr === pfState.range)));
-    drawPortfolioChart(p, markets);
+    drawPortfolioChart(p, markets, now);
   }));
   // Rolling total: count up once when the app opens.
   const big = host.querySelector(".pf-big");
@@ -361,8 +372,8 @@ function renderPortfolio(d) {
   }));
 }
 
-function drawPortfolioChart(p, markets) {
-  const hist = portfolioHistory(p, markets, pfState.range === "3M" ? 3 : 1);
+function drawPortfolioChart(p, markets, now) {
+  const hist = portfolioHistory(p, markets, pfState.range === "3M" ? 3 : 1, now);
   const box = $("pf-chart"), note = $("pf-chart-note");
   if (!box) return;
   if (!hist) { box.innerHTML = '<p class="nd">No data for this period.</p>'; note.textContent = ""; return; }
@@ -381,7 +392,11 @@ function drawPortfolioChart(p, markets) {
     },
   });
   const since = p.accounts.map((a) => `${a.name} ${fmtDay(a.synced ? londonDateOf(a.synced) : p.as_of)}`).join(", ");
-  note.textContent = `To ${fmtDay(hist.last)}, the latest day all your funds have a price.` +
+  const held = [...new Set(p.accounts.flatMap((a) => a.holdings.map((h) => h.market)))];
+  const older = held.filter((id) => markets[id].price_date < now.day).map((id) => `${markets[id].short} ${fmtDay(markets[id].price_date)}`);
+  note.textContent = (hist.current
+    ? `Ends on your total now${older.length ? `, using the latest price out (${older.join(", ")})` : ""}. Other days are shown up to ${fmtDay(hist.last)}, the latest day all your funds have a price.`
+    : `To ${fmtDay(hist.last)}, the latest day all your funds have a price.`) +
     (hist.worked ? ` Before each account's latest figures (${since}), worked back from your plans at each day's real price, so it's approximate.` : "");
 }
 
