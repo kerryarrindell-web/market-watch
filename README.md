@@ -57,7 +57,8 @@ Preview it locally with `python3 -m http.server -d public 8000`.
 - **Value** is units × the feed's latest real price. You enter the units and the amount you put in.
 - **Your figures are kept off the site.** They're saved in the browser's localStorage on your phone and are never in this repo or sent anywhere. A setup code (the same data as base64 text) loads them in one paste, and **Update** edits them.
 - **Trading 212 syncs itself** (see below). Monzo stays manual.
-- **Scheduled buys are estimated, as you asked**, for manual accounts only. Each buy due since the last update is split by target weight and added at the feed's real price for that day, or the latest real price if that day's isn't out yet. These buys are labelled "estimated" until you enter real units with **Update**, which replaces them.
+- **Scheduled buys are estimated, as you asked**, for manual accounts only. Each buy due since the last update is split by target weight and added at the feed's real price for that day, or the latest real price if that day's isn't out yet. These buys are labelled "estimated" until you enter real units with **Update**, which replaces them. An estimated buy only counts towards a day's change once it was held at the start of that change.
+- **The value chart ends on the total shown above it.** Earlier points are only days when every fund you hold has a real price. If the total is newer than that, it is added as the last point, and the note under the chart names any fund still on an older price.
 
 ## Trading 212 sync (encrypted to your phone)
 
