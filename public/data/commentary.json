@@ -1,12 +1,33 @@
 {
  "schema": 2,
- "updated": "2026-12-29T19:58:44+00:00",
- "last_attempt": "2026-12-29T19:58:44+00:00",
+ "updated": "2026-12-30T19:01:56+00:00",
+ "last_attempt": "2026-12-30T19:01:56+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
+    {
+     "title": "Trump probably violating constitution with Truth Social posts fed to Wall Street, judge finds",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/us-news/2026/dec/29/trump-judge-truth-social-wall-street",
+     "published": "2026-12-29T21:59+00:00",
+     "topic": "Interest rates and inflation"
+    },
+    {
+     "title": "Record-high gas prices, AI and inflation: the 2026 US economy in six charts",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/business/2026/dec/29/us-economy-in-charts-2026",
+     "published": "2026-12-29T11:00+00:00",
+     "topic": "Interest rates and inflation"
+    },
+    {
+     "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
+     "published": "2026-12-28T14:35+00:00",
+     "topic": "AI and big tech"
+    },
     {
      "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
      "source": "CNBC",
@@ -27,27 +48,6 @@
      "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
      "published": "2026-12-28T03:37+00:00",
      "topic": "AI and big tech"
-    },
-    {
-     "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
-     "source": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
-     "published": "2026-12-24T16:34+00:00",
-     "topic": "AI and big tech"
-    },
-    {
-     "title": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-24T15:28+00:00",
-     "topic": "Stock markets"
-    },
-    {
-     "title": "Cancelled Nvidia orders spark glut in secondhand AI chip market",
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market",
-     "published": "2026-12-23T14:38+00:00",
-     "topic": "AI and big tech"
     }
    ],
    "sources": [
@@ -55,13 +55,20 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-29T19:58:44+00:00"
+   "updated": "2026-12-30T19:01:56+00:00"
   },
   "drivers": {
    "topics": [
     {
      "topic": "AI and big tech",
      "items": [
+      {
+       "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
+       "published": "2026-12-28T14:35+00:00",
+       "topic": "AI and big tech"
+      },
       {
        "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
        "source": "BBC News",
@@ -75,13 +82,6 @@
        "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-28T03:37+00:00",
        "topic": "AI and big tech"
-      },
-      {
-       "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
-       "source": "CNBC",
-       "url": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
-       "published": "2026-12-24T16:34+00:00",
-       "topic": "AI and big tech"
       }
      ]
     },
@@ -89,30 +89,25 @@
      "topic": "Interest rates and inflation",
      "items": [
       {
+       "title": "Trump probably violating constitution with Truth Social posts fed to Wall Street, judge finds",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/us-news/2026/dec/29/trump-judge-truth-social-wall-street",
+       "published": "2026-12-29T21:59+00:00",
+       "topic": "Interest rates and inflation"
+      },
+      {
+       "title": "Record-high gas prices, AI and inflation: the 2026 US economy in six charts",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/business/2026/dec/29/us-economy-in-charts-2026",
+       "published": "2026-12-29T11:00+00:00",
+       "topic": "Interest rates and inflation"
+      },
+      {
        "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
        "source": "CNBC",
        "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
        "published": "2026-12-28T14:33+00:00",
        "topic": "Interest rates and inflation"
-      },
-      {
-       "title": "Why TV prices are beating inflation",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-23T00:01+00:00",
-       "topic": "Interest rates and inflation"
-      }
-     ]
-    },
-    {
-     "topic": "Gold and oil",
-     "items": [
-      {
-       "title": "Oil price falls after Trump says no immediate plans for strikes on Iran",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
-       "published": "2026-12-23T14:22+00:00",
-       "topic": "Gold and oil"
       }
      ]
     },
@@ -134,7 +129,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-29T19:58:44+00:00"
+   "updated": "2026-12-30T19:01:56+00:00"
   },
   "coming_up": {
    "items": [
@@ -161,7 +156,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-29T19:58:44+00:00"
+   "updated": "2026-12-30T19:01:56+00:00"
   }
  },
  "forecasts": {
