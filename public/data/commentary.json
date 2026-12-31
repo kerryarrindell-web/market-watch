@@ -1,12 +1,26 @@
 {
  "schema": 2,
- "updated": "2026-12-30T19:01:56+00:00",
- "last_attempt": "2026-12-30T19:01:56+00:00",
+ "updated": "2026-12-31T19:01:31+00:00",
+ "last_attempt": "2026-12-31T19:01:31+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
+    {
+     "title": "Fed officials see further rate hikes amid US inflation concern, minutes show",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/business/2026/dec/30/federal-reserve-us-interest-rates-inflation",
+     "published": "2026-12-30T21:20+00:00",
+     "topic": "Interest rates and inflation"
+    },
+    {
+     "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+     "published": "2026-12-30T19:43+00:00",
+     "topic": "Interest rates and inflation"
+    },
     {
      "title": "Trump probably violating constitution with Truth Social posts fed to Wall Street, judge finds",
      "source": "The Guardian",
@@ -34,20 +48,6 @@
      "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
      "published": "2026-12-28T14:33+00:00",
      "topic": "Interest rates and inflation"
-    },
-    {
-     "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-28T08:29+00:00",
-     "topic": "AI and big tech"
-    },
-    {
-     "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
-     "source": "BBC News",
-     "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
-     "published": "2026-12-28T03:37+00:00",
-     "topic": "AI and big tech"
     }
    ],
    "sources": [
@@ -55,7 +55,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-30T19:01:56+00:00"
+   "updated": "2026-12-31T19:01:31+00:00"
   },
   "drivers": {
    "topics": [
@@ -89,37 +89,25 @@
      "topic": "Interest rates and inflation",
      "items": [
       {
+       "title": "Fed officials see further rate hikes amid US inflation concern, minutes show",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/business/2026/dec/30/federal-reserve-us-interest-rates-inflation",
+       "published": "2026-12-30T21:20+00:00",
+       "topic": "Interest rates and inflation"
+      },
+      {
+       "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+       "source": "CNBC",
+       "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+       "published": "2026-12-30T19:43+00:00",
+       "topic": "Interest rates and inflation"
+      },
+      {
        "title": "Trump probably violating constitution with Truth Social posts fed to Wall Street, judge finds",
        "source": "The Guardian",
        "url": "https://www.theguardian.com/us-news/2026/dec/29/trump-judge-truth-social-wall-street",
        "published": "2026-12-29T21:59+00:00",
        "topic": "Interest rates and inflation"
-      },
-      {
-       "title": "Record-high gas prices, AI and inflation: the 2026 US economy in six charts",
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/business/2026/dec/29/us-economy-in-charts-2026",
-       "published": "2026-12-29T11:00+00:00",
-       "topic": "Interest rates and inflation"
-      },
-      {
-       "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
-       "source": "CNBC",
-       "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
-       "published": "2026-12-28T14:33+00:00",
-       "topic": "Interest rates and inflation"
-      }
-     ]
-    },
-    {
-     "topic": "Stock markets",
-     "items": [
-      {
-       "title": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover",
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-24T15:28+00:00",
-       "topic": "Stock markets"
       }
      ]
     }
@@ -129,7 +117,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-30T19:01:56+00:00"
+   "updated": "2026-12-31T19:01:31+00:00"
   },
   "coming_up": {
    "items": [
@@ -156,7 +144,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-30T19:01:56+00:00"
+   "updated": "2026-12-31T19:01:31+00:00"
   }
  },
  "forecasts": {
