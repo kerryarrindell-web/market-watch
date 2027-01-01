@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-31T09:01:39+00:00",
+ "generated_at": "2027-01-01T09:01:37+00:00",
  "funds": {
   "vwrp": {
    "status": "ok",
@@ -148,40 +148,40 @@
      "pct": 18.05,
      "status": "ok",
      "ft_symbol": "SASU:LSE:USD",
-     "holdings_as_of": "2026-12-16",
-     "covered_pct": 38.52,
+     "holdings_as_of": "2026-12-24",
+     "covered_pct": 38.25,
      "holdings": [
       {
        "name": "Apple Inc.",
-       "pct": 8.46
+       "pct": 8.44
       },
       {
        "name": "Microsoft Corporation",
-       "pct": 5.52
+       "pct": 5.55
       },
       {
        "name": "Nvidia Corp",
-       "pct": 5.45
+       "pct": 5.32
       },
       {
        "name": "Amazon.com Inc",
-       "pct": 4.47
+       "pct": 4.49
       },
       {
        "name": "Broadcom Inc",
-       "pct": 3.03
+       "pct": 3.04
       },
       {
        "name": "Alphabet Inc.",
-       "pct": 2.88
+       "pct": 2.82
       },
       {
        "name": "Meta Platforms, Inc.",
-       "pct": 2.73
+       "pct": 2.65
       },
       {
        "name": "Alphabet Inc Class C",
-       "pct": 2.28
+       "pct": 2.23
       },
       {
        "name": "Tesla Inc",
@@ -189,7 +189,7 @@
       },
       {
        "name": "Eli Lilly and Company",
-       "pct": 1.81
+       "pct": 1.82
       }
      ]
     },
@@ -201,23 +201,23 @@
      "status": "ok",
      "ft_symbol": "0ACQ:LSE:EUR",
      "holdings_as_of": "2026-12-24",
-     "covered_pct": 36.97,
+     "covered_pct": 36.69,
      "holdings": [
       {
        "name": "Apple Inc.",
-       "pct": 8.23
+       "pct": 8.21
       },
       {
        "name": "Microsoft Corporation",
-       "pct": 5.21
+       "pct": 5.23
       },
       {
        "name": "Nvidia Corp",
-       "pct": 5.15
+       "pct": 5.03
       },
       {
        "name": "Amazon.com Inc",
-       "pct": 4.25
+       "pct": 4.28
       },
       {
        "name": "Broadcom Inc",
@@ -225,15 +225,15 @@
       },
       {
        "name": "Alphabet Inc.",
-       "pct": 2.67
+       "pct": 2.61
       },
       {
        "name": "Meta Platforms, Inc.",
-       "pct": 2.57
+       "pct": 2.5
       },
       {
        "name": "Alphabet Inc Class C",
-       "pct": 2.15
+       "pct": 2.1
       },
       {
        "name": "Tesla Inc",
@@ -241,7 +241,7 @@
       },
       {
        "name": "JPMorgan Chase & Co",
-       "pct": 1.9
+       "pct": 1.91
       }
      ]
     },
@@ -252,7 +252,7 @@
      "pct": 17.93,
      "status": "ok",
      "ft_symbol": "GB00BN090F22:GBP",
-     "holdings_as_of": "2026-10-31",
+     "holdings_as_of": "2026-11-30",
      "covered_pct": 38.11,
      "holdings": [
       {
@@ -304,7 +304,7 @@
      "pct": 9.74,
      "status": "ok",
      "ft_symbol": "GB00BN090521:GBP",
-     "holdings_as_of": "2026-10-31",
+     "holdings_as_of": "2026-11-30",
      "covered_pct": 33.13,
      "holdings": [
       {
@@ -356,7 +356,7 @@
      "pct": 9.4,
      "status": "ok",
      "ft_symbol": "GB00BN090182:GBP",
-     "holdings_as_of": "2026-10-31",
+     "holdings_as_of": "2026-11-30",
      "covered_pct": 26.48,
      "holdings": [
       {
@@ -408,7 +408,7 @@
      "pct": 8.72,
      "status": "ok",
      "ft_symbol": "GB00B5LM4H44:GBP",
-     "holdings_as_of": "2026-10-31",
+     "holdings_as_of": "2026-11-30",
      "covered_pct": 36.38,
      "holdings": [
       {
@@ -460,24 +460,24 @@
      "pct": 7.07,
      "status": "ok",
      "ft_symbol": "CBUI:GER:EUR",
-     "holdings_as_of": "2026-12-16",
-     "covered_pct": 23.93,
+     "holdings_as_of": "2026-12-24",
+     "covered_pct": 23.79,
      "holdings": [
       {
        "name": "Apple Inc.",
-       "pct": 3.91
+       "pct": 3.9
       },
       {
        "name": "Nvidia Corp",
-       "pct": 3.35
+       "pct": 3.32
       },
       {
        "name": "Micron Technology, Inc",
-       "pct": 3.16
+       "pct": 2.97
       },
       {
        "name": "Verizon Communications Inc.",
-       "pct": 2.47
+       "pct": 2.49
       },
       {
        "name": "Citigroup Inc.",
@@ -485,7 +485,7 @@
       },
       {
        "name": "Microsoft Corporation",
-       "pct": 1.99
+       "pct": 1.98
       },
       {
        "name": "AT&T Inc",
@@ -497,11 +497,11 @@
       },
       {
        "name": "TotalEnergies SE",
-       "pct": 1.65
+       "pct": 1.69
       },
       {
        "name": "Accenture PLC",
-       "pct": 1.55
+       "pct": 1.59
       }
      ]
     },
@@ -512,7 +512,7 @@
      "pct": 4.48,
      "status": "ok",
      "ft_symbol": "GB00BN090968:GBP",
-     "holdings_as_of": "2026-10-31",
+     "holdings_as_of": "2026-11-30",
      "covered_pct": 29.62,
      "holdings": [
       {
@@ -564,7 +564,7 @@
      "pct": 4.34,
      "status": "ok",
      "ft_symbol": "GB00BN08ZX27:GBP",
-     "holdings_as_of": "2026-10-31",
+     "holdings_as_of": "2026-11-30",
      "covered_pct": 44.3,
      "holdings": [
       {
@@ -616,48 +616,48 @@
      "pct": 2.38,
      "status": "ok",
      "ft_symbol": "SAEM:LSE:USD",
-     "holdings_as_of": "2026-12-15",
-     "covered_pct": 32.07,
+     "holdings_as_of": "2026-12-23",
+     "covered_pct": 32.09,
      "holdings": [
       {
        "name": "Taiwan Semiconductor Manufacturing Company Limited",
-       "pct": 13.34
+       "pct": 13.68
       },
       {
        "name": "Samsung Electronics Co Ltd",
-       "pct": 5.49
+       "pct": 5.47
       },
       {
        "name": "SK hynix Inc",
-       "pct": 4.32
+       "pct": 4.22
       },
       {
        "name": "Tencent Holdings Limited",
-       "pct": 2.45
+       "pct": 2.34
       },
       {
        "name": "Alibaba Group Holding Limited",
-       "pct": 1.61
+       "pct": 1.54
       },
       {
        "name": "MEDIATEK INC.",
-       "pct": 1.33
+       "pct": 1.38
       },
       {
        "name": "China Construction Bank Corp",
-       "pct": 0.96
+       "pct": 0.97
       },
       {
        "name": "HDFC Bank Limited",
-       "pct": 0.94
+       "pct": 0.9
       },
       {
        "name": "ICICI Bank Limited",
-       "pct": 0.83
+       "pct": 0.82
       },
       {
        "name": "Samsung Electronics Co Ltd Pfd Registered Shs Non-Voting",
-       "pct": 0.81
+       "pct": 0.78
       }
      ]
     }
@@ -666,7 +666,7 @@
    "holdings": [
     {
      "name": "Apple",
-     "pct": 5.46867,
+     "pct": 5.46075,
      "lines": [
       "Apple Inc. via iShares MSCI USA Screened ETF USD Acc",
       "Apple Inc. via iShares MSCI USA CTB Enh ESG ETF USD Acc",
@@ -676,19 +676,8 @@
      ]
     },
     {
-     "name": "Nvidia",
-     "pct": 3.66115,
-     "lines": [
-      "Nvidia Corp via iShares MSCI USA Screened ETF USD Acc",
-      "Nvidia Corp via iShares MSCI USA CTB Enh ESG ETF USD Acc",
-      "Nvidia Corp via iShares US Equity ESG Index Fund (UK) X Acc",
-      "Nvidia Corp via iShares US Equity Index Fund (UK) X Acc",
-      "Nvidia Corp via iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)"
-     ]
-    },
-    {
      "name": "Microsoft",
-     "pct": 3.60789,
+     "pct": 3.6162,
      "lines": [
       "Microsoft Corporation via iShares MSCI USA Screened ETF USD Acc",
       "Microsoft Corporation via iShares MSCI USA CTB Enh ESG ETF USD Acc",
@@ -698,8 +687,19 @@
      ]
     },
     {
+     "name": "Nvidia",
+     "pct": 3.61393,
+     "lines": [
+      "Nvidia Corp via iShares MSCI USA Screened ETF USD Acc",
+      "Nvidia Corp via iShares MSCI USA CTB Enh ESG ETF USD Acc",
+      "Nvidia Corp via iShares US Equity ESG Index Fund (UK) X Acc",
+      "Nvidia Corp via iShares US Equity Index Fund (UK) X Acc",
+      "Nvidia Corp via iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)"
+     ]
+    },
+    {
      "name": "Alphabet",
-     "pct": 3.10537,
+     "pct": 3.06569,
      "lines": [
       "Alphabet Inc. via iShares MSCI USA Screened ETF USD Acc",
       "Alphabet Inc Class C via iShares MSCI USA Screened ETF USD Acc",
@@ -712,7 +712,7 @@
     },
     {
      "name": "Amazon",
-     "pct": 2.64286,
+     "pct": 2.65188,
      "lines": [
       "Amazon.com Inc via iShares MSCI USA Screened ETF USD Acc",
       "Amazon.com Inc via iShares MSCI USA CTB Enh ESG ETF USD Acc",
@@ -722,7 +722,7 @@
     },
     {
      "name": "Broadcom",
-     "pct": 1.70261,
+     "pct": 1.70443,
      "lines": [
       "Broadcom Inc via iShares MSCI USA Screened ETF USD Acc",
       "Broadcom Inc via iShares MSCI USA CTB Enh ESG ETF USD Acc",
@@ -732,7 +732,7 @@
     },
     {
      "name": "TSMC",
-     "pct": 1.69375,
+     "pct": 1.70184,
      "lines": [
       "Taiwan Semiconductor Manufacturing Company Limited via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "Taiwan Semiconductor Manufacturing Company Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -740,7 +740,7 @@
     },
     {
      "name": "Meta",
-     "pct": 1.52313,
+     "pct": 1.49608,
      "lines": [
       "Meta Platforms, Inc. via iShares MSCI USA Screened ETF USD Acc",
       "Meta Platforms, Inc. via iShares MSCI USA CTB Enh ESG ETF USD Acc",
@@ -760,7 +760,7 @@
     },
     {
      "name": "Eli Lilly",
-     "pct": 0.76619,
+     "pct": 0.76799,
      "lines": [
       "Eli Lilly and Company via iShares MSCI USA Screened ETF USD Acc",
       "Eli Lilly and Company via iShares US Equity ESG Index Fund (UK) X Acc",
@@ -769,7 +769,7 @@
     },
     {
      "name": "Samsung",
-     "pct": 0.75792,
+     "pct": 0.75745,
      "lines": [
       "Samsung Electronics Co Ltd via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "Samsung Electronics Co Ltd via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -777,7 +777,7 @@
     },
     {
      "name": "JPMorgan",
-     "pct": 0.61652,
+     "pct": 0.61832,
      "lines": [
       "JPMorgan Chase & Co via iShares MSCI USA CTB Enh ESG ETF USD Acc",
       "JPMorgan Chase & Co via iShares US Equity ESG Index Fund (UK) X Acc"
@@ -785,7 +785,7 @@
     },
     {
      "name": "SK hynix",
-     "pct": 0.53235,
+     "pct": 0.52997,
      "lines": [
       "SK hynix Inc via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "SK hynix Inc via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -820,18 +820,18 @@
      ]
     },
     {
+     "name": "TotalEnergies",
+     "pct": 0.29714,
+     "lines": [
+      "TotalEnergies SE via iShares Continental European Equity ESG Index Fund (UK) X Acc",
+      "TotalEnergies SE via iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)"
+     ]
+    },
+    {
      "name": "Novartis",
      "pct": 0.2961,
      "lines": [
       "Novartis AG via iShares Continental European Equity ESG Index Fund (UK) X Acc"
-     ]
-    },
-    {
-     "name": "TotalEnergies",
-     "pct": 0.29431,
-     "lines": [
-      "TotalEnergies SE via iShares Continental European Equity ESG Index Fund (UK) X Acc",
-      "TotalEnergies SE via iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)"
      ]
     },
     {
@@ -842,15 +842,8 @@
      ]
     },
     {
-     "name": "Micron",
-     "pct": 0.22341,
-     "lines": [
-      "Micron Technology, Inc via iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)"
-     ]
-    },
-    {
      "name": "Alibaba Group Holding",
-     "pct": 0.22241,
+     "pct": 0.22074,
      "lines": [
       "Alibaba Group Holding Limited via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "Alibaba Group Holding Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -868,6 +861,13 @@
      "pct": 0.21483,
      "lines": [
       "BP PLC via iShares UK Equity ESG Index Fund (UK) X Acc"
+     ]
+    },
+    {
+     "name": "Micron",
+     "pct": 0.20998,
+     "lines": [
+      "Micron Technology, Inc via iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)"
      ]
     },
     {
@@ -893,7 +893,7 @@
     },
     {
      "name": "Mediatek",
-     "pct": 0.19431,
+     "pct": 0.1955,
      "lines": [
       "MEDIATEK INC. via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "MEDIATEK INC. via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -929,7 +929,7 @@
     },
     {
      "name": "Verizon Communications",
-     "pct": 0.17463,
+     "pct": 0.17604,
      "lines": [
       "Verizon Communications Inc. via iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)"
      ]
@@ -957,7 +957,7 @@
     },
     {
      "name": "China Construction Bank",
-     "pct": 0.14168,
+     "pct": 0.14192,
      "lines": [
       "China Construction Bank Corp via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "China Construction Bank Corp via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -1006,6 +1006,13 @@
      ]
     },
     {
+     "name": "Accenture",
+     "pct": 0.11241,
+     "lines": [
+      "Accenture PLC via iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)"
+     ]
+    },
+    {
      "name": "Advantest",
      "pct": 0.11066,
      "lines": [
@@ -1020,15 +1027,8 @@
      ]
     },
     {
-     "name": "Accenture",
-     "pct": 0.10959,
-     "lines": [
-      "Accenture PLC via iShares MSCI World Value Factor Advaced UCITS ETF USD (Acc)"
-     ]
-    },
-    {
      "name": "ICICI Bank",
-     "pct": 0.10838,
+     "pct": 0.10815,
      "lines": [
       "ICICI Bank Limited via iShares Emerging Markets Equity ESG Index Fund (UK) X Acc",
       "ICICI Bank Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
@@ -1099,29 +1099,29 @@
     },
     {
      "name": "Tencent Holdings",
-     "pct": 0.05831,
+     "pct": 0.05569,
      "lines": [
       "Tencent Holdings Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
      ]
     },
     {
      "name": "HDFC Bank",
-     "pct": 0.02237,
+     "pct": 0.02142,
      "lines": [
       "HDFC Bank Limited via iShares MSCI EM IMI Scrn ETF USD Acc"
      ]
     },
     {
      "name": "Samsung Electronics Co Ltd Pfd Registered Shs Non-Voting",
-     "pct": 0.01928,
+     "pct": 0.01856,
      "lines": [
       "Samsung Electronics Co Ltd Pfd Registered Shs Non-Voting via iShares MSCI EM IMI Scrn ETF USD Acc"
      ]
     }
    ],
    "holdings_scope": "top 10 of each inner fund",
-   "holdings_covered_pct": 35.0373,
-   "holdings_as_of": "2026-10-31",
+   "holdings_covered_pct": 34.9287,
+   "holdings_as_of": "2026-11-30",
    "holdings_as_of_latest": "2026-12-24",
    "blackrock": "BlackRock's website refused the download (HTTP 403)."
   }
