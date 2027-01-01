@@ -1,12 +1,33 @@
 {
  "schema": 2,
- "updated": "2026-12-31T19:01:31+00:00",
- "last_attempt": "2026-12-31T19:01:31+00:00",
+ "updated": "2027-01-01T19:01:33+00:00",
+ "last_attempt": "2027-01-01T19:01:33+00:00",
  "status": "ok",
  "errors": [],
  "sections": {
   "news": {
    "items": [
+    {
+     "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+     "published": "2027-01-01T04:10+00:00",
+     "topic": "Trade and tariffs"
+    },
+    {
+     "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
+     "published": "2026-12-31T23:20+00:00",
+     "topic": "Trade and tariffs"
+    },
+    {
+     "title": "Oil price jumps after Trump said to be weighing up fresh strikes on Iran",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/business/2026/dec/31/oil-price-donald-trump-weighing-up-fresh-strikes-iran",
+     "published": "2026-12-31T17:05+00:00",
+     "topic": "Gold and oil"
+    },
     {
      "title": "Fed officials see further rate hikes amid US inflation concern, minutes show",
      "source": "The Guardian",
@@ -27,27 +48,6 @@
      "url": "https://www.theguardian.com/us-news/2026/dec/29/trump-judge-truth-social-wall-street",
      "published": "2026-12-29T21:59+00:00",
      "topic": "Interest rates and inflation"
-    },
-    {
-     "title": "Record-high gas prices, AI and inflation: the 2026 US economy in six charts",
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/business/2026/dec/29/us-economy-in-charts-2026",
-     "published": "2026-12-29T11:00+00:00",
-     "topic": "Interest rates and inflation"
-    },
-    {
-     "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
-     "published": "2026-12-28T14:35+00:00",
-     "topic": "AI and big tech"
-    },
-    {
-     "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
-     "source": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
-     "published": "2026-12-28T14:33+00:00",
-     "topic": "Interest rates and inflation"
     }
    ],
    "sources": [
@@ -55,7 +55,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-31T19:01:31+00:00"
+   "updated": "2027-01-01T19:01:33+00:00"
   },
   "drivers": {
    "topics": [
@@ -110,6 +110,37 @@
        "topic": "Interest rates and inflation"
       }
      ]
+    },
+    {
+     "topic": "Gold and oil",
+     "items": [
+      {
+       "title": "Oil price jumps after Trump said to be weighing up fresh strikes on Iran",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/business/2026/dec/31/oil-price-donald-trump-weighing-up-fresh-strikes-iran",
+       "published": "2026-12-31T17:05+00:00",
+       "topic": "Gold and oil"
+      }
+     ]
+    },
+    {
+     "topic": "Trade and tariffs",
+     "items": [
+      {
+       "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+       "published": "2027-01-01T04:10+00:00",
+       "topic": "Trade and tariffs"
+      },
+      {
+       "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
+       "published": "2026-12-31T23:20+00:00",
+       "topic": "Trade and tariffs"
+      }
+     ]
     }
    ],
    "sources": [
@@ -117,7 +148,7 @@
     "The Guardian",
     "CNBC"
    ],
-   "updated": "2026-12-31T19:01:31+00:00"
+   "updated": "2027-01-01T19:01:33+00:00"
   },
   "coming_up": {
    "items": [
@@ -144,7 +175,7 @@
     "Federal Reserve",
     "Bank of England"
    ],
-   "updated": "2026-12-31T19:01:31+00:00"
+   "updated": "2027-01-01T19:01:33+00:00"
   }
  },
  "forecasts": {
