@@ -163,6 +163,15 @@ def previous_fp(out: Path) -> str | None:
         return None
 
 
+def recovery_needed(status_path: Path) -> bool:
+    """Publish a successful recovery even when holdings have not changed."""
+    try:
+        entry = json.loads(status_path.read_text()).get("t212", {})
+        return isinstance(entry, dict) and entry.get("ok") is False
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 def set_output(env, **values) -> None:
     path = env.get("GITHUB_OUTPUT")
     if path:
@@ -187,7 +196,7 @@ def main(env=os.environ, opener=urllib.request.urlopen, out: Path = OUT) -> int:
         holdings = pick_holdings(positions)
         fp = fingerprint(holdings, key_id(public_raw), secret)
         if fp == previous_fp(out):
-            set_output(env, changed="false")
+            set_output(env, changed="false", recovered="true" if recovery_needed(out.with_name("status.json")) else "false")
             print("Trading 212 sync: holdings unchanged since the last sync. File left as it is.")
             return 0
         payload = {"synced_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

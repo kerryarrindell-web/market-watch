@@ -6,7 +6,7 @@ from pathlib import Path
 
 WF = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "market-watch.yml").read_text()
 SYNC_ON = "steps.sync_cfg.outputs.on == 'true'"
-SYNC_NEWS = "steps.t212.outputs.changed == 'true' || steps.t212.outcome == 'failure'"
+SYNC_NEWS = "steps.t212.outputs.changed == 'true' || steps.t212.outputs.recovered == 'true' || steps.t212.outcome == 'failure'"
 
 
 def step_if(marker: str) -> str:
@@ -27,7 +27,7 @@ def test_sync_can_run_on_every_run():
     assert SYNC_ON in step_if("pip install")
 
 
-def test_sync_is_committed_and_published_only_when_it_changed_or_failed():
+def test_sync_is_committed_and_published_only_when_it_changed_recovered_or_failed():
     for marker in ("Record update status", "Commit updated data",
                    "actions/configure-pages", "actions/upload-pages-artifact"):
         cond = step_if(marker)

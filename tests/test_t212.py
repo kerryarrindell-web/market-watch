@@ -151,7 +151,7 @@ def test_unchanged_holdings_leave_the_file_alone(tmp_path):
     first = out.read_text()
     assert t212.main(sync_env(raw, tmp_path), opener_returning(POSITIONS), out) == 0
     assert out.read_text() == first                       # byte for byte: nothing to commit
-    assert outputs(tmp_path) == ["changed=true", "changed=false"]
+    assert outputs(tmp_path) == ["changed=true", "changed=false", "recovered=false"]
 
 
 def test_changed_figures_or_new_phone_key_write_a_new_file(tmp_path):
@@ -192,3 +192,20 @@ def test_file_from_before_fingerprints_is_rewritten_once(tmp_path):
     out.write_text(json.dumps({"v": 1, "key_id": "x", "epk": "", "iv": "", "ct": ""}))
     assert t212.main(sync_env(raw, tmp_path), opener_returning(POSITIONS), out) == 0
     assert "fp" in json.loads(out.read_text()) and outputs(tmp_path) == ["changed=true"]
+
+
+def test_unchanged_sync_recovers_failed_status_without_reencrypting(tmp_path):
+    _, raw = phone_keys()
+    out = tmp_path / "t212.enc.json"
+    env = sync_env(raw, tmp_path)
+    assert t212.main(env, opener_returning(POSITIONS), out) == 0
+    before = out.read_bytes()
+    status = tmp_path / "status.json"
+    status.write_text(json.dumps({"t212": {"ok": False}}))
+    assert t212.main(env, opener_returning(POSITIONS), out) == 0
+    assert out.read_bytes() == before
+    assert outputs(tmp_path)[-2:] == ["changed=false", "recovered=true"]
+    status.write_text(json.dumps({"t212": {"ok": True}}))
+    assert t212.main(env, opener_returning(POSITIONS), out) == 0
+    assert outputs(tmp_path)[-2:] == ["changed=false", "recovered=false"]
+    assert out.read_bytes() == before
