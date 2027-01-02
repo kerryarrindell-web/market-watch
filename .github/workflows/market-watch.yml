@@ -60,7 +60,7 @@ jobs:
       T212_SYNC_PUBLIC_KEY: ${{ secrets.T212_SYNC_PUBLIC_KEY }}
     outputs:
       failed: ${{ steps.prices.outcome == 'failure' || steps.t212.outcome == 'failure' || steps.briefing.outcome == 'failure' || steps.holdings.outcome == 'failure' || steps.cf_access.outcome == 'failure' || steps.cloudflare.outcome == 'failure' || steps.cf_verify.outcome == 'failure' }}
-      publish: ${{ github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outcome == 'failure' }}
+      publish: ${{ github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outputs.recovered == 'true' || steps.t212.outcome == 'failure' }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -106,7 +106,7 @@ jobs:
         continue-on-error: true
         run: python feed/holdings.py
       - name: Record update status
-        if: steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outcome == 'failure'
+        if: steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outputs.recovered == 'true' || steps.t212.outcome == 'failure'
         run: >
           python feed/status.py
           prices=${{ steps.prices.outcome }}
@@ -114,7 +114,7 @@ jobs:
           holdings=${{ steps.holdings.outcome }}
           t212=${{ steps.t212.outcome }}
       - name: Commit updated data
-        if: steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outcome == 'failure'
+        if: steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outputs.recovered == 'true' || steps.t212.outcome == 'failure'
         run: |
           git config user.name "market-watch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -128,7 +128,7 @@ jobs:
       # then every address is checked as a signed-out visitor.
       - name: Cloudflare Access on every address (before publishing)
         id: cf_access
-        if: (github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outcome == 'failure') && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        if: (github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outputs.recovered == 'true' || steps.t212.outcome == 'failure') && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         continue-on-error: true
         run: python tools/cloudflare_access.py ensure
       - name: Publish the private copy to Cloudflare Pages
@@ -141,9 +141,9 @@ jobs:
         if: steps.cloudflare.outcome == 'success'
         continue-on-error: true
         run: python tools/cloudflare_access.py verify
-      - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outcome == 'failure'
+      - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outputs.recovered == 'true' || steps.t212.outcome == 'failure'
         uses: actions/configure-pages@v6
-      - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outcome == 'failure'
+      - if: github.event_name == 'push' || steps.decide.outputs.prices == 'true' || steps.t212.outputs.changed == 'true' || steps.t212.outputs.recovered == 'true' || steps.t212.outcome == 'failure'
         uses: actions/upload-pages-artifact@v5
         with:
           path: public
